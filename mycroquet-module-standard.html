@@ -246,9 +246,27 @@
 
     <main class="doc">
 <h1 id="mycroquet-module-package-standard">MyCroquet Module Package Standard</h1>
-<p><strong>Version 1.0, 4 September 2026.</strong></p>
-<p>This document is for anyone who wants to build something that plugs into MyCroquet. You do not need access to our code. Read this, build to it, and hand us one folder. We plug it in.</p>
+<p><strong>Version 2.0, 26 October 2026.</strong></p>
+<p>This document is for anyone who wants to build something that plugs into MyCroquet. You do not need access to our code to build a module. Read this, build to it, and hand us one folder. We plug it in.</p>
+<p>You can run one kind of test on your own machine: the logic tests for your own <code>src/lib</code> file (section 4.5 shows how). Your route tests and your staging test need the real app. You write them, we run them at intake, and we send you the results.</p>
 <p>If you use an AI to build it, give the AI this whole document. The prompt to paste is in section 8.</p>
+<blockquote>
+<p><strong>What changed in 2.0</strong></p>
+<ul>
+<li>Club jobs come from committee positions. A club's Captain, Secretary and other office bearers get a card from their seat on the club's committee. No new roles. Section 1 and section 3.</li>
+<li>Every list of "who may do what" lives in ONE place, your own <code>src/lib/&lt;id&gt;.ts</code>. The page guard and the routes import it. A guard that types its own list fails our tests. Section 3 and section 4.</li>
+<li><code>contract.requires</code> names every tag your module uses. That is what lets a card be gifted. It does not keep anyone out: your routes do. Section 3.</li>
+<li>New access helpers: <code>hasMemberAccessTo</code> (members can remove cards), <code>requirePositionOrCustomAccess</code> (a seat or a gift) and <code>explicitOnly</code> (keeps the association admin out). Section 4.3.</li>
+<li>The look: <code>Hero</code> with a real photo, <code>apiFetch</code> for every call, the kit for every control, and the shared button and colour settings. Section 4.4.</li>
+<li>One member card. No module builds its own view or editor of a member. Section 5.</li>
+<li>AI calls go only through the app's shared AI helper, and never carry personal details. Section 5.</li>
+<li>Your package may now hold <code>demo-data.json</code> (made-up data for our demo site) and route tests in <code>src/app/(frontend)/api/&lt;id&gt;/__tests__/</code>. Section 6.</li>
+<li>Which tests you run on your own machine, and which you write for us to run at intake. Section 4.5.</li>
+<li>Every card is either club-level or association-wide, and your package must say which. Section 3.</li>
+<li>What happens after you send it: it waits switched off, we test it on our staging site, and the association signs off before it reaches live. Section 2.</li>
+<li>The taken ids, tags and icons are brought up to date. The worked example is rebuilt to all of the above and tested against the real app. Collection names must not clash with ours. Section 3 and section 4.7.</li>
+</ul>
+</blockquote>
     <div class="start-here">
       <h2>Start here</h2>
       <p>Everything below is also a repository, with the worked example as real files
@@ -293,40 +311,59 @@
 </tr>
 </tbody>
 </table>
-<p><strong>People and access.</strong> Every person is one record in the <code>users</code> collection. Each has a <code>role</code> and an optional list of <code>capabilities</code>.</p>
-<p>Roles: <code>player</code>, <code>club_captain</code>, <code>club_membership</code>, <code>curator</code>, <code>caq_admin</code>.</p>
-<p>A role grants capability tags. A person can also hold extra tags granted one at a time. Every gate in the app checks tags, not roles. <code>admin</code> is a wildcard tag that passes every check. It belongs to <code>caq_admin</code> only.</p>
+<p><strong>People and access.</strong> Every person is one record in the <code>users</code> collection. Each has a <code>role</code> and an optional list of <code>capabilities</code>. Every gate in the app checks capability tags, not roles. A person gets a tag in one of three ways:</p>
+<ol>
+<li><strong>Their role.</strong> Roles: <code>player</code>, <code>club_captain</code>, <code>club_membership</code>, <code>curator</code>, <code>caq_admin</code>. A role is a small bundle of tags. Every role gives <code>member</code>.</li>
+<li><strong>Their seat on their club's committee.</strong> Each club keeps its committee in MyCroquet. The positions are <code>president</code>, <code>secretary</code>, <code>treasurer</code>, <code>vice_president</code>, <code>captain</code>, <code>committee_member</code> and <code>registrar</code>. A club may also list a <code>providore</code>, the person who looks after catering. That seat gives nothing.</li>
+</ol>
+<p>A position can give a tag. It counts only at the person's own club. It counts only once the club has confirmed the seat.</p>
+<p>The server reads the committee fresh on every write. So a change on the club's committee page takes effect at once.
+3. <strong>A gift.</strong> A tag can be given straight to a named person. Each gift is for one person, and there is no limit on how many people get one. Gifts are for people who do the job without holding the seat.</p>
+<p><code>admin</code> is a wildcard tag. It passes every check unless the check says <code>explicitOnly</code> (section 3). It belongs to <code>caq_admin</code> only.</p>
+<p><strong>Cards.</strong> Members see each module as a card. Members can hide or remove most cards they do not want. A removed card is gone for that person everywhere: menu, page and API. Your routes must honour it. Section 4.3 shows how. ("Card" means four different things in this document. The glossary in section 9 lists them.)</p>
 <p><strong>What a module is.</strong> A module is one feature unit. It is one manifest file plus the pages and API routes it owns. From the manifest, the platform works out the menu entry, the page guard and the API guard. There is no other registration step.</p>
-<p>Today there are about thirty modules. Almost all shipped dark. Dark means <code>enabled: false</code>. A dark module is invisible and unreachable until we flip one line.</p>
+<p>Nearly forty modules exist in the code. Most of them are dark. Dark means <code>enabled: false</code>. A dark module is invisible and unreachable on the live site. The live site runs a small base of modules. New cards are added slowly, as clubs ask for them. So a finished module may wait, switched off, for a while.</p>
 <hr />
 <h2 id="2-how-it-plugs-in">2. How it plugs in</h2>
-<p>Your module lives inside MyCroquet. Your pages and API routes use our login, our database clients and our component kit. You write the code to this standard and hand it to us as one folder. We register it, test it on staging, and switch it on.</p>
+<p>Your module lives inside MyCroquet. Your pages and API routes use our login, our database clients and our component kit. You write the code to this standard and hand it to us as one folder.</p>
 <p>We do not embed outside products in a frame, and we do not open our login to outside sites. If your idea only works that way, talk to us first before building anything.</p>
+<h3 id="what-happens-after-you-send-it">What happens after you send it</h3>
+<ol>
+<li><strong>It arrives switched off.</strong> Your manifest says <code>enabled: false</code>. It stays that way.</li>
+<li><strong>We copy it in and test it.</strong> We add the few shared lines your <code>MODULE.md</code> asks for, run our whole test suite, and try it on our staging site. Staging is a copy of MyCroquet with made-up data. Today its address is <code>staging.my.croquetwade.com</code>. That address may change. If it does, we update your <code>allowedHosts</code> on intake. You do not need to send a new version.</li>
+<li><strong>The association signs off.</strong> Adding a module always needs the association's sign-off before it reaches the live site. Until then it is not there.</li>
+<li><strong>It reaches live still switched off.</strong> Nobody sees it yet.</li>
+<li><strong>Switching it on is a separate step.</strong> How a module is switched on is being changed. Today it is a one-line change we make and release. It is becoming a setting we can turn on without a new release. Whichever way it is done, it is our step, not yours.</li>
+</ol>
+<p>There is no fixed time for any of this. A club that wants your card asks the association, and the association decides when to switch it on.</p>
 <hr />
 <h2 id="3-the-manifest-the-contract-you-sign">3. The manifest: the contract you sign</h2>
-<p>One file. Two halves. <code>contract</code> says what you own and who may enter. <code>nav</code> says how you appear in the menu.</p>
+<p>One file. Two halves. <code>contract</code> says what you own and which tags your module uses. <code>nav</code> says how you appear in the menu.</p>
 <p>These are the real types. Your manifest must satisfy them.</p>
-<pre><code class="language-ts">// The vocabulary of access. Your module adds ONE new tag to this list
-// (we add it on intake). &quot;admin&quot; passes every check.
+<pre><code class="language-ts">// The vocabulary of access. Your module adds new tags to this list
+// (we add them on intake). &quot;admin&quot; passes every check.
 export type CapabilityTag =
   | &quot;admin&quot;
   | &quot;member&quot;          // any signed-in member
   | &quot;membership&quot;      // club membership officers, own club only
-  | &quot;membership_caq&quot;  // CAQ-level membership admin
-  | &quot;captain&quot;         // club captains
+  | &quot;membership_caq&quot;  // association-level membership admin
+  | &quot;captain&quot;         // club captains (also given by the captain and secretary seats)
   | &quot;curate&quot;          // editorial curators
-  // ... about twenty explicit per-person tags, one per module
+  | &quot;club_committee&quot;  // any confirmed seat on your own club's committee. Seat only, never a gift.
+  | &quot;club_officer&quot;    // president, secretary, treasurer, vice_president, captain. Seat only.
+  // ... about thirty more, one or two per module
   | &quot;your_new_tag&quot;;   // &lt;- yours
 
 // OR-logic: user holds ANY listed tag. AND-logic: user holds EVERY listed tag.
+// explicitOnly: true switches the &quot;admin&quot; wildcard off for this one requirement.
 export type Requirement =
-  | { anyCapability: readonly CapabilityTag[] }
-  | { allCapability: readonly CapabilityTag[] };
+  | { anyCapability: readonly CapabilityTag[]; explicitOnly?: boolean }
+  | { allCapability: readonly CapabilityTag[]; explicitOnly?: boolean };
 
 export interface ModuleContract {
   id: string;                        // kebab-case, unique, matches your folder names
   enabled: boolean;                  // ALWAYS false when you hand it in
-  requires: Requirement;             // broadest audience for the whole module
+  requires: Requirement;             // EVERY tag the module uses. See rule 9 below.
   routes: readonly string[];         // page prefixes you own, e.g. [&quot;/club-notices&quot;]
   apis: readonly string[];           // API prefixes you own, e.g. [&quot;/api/club-notices&quot;]
   exemptApis?: readonly string[];    // never-gated endpoints (cron, webhook, public).
@@ -345,7 +382,7 @@ export interface NavItem {
          | &quot;Club Captain&quot; | &quot;CAQ&quot; | &quot;Gifting&quot; | &quot;Community&quot;
          | &quot;Accreditations&quot; | &quot;Photos&quot; | &quot;Task Board&quot;;
   order: number;
-  requires: Requirement;             // may be narrower than the contract
+  requires: Requirement;             // who sees the MENU LINK. Must match your page guard.
 }
 
 export interface ModuleManifest {
@@ -356,32 +393,113 @@ export interface ModuleManifest {
 <p><strong>Icons you may use.</strong> The nav resolves icon names through a fixed map. A name not in this list silently falls back to the Home icon. Pick one of:</p>
 <pre><code>Home, User, UserPlus, Users, Target, ClipboardList, ClipboardCheck, Trophy,
 CheckCircle, Search, BarChart3, Award, Activity, Shield, Calendar, CalendarCog,
-Building2, Globe, FileText, Handshake, MessageSquare, HandCoins, Newspaper,
-Video, Vote, Landmark, Camera, Radar, Gift, Image, History, Store
+Building2, Globe, LogOut, FileText, Handshake, MessageSquare, HandCoins, Newspaper,
+Video, Vote, Landmark, Camera, Radar, Gift, Image, History, Store, AlertTriangle, Mail
 </code></pre>
 <p>If none fits, name the lucide icon you want in <code>MODULE.md</code>. Adding it is a one-line change we make on intake.</p>
 <p><strong>Rules for the manifest file.</strong></p>
 <ol>
 <li>It lives at <code>src/modules/&lt;id&gt;.ts</code> and exports one <code>const</code> of type <code>ModuleManifest</code>.</li>
-<li>It imports nothing except <code>./types</code>. No React. No Next. No icons. No helpers. The file is bundled into edge middleware. The build fails if you break this.</li>
-<li><code>enabled</code> is <code>false</code>. Always. We flip it, not you.</li>
-<li><code>allowedHosts</code> may contain <code>"staging.my.croquetwade.com"</code>. That lets us walk through your module on staging while it is still dark on live.</li>
-<li>Use an existing <code>section</code>. A new section is a visible design change and needs our agreement first.</li>
-<li>Ask for your own capability tag. Name it in <code>MODULE.md</code>. Do not reuse someone else's tag unless you write down why it is right.</li>
+<li>It imports nothing except <code>./types</code>. No React. No Next. No icons. No helpers. Not your own <code>@/lib</code> file either. The file is bundled into edge middleware. The build fails if you break this.</li>
+<li><code>enabled</code> is <code>false</code>. Always. We switch it on, not you.</li>
+<li><code>allowedHosts</code> may contain our staging address, today <code>"staging.my.croquetwade.com"</code>. On that address the module counts as switched on, even though <code>enabled</code> is <code>false</code>. Everywhere else, live included, it stays dark. That lets us walk through your module on staging. If the address changes, we change this line on intake.</li>
+<li><strong>Sections and the front page.</strong>
+   - Use an existing <code>section</code>. A new section is a visible design change and needs our agreement first.
+   - The front page shows one tile per section, not one per module. Your module shares its section's tile. Today these sections have a tile: Membership, Come &amp; Try, Come &amp; Try Control, Accreditations, Photos and Task Board. Player, Club Captain, CAQ, Gifting and Community have none, so a module there shows only in the menu.
+   - A tile of its own means a section of its own. That is our call.</li>
+<li>Ask for your own capability tag for each job that is not "any member". Name it in <code>MODULE.md</code>. Do not reuse someone else's tag unless you write down why it is right. Reading something every member may read needs no new tag: use <code>member</code>.</li>
 <li>Your new tag does not exist in our code until we add it. So your manifest will fail a type check on the tag alone until intake. That is expected. Do not work around it by using an existing tag.</li>
 <li><code>order</code> is where you sit inside your section. Pick any number from 40 to 99. We renumber on intake if it clashes. <code>section</code> is the audience who reads the entry. If readers and writers differ, pick the readers.</li>
+<li><strong><code>contract.requires</code> lists every tag your module uses</strong>: the reading tag and every acting tag. This is what lets the gifting screen offer your tag, and what lets a member remove your card. It does <strong>not</strong> keep anyone out. The module gate checks only whether the module is switched on: <code>enabled</code>, or an <code>allowedHosts</code> address (rule 4). Your routes are the real gate (section 4.3).</li>
+<li><strong><code>nav[].requires</code> decides only whether the menu link shows.</strong> It must ask for exactly what your page guard asks for. A link that leads to "Access denied", or a page nobody can find, both fail our tests.</li>
+<li><strong>Your lists of tags live in one place: your own <code>src/lib/&lt;id&gt;.ts</code>.</strong> The page and the routes import them. They never type a tag string. The manifest cannot import that file (rule 2), so it types the same lists again, and your unit test checks that the two copies agree. Section 4.2 and 4.5 show both.</li>
+<li><strong><code>explicitOnly</code>.</strong> Leave it off unless your module holds private papers that even the association's admin should not open without being given the card. If you turn it on, turn it on everywhere for that tag: the requirement, the page guard (<code>explicitOnly</code> prop on <code>CapabilityGuard</code>) and the routes (<code>hasExplicitCapability</code> from <code>@/modules/capabilities</code>). Say why in <code>MODULE.md</code>.</li>
+<li><strong>Club-level or association-wide.</strong> Every card is one or the other, and <code>MODULE.md</code> must say which.<ul>
+<li>A <strong>club-level</strong> card works only inside the holder's own club. Letting a club's president or secretary gift it to people at their own club is being added. Until then, we give it.</li>
+<li>An <strong>association-wide</strong> card reaches every club. Only the association gives it.</li>
+</ul>
+</li>
 </ol>
-<p><strong>Names already taken (as of 4 September 2026).</strong> Check yours is not on either list.</p>
-<p>Module ids: <code>accreditations-coaching</code>, <code>accreditations-refereeing</code>, <code>approvals</code>, <code>calendar</code>, <code>clip-review</code>, <code>club-mailer</code>, <code>club-profile</code>, <code>coaching-clips</code>, <code>come-and-try</code>, <code>committee</code>, <code>core</code>, <code>croquetvideos-search</code>, <code>ct-control</code>, <code>decisions</code>, <code>dev-personas</code>, <code>gifting</code>, <code>grants</code>, <code>handicap</code>, <code>healthy-mind</code>, <code>learn</code>, <code>meeting-minutes</code>, <code>membership</code>, <code>newsletter</code>, <code>newsroom</code>, <code>peg</code>, <code>pennants</code>, <code>photos</code>, <code>publisher</code>, <code>rankings</code>, <code>submit-news</code>, <code>task-board</code>, <code>tournaments</code>, <code>treasurer</code>, <code>website-editing</code>.</p>
-<p>Capability tags: <code>admin</code>, <code>member</code>, <code>membership</code>, <code>membership_caq</code>, <code>approvals</code>, <code>captain</code>, <code>curate</code>, <code>come_and_try</code>, <code>committee</code>, <code>newsletter</code>, <code>meeting_minutes</code>, <code>treasurer</code>, <code>grants</code>, <code>publisher</code>, <code>coaching_clips</code>, <code>peg</code>, <code>clip_reviewer</code>, <code>club_mailer</code>, <code>club_profile</code>, <code>photos</code>, <code>accreditations_coaching_admin</code>, <code>accreditations_refereeing_admin</code>, <code>accreditations_coaching_assessor</code>, <code>accreditations_refereeing_assessor</code>, <code>ct_control</code>, <code>gifting</code>, <code>website_editing</code>, <code>calendar_review</code>.</p>
+<p><strong>Jobs that belong to a committee seat.</strong> If the people who do the job are a club's office bearers, do not ask for a role and do not ask clubs to gift the card to them one by one. Ask for a <strong>position grant</strong>: your tag, and the positions that get it automatically. For example, <code>club_notices: ["captain", "secretary"]</code>. We add that row on intake, because the table of position grants is shared by every module. (In our code it is called <code>POSITION_GRANTS</code>. You will see the name in the example's comments.) If someone without the seat may also do the job, say the tag can also be gifted. Most club jobs work this way: the seat gives the tag, and a gift covers anyone else.</p>
+<p><strong>Names already taken (as of 26 October 2026).</strong> Check yours is not on any list.</p>
+<p>Module ids: <code>accreditations-coaching</code>, <code>accreditations-refereeing</code>, <code>approvals</code>, <code>calendar</code>, <code>clip-review</code>, <code>club-mailer</code>, <code>club-profile</code>, <code>coaching-clips</code>, <code>come-and-try</code>, <code>committee</code>, <code>core</code>, <code>croquetvideos-search</code>, <code>ct-control</code>, <code>decisions</code>, <code>dev-personas</code>, <code>filing-cabinet</code>, <code>gifting</code>, <code>grants</code>, <code>handicap</code>, <code>healthy-mind</code>, <code>learn</code>, <code>meeting-minutes</code>, <code>membership</code>, <code>news-editor</code>, <code>newsletter</code>, <code>newsroom</code>, <code>peg</code>, <code>pennants</code>, <code>photos</code>, <code>policy-chat</code>, <code>publisher</code>, <code>rankings</code>, <code>submit-news</code>, <code>task-board</code>, <code>tournaments</code>, <code>website-editing</code>. Also <code>books</code> and <code>treasurer</code>, which are kept for work in progress.</p>
+<p>Capability tags: <code>admin</code>, <code>member</code>, <code>membership</code>, <code>membership_caq</code>, <code>approvals</code>, <code>captain</code>, <code>curate</code>, <code>come_and_try</code>, <code>committee</code>, <code>newsletter</code>, <code>meeting_minutes</code>, <code>treasurer</code>, <code>grants</code>, <code>publisher</code>, <code>coaching_clips</code>, <code>peg</code>, <code>clip_reviewer</code>, <code>club_mailer</code>, <code>club_profile</code>, <code>photos</code>, <code>accreditations_coaching_admin</code>, <code>accreditations_refereeing_admin</code>, <code>accreditations_coaching_assessor</code>, <code>accreditations_refereeing_assessor</code>, <code>ct_control</code>, <code>gifting</code>, <code>website_editing</code>, <code>calendar_custom_access</code>, <code>calendar_review</code>, <code>club_committee</code>, <code>club_officer</code>, <code>ai_clearer</code>, <code>filing_cabinet_custom_access</code>, <code>agm_secretary</code>, <code>news_editor</code>, <code>news_club_editor</code>.</p>
+<p>Menu item ids must be new too. Most modules use their module id, so the list above covers them.</p>
+<p><code>club-notices</code> and <code>club_notices</code> belong to the worked example in section 4. Pick your own.</p>
+<p><strong>Collection names.</strong> Your collection names must not clash with a table we already have. We have many, and not all are listed here. Start every name with your module's own word, for example <code>club_notice_posts</code>, not <code>notices</code>. We check every name on intake. The worked example uses <code>club_notice_posts</code> because <code>club_notices</code> was already taken.</p>
 <hr />
 <h2 id="4-worked-example-a-tiny-native-module">4. Worked example: a tiny native module</h2>
-<p>The module is <code>club-notices</code>. A club captain posts a short notice. Members of that club read it. Nothing else.</p>
-<p>Every file is complete. Copy the shapes.</p>
+<p>The module is <code>club-notices</code>. A club's Captain or Secretary posts a short notice. Every member of that club reads it. Nothing else.</p>
+<p>It shows the three things most modules need: a card every member reads, a job given by a committee seat, and a gift for someone without the seat.</p>
+<p>Every file is complete, and every file here is the same as the file in the kit's <code>example/</code> folder. It was registered in a copy of the real app, and the app's whole test suite passed with it in place. Copy the shapes.</p>
+<p>Who can do what:</p>
+<table>
+<thead>
+<tr>
+<th>Person</th>
+<th>Read</th>
+<th>Post</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Any member of the club</td>
+<td>Yes, their own club only</td>
+<td>No</td>
+</tr>
+<tr>
+<td>The club's current Captain or Secretary</td>
+<td>Yes</td>
+<td>Yes, to their own club only</td>
+</tr>
+<tr>
+<td>Someone the club gifted <code>club_notices</code> to</td>
+<td>Yes</td>
+<td>Yes, to their own club only</td>
+</tr>
+<tr>
+<td>A committee member in any other seat (treasurer, president...)</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>A Captain of another club</td>
+<td>Only their own club</td>
+<td>Only their own club</td>
+</tr>
+<tr>
+<td>A member who removed the Club Notices card</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr>
+<td>A Captain who removed just the posting card</td>
+<td>Yes</td>
+<td>No</td>
+</tr>
+<tr>
+<td>The association's admin</td>
+<td>The club on their own login only</td>
+<td>The club on their own login only</td>
+</tr>
+</tbody>
+</table>
 <h3 id="41-srcmodulesclub-noticests">4.1 <code>src/modules/club-notices.ts</code></h3>
+<p>The manifest. It types the access lists again, because it cannot import them (section 3, rule 11).</p>
 <pre><code class="language-ts">/**
- * Club Notices: a club captain posts a short notice, members of that club
- * read it. Read access is any member. Posting needs the club_notices tag.
+ * Club Notices: any member of a club reads that club's notices; the club's
+ * Captain and Secretary post them.
+ *
+ * This file may import only ./types (it runs in edge middleware), so it
+ * cannot import the access lists from src/lib/club-notices.ts. It types them
+ * again here, and src/lib/club-notices.test.ts checks the two copies agree.
+ *
+ * - contract.requires: every card this module uses. `member` reads;
+ *   `club_notices` posts. Listing `club_notices` here is what lets the card
+ *   be gifted. It does NOT keep anyone out: the routes do that.
+ * - nav requires: who sees the menu link. Matches the page guard exactly.
+ * - No explicitOnly: a CAQ admin may read and post, but only for the club on
+ *   their own login (see MODULE.md, &quot;CAQ admins&quot;).
  */
 
 import type { ModuleManifest } from &quot;./types&quot;;
@@ -390,32 +508,68 @@ export const clubNotices: ModuleManifest = {
   contract: {
     id: &quot;club-notices&quot;,
     enabled: false,
-    requires: { anyCapability: [&quot;member&quot;] },
+    requires: { anyCapability: [&quot;member&quot;, &quot;club_notices&quot;] },
     routes: [&quot;/club-notices&quot;],
     apis: [&quot;/api/club-notices&quot;],
     allowedHosts: [&quot;staging.my.croquetwade.com&quot;],
-    collections: [&quot;club_notices&quot;],
+    collections: [&quot;club_notice_posts&quot;],
   },
   nav: [
     {
       id: &quot;club-notices&quot;,
       label: &quot;Club Notices&quot;,
-      description: &quot;Short notices from your club captain&quot;,
+      description: &quot;Your club's notices, posted by your Captain and Secretary.&quot;,
       href: &quot;/club-notices&quot;,
       icon: &quot;MessageSquare&quot;,
       section: &quot;Community&quot;,
-      order: 40,
+      order: 60,
       requires: { anyCapability: [&quot;member&quot;] },
     },
   ],
 };
 </code></pre>
 <h3 id="42-srclibclub-noticests">4.2 <code>src/lib/club-notices.ts</code></h3>
-<p>Pure types and logic. No Next imports here, so it is easy to unit test.</p>
-<pre><code class="language-ts">export interface NoticeRecord {
+<p>Pure types and logic, plus the ONE place that says who may do what. No Next imports here, so it is easy to unit test.</p>
+<pre><code class="language-ts">/**
+ * Club Notices: the one place that says who may do what, plus the pure logic.
+ * No Next imports here, so it is easy to unit test, and the page, the API
+ * route and the tests all import their access lists from this file. Nothing
+ * types a list of tags anywhere else, apart from the manifest (which cannot
+ * import from here) and a test checks that copy agrees.
+ */
+
+import type { CapabilityTag } from &quot;@/modules/types&quot;;
+
+/** The module id. The manifest types it again; a test checks they agree. */
+export const MODULE_ID = &quot;club-notices&quot;;
+
+/** The database collection this module owns. */
+export const NOTICES_COLLECTION = &quot;club_notice_posts&quot;;
+
+/**
+ * The card that lets a person POST a notice for their own club.
+ *
+ * Two ways in, and they stack:
+ *  - the club's Captain and Secretary hold it automatically, from their
+ *    committee position in Club Profile (the POSITION_GRANTS row we add on
+ *    intake, asked for in MODULE.md). It is re-read live on every post.
+ *  - anyone else the club wants can be gifted the card.
+ */
+export const CLUB_NOTICES_TAG = &quot;club_notices&quot; satisfies CapabilityTag;
+
+/** Who may OPEN the page and READ their own club's notices: every signed-in member. */
+export const CLUB_NOTICES_READ: CapabilityTag[] = [&quot;member&quot;];
+
+/** Who may POST: the club_notices card (position or gift, see above). */
+export const CLUB_NOTICES_POST: CapabilityTag[] = [CLUB_NOTICES_TAG];
+
+/** The header photo. A real photo already in the app, never a generated one. */
+export const CLUB_NOTICES_PHOTO = &quot;/img/home/cards/club-profile-clubhouse.jpg&quot;;
+
+export interface NoticeRecord {
   id: string;
-  club: string;        // relation to clubs
-  author: string;      // relation to users
+  club: string; // relation to clubs
+  author: string; // relation to users
   body: string;
   created: string;
   updated: string;
@@ -425,11 +579,23 @@ export const MAX_BODY = 500;
 
 /** Returns an error message, or null when the body is acceptable. */
 export function validateBody(body: unknown): string | null {
-  if (typeof body !== &quot;string&quot;) return &quot;Notice text is required&quot;;
+  if (typeof body !== &quot;string&quot;) return &quot;Write the notice first.&quot;;
   const trimmed = body.trim();
-  if (!trimmed) return &quot;Notice text is required&quot;;
-  if (trimmed.length &gt; MAX_BODY) return `Keep it under ${MAX_BODY} characters`;
+  if (!trimmed) return &quot;Write the notice first.&quot;;
+  if (trimmed.length &gt; MAX_BODY) return `Keep it under ${MAX_BODY} characters.`;
   return null;
+}
+
+/** &quot;26 October 2026&quot;: dates for people, in Queensland time. */
+export function noticeDate(created: string): string {
+  const d = new Date(created.replace(&quot; &quot;, &quot;T&quot;));
+  if (Number.isNaN(d.getTime())) return &quot;&quot;;
+  return d.toLocaleDateString(&quot;en-AU&quot;, {
+    day: &quot;numeric&quot;,
+    month: &quot;long&quot;,
+    year: &quot;numeric&quot;,
+    timeZone: &quot;Australia/Brisbane&quot;,
+  });
 }
 </code></pre>
 <h3 id="43-srcappfrontendapiclub-noticesroutets">4.3 <code>src/app/(frontend)/api/club-notices/route.ts</code></h3>
@@ -441,138 +607,222 @@ export function validateBody(body: unknown): string | null {
 </ol>
 <pre><code class="language-ts">import { NextRequest, NextResponse } from &quot;next/server&quot;;
 import { requireModuleApi } from &quot;@/lib/api-module-gate&quot;;
-import { verifyAuth, hasCapabilityServer, AuthError } from &quot;@/lib/api-auth&quot;;
+import { verifyAuth, hasMemberAccessTo, AuthError, type VerifiedUser } from &quot;@/lib/api-auth&quot;;
 import { getAdminPB } from &quot;@/lib/pocketbase-admin&quot;;
-import { validateBody, type NoticeRecord } from &quot;@/lib/club-notices&quot;;
+import { requirePositionOrCustomAccess } from &quot;@/lib/positions&quot;;
+import {
+  CLUB_NOTICES_POST,
+  CLUB_NOTICES_TAG,
+  MODULE_ID,
+  NOTICES_COLLECTION,
+  validateBody,
+  type NoticeRecord,
+} from &quot;@/lib/club-notices&quot;;
 
-// GET /api/club-notices  -&gt; the caller's own club's notices, newest first
-export async function GET(req: NextRequest) {
-  const gate = requireModuleApi(&quot;club-notices&quot;, req.headers.get(&quot;host&quot;));
-  if (gate) return gate;                                          // 1. module gate
+const POST_REFUSED =
+  &quot;Only your club's Captain or Secretary can post a notice. If you should be able to, ask your club to put you on its committee in Club Profile.&quot;;
 
-  let user;
+/** 2. authenticate. Answers the signed-in user, or a 401 to send back. */
+async function signedIn(req: NextRequest): Promise&lt;VerifiedUser | NextResponse&gt; {
   try {
-    user = await verifyAuth(req.headers.get(&quot;Authorization&quot;));    // 2. authenticate
+    return await verifyAuth(req.headers.get(&quot;Authorization&quot;));
   } catch (e) {
     const status = e instanceof AuthError ? e.status : 401;
-    return NextResponse.json({ error: &quot;Not authenticated&quot; }, { status });
-  }
-
-  if (!hasCapabilityServer(user, &quot;member&quot;)) {                     // 3. authorise
-    return NextResponse.json({ error: &quot;Insufficient permissions&quot; }, { status: 403 });
-  }
-  if (!user.clubId) {
-    return NextResponse.json({ notices: [] });                    // no club, nothing to show
-  }
-
-  try {
-    const pb = await getAdminPB();
-    const notices = await pb.collection(&quot;club_notices&quot;).getList&lt;NoticeRecord&gt;(1, 50, {
-      filter: pb.filter(&quot;club = {:club}&quot;, { club: user.clubId }),  // never string-build a filter
-      sort: &quot;-created&quot;,
-    });
-    return NextResponse.json({ notices: notices.items });
-  } catch (e) {
-    console.error(&quot;[club-notices] list failed:&quot;, e);
-    return NextResponse.json({ error: &quot;Failed to load notices&quot; }, { status: 500 });
+    return NextResponse.json({ error: &quot;Please sign in again.&quot; }, { status });
   }
 }
 
-// POST /api/club-notices  { body: string }  -&gt; creates a notice for the caller's club
-export async function POST(req: NextRequest) {
-  const gate = requireModuleApi(&quot;club-notices&quot;, req.headers.get(&quot;host&quot;));
-  if (gate) return gate;
+// GET /api/club-notices -&gt; the caller's OWN club's notices, newest first
+export async function GET(req: NextRequest) {
+  const gate = requireModuleApi(MODULE_ID, req.headers.get(&quot;host&quot;));
+  if (gate) return gate; //                                           1. module gate
 
-  let user;
-  try {
-    user = await verifyAuth(req.headers.get(&quot;Authorization&quot;));
-  } catch (e) {
-    const status = e instanceof AuthError ? e.status : 401;
-    return NextResponse.json({ error: &quot;Not authenticated&quot; }, { status });
+  const user = await signedIn(req); //                                2. authenticate
+  if (user instanceof NextResponse) return user;
+
+  if (!hasMemberAccessTo(user, MODULE_ID)) {
+    //                                                                3. authorise (a removed card is refused too)
+    return NextResponse.json({ error: &quot;You do not have Club Notices.&quot; }, { status: 403 });
   }
+  if (!user.clubId) return NextResponse.json({ notices: [] }); // no club on the login, nothing to show
 
-  if (!hasCapabilityServer(user, &quot;club_notices&quot;)) {
-    return NextResponse.json({ error: &quot;Insufficient permissions&quot; }, { status: 403 });
+  try {
+    const pb = await getAdminPB();
+    const page = await pb.collection(NOTICES_COLLECTION).getList&lt;NoticeRecord&gt;(1, 50, {
+      // The club comes from the signed-in user, never from the request.
+      filter: pb.filter(&quot;club = {:club}&quot;, { club: user.clubId }),
+      sort: &quot;-created&quot;,
+    });
+    return NextResponse.json({ notices: page.items });
+  } catch (e) {
+    console.error(&quot;[club-notices] list failed:&quot;, e);
+    return NextResponse.json({ error: &quot;Could not load the notices.&quot; }, { status: 500 });
+  }
+}
+
+// POST /api/club-notices { body: string } -&gt; a notice for the caller's OWN club
+export async function POST(req: NextRequest) {
+  const gate = requireModuleApi(MODULE_ID, req.headers.get(&quot;host&quot;));
+  if (gate) return gate; //                                           1. module gate
+
+  const user = await signedIn(req); //                                2. authenticate
+  if (user instanceof NextResponse) return user;
+
+  //                                                                  3. authorise
+  if (!hasMemberAccessTo(user, MODULE_ID)) {
+    return NextResponse.json({ error: &quot;You do not have Club Notices.&quot; }, { status: 403 });
+  }
+  try {
+    // A write never trusts the cached positions on the login. This re-reads
+    // the club's committee live: Captain or Secretary at the user's OWN club,
+    // or a gifted club_notices card. A removed card is refused.
+    await requirePositionOrCustomAccess(user, CLUB_NOTICES_TAG, CLUB_NOTICES_POST, POST_REFUSED);
+  } catch (e) {
+    if (e instanceof AuthError) return NextResponse.json({ error: e.message, code: e.code }, { status: e.status });
+    throw e;
   }
   if (!user.clubId) {
-    return NextResponse.json({ error: &quot;Your account has no club set&quot; }, { status: 403 });
+    return NextResponse.json({ error: &quot;Your login has no club, so there is nowhere to post.&quot; }, { status: 403 });
   }
 
   let payload: { body?: unknown };
   try {
     payload = await req.json();
   } catch {
-    return NextResponse.json({ error: &quot;Invalid JSON&quot; }, { status: 400 });
+    return NextResponse.json({ error: &quot;Write the notice first.&quot; }, { status: 400 });
   }
   const problem = validateBody(payload.body);
   if (problem) return NextResponse.json({ error: problem }, { status: 400 });
 
   try {
     const pb = await getAdminPB();
-    const created = await pb.collection(&quot;club_notices&quot;).create&lt;NoticeRecord&gt;({
-      club: user.clubId,               // the server decides the club, never the client
+    const created = await pb.collection(NOTICES_COLLECTION).create&lt;NoticeRecord&gt;({
+      club: user.clubId, // the server decides the club, never the request
       author: user.userId,
       body: (payload.body as string).trim(),
     });
     return NextResponse.json({ notice: created }, { status: 201 });
   } catch (e) {
     console.error(&quot;[club-notices] create failed:&quot;, e);
-    return NextResponse.json({ error: &quot;Failed to save notice&quot; }, { status: 500 });
+    return NextResponse.json({ error: &quot;Could not save the notice. Nothing was posted.&quot; }, { status: 500 });
   }
 }
 </code></pre>
+<p><strong>Which check for step 3.</strong> Pick by what the route does. Every name comes from your own <code>src/lib/&lt;id&gt;.ts</code>, never a typed string.</p>
+<table>
+<thead>
+<tr>
+<th>The route...</th>
+<th>Step 3 is</th>
+<th>From</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>is for every member (a card that needs only <code>member</code>)</td>
+<td><code>hasMemberAccessTo(user, MODULE_ID)</code></td>
+<td><code>@/lib/api-auth</code></td>
+</tr>
+<tr>
+<td>writes, and every member may do it (for example, a member books a lawn for themselves)</td>
+<td><code>hasMemberAccessTo(user, MODULE_ID)</code>, then take the club and the member from the login</td>
+<td><code>@/lib/api-auth</code></td>
+</tr>
+<tr>
+<td>reads, for holders of your own tag</td>
+<td><code>hasCapabilityServer(user, YOUR_TAG)</code></td>
+<td><code>@/lib/api-auth</code></td>
+</tr>
+<tr>
+<td>writes, and a committee seat or a gift may do it</td>
+<td><code>await requirePositionOrCustomAccess(user, YOUR_TAG, [YOUR_TAG], message)</code></td>
+<td><code>@/lib/positions</code></td>
+</tr>
+<tr>
+<td>writes, and only a seat may do it (never a gift)</td>
+<td><code>await requirePositionCapability(user, YOUR_TAG, message)</code></td>
+<td><code>@/lib/positions</code></td>
+</tr>
+<tr>
+<td>writes, and only a gift may do it (no seat gives it)</td>
+<td><code>hasCapabilityServer(user, YOUR_TAG)</code></td>
+<td><code>@/lib/api-auth</code></td>
+</tr>
+<tr>
+<td>has <code>explicitOnly</code> on</td>
+<td><code>hasExplicitCapability(user.capabilities, YOUR_TAG)</code></td>
+<td><code>@/modules/capabilities</code></td>
+</tr>
+</tbody>
+</table>
 <p>Things to notice:</p>
 <ul>
-<li><code>verifyAuth</code> gives you <code>user.userId</code>, <code>user.memberId</code>, <code>user.clubId</code>, <code>user.role</code>, <code>user.capabilities</code>.</li>
-<li>The club comes from the verified user, never from the request body. That is club scoping. Members of one club must never see another club's data.</li>
+<li><code>verifyAuth</code> gives you <code>user.userId</code>, <code>user.memberId</code>, <code>user.clubId</code>, <code>user.role</code>, <code>user.capabilities</code> and <code>user.positions</code>.</li>
+<li><strong>A card every member holds needs <code>hasMemberAccessTo</code>, not <code>hasCapabilityServer(user, "member")</code>.</strong> Only <code>hasMemberAccessTo</code> refuses a member who removed your card. A tagged card's removal is honoured by every check in the table.</li>
+<li><strong>How a removed card is stored.</strong> When a member removes a card, the app writes a marker into that member's own list of tags. <code>no:module:&lt;module id&gt;</code> removes a card that has no tag of its own, such as one every member holds. <code>no:&lt;tag&gt;</code> removes a tagged card. A marker may end with <code>@</code> and the tags whose gift brings the card back, for example <code>no:club_notices@club_notices</code>. You never write or read these markers yourself: the checks in the table do. Use these same shapes in your route tests.</li>
+<li><strong>Never trust <code>user.positions</code> for a write.</strong> It is a cached copy. <code>requirePositionOrCustomAccess</code> and <code>requirePositionCapability</code> read the club's committee fresh. They throw an <code>AuthError</code> with <code>code: "position_required"</code> when the answer is no. Catch it and send back its message and status, as the example does.</li>
+<li><strong><code>requirePositionCapability</code> alone refuses a gifted holder.</strong> Use it only when your tag can never be gifted. If the job can also be gifted, use <code>requirePositionOrCustomAccess</code>.</li>
+<li>A seat counts only at the person's own club. A Captain of club B gets nothing at club A.</li>
+<li>The club comes from the verified user, never from the request body or the address. That is club scoping. Members of one club must never see another club's data.</li>
 <li><code>pb.filter()</code> with named placeholders is the only way to build a filter.</li>
 <li><code>getAdminPB()</code> is the only way to reach the database from a route. Do not create your own PocketBase client. It returns the full PocketBase JS SDK client, so <code>getList</code>, <code>getFullList</code>, <code>getFirstListItem</code>, <code>getOne</code>, <code>create</code>, <code>update</code> and <code>delete</code> all work.</li>
+<li>Error messages are plain sentences a member can act on.</li>
 </ul>
 <p><strong>Update and delete.</strong> Put them in a dynamic route file <code>src/app/(frontend)/api/club-notices/[id]/route.ts</code> exporting <code>PATCH</code> and <code>DELETE</code>. Same three gates in the same order. Then load the record with <code>getOne</code>, and refuse with 404 if its <code>club</code> is not <code>user.clubId</code>. Only then write. The club check on the record is what stops a captain editing another club's notice.</p>
-<p><strong>Time and dates.</strong> Queensland has no daylight saving. When "today" matters, decide it on the server in <code>Australia/Brisbane</code>. Format dates for people with <code>toLocaleDateString("en-AU", ...)</code>.</p>
+<p><strong>Time and dates.</strong> Queensland has no daylight saving. When "today" matters, decide it on the server in <code>Australia/Brisbane</code>. Format dates for people with <code>toLocaleDateString("en-AU", { ..., timeZone: "Australia/Brisbane" })</code>, as <code>noticeDate</code> does.</p>
 <h3 id="44-srcappfrontendclub-noticespagetsx">4.4 <code>src/app/(frontend)/club-notices/page.tsx</code></h3>
 <p>A gated client page using the shared component kit.</p>
 <pre><code class="language-tsx">&quot;use client&quot;;
 
+// /club-notices: one job, read your club's notices. The Captain and Secretary
+// also see a box to post one. Who gets in comes from ONE list,
+// CLUB_NOTICES_READ, imported from the module's own lib file; the server
+// routes are the real gate.
+
 import { useCallback, useEffect, useState } from &quot;react&quot;;
 import AuthGuard from &quot;@/components/AuthGuard&quot;;
 import CapabilityGuard from &quot;@/components/CapabilityGuard&quot;;
+import { Hero } from &quot;@/components/hub/Hero&quot;;
+import { Button, Notice, RecordCard, Spinner, Textarea } from &quot;@/components/ui&quot;;
 import pb from &quot;@/lib/pocketbase&quot;;
+import { apiFetch } from &quot;@/lib/api-fetch&quot;;
 import { useAuth, hasCapability } from &quot;@/lib/auth&quot;;
-import { Button, Card, Notice, Spinner, Textarea } from &quot;@/components/ui&quot;;
-import { MAX_BODY, type NoticeRecord } from &quot;@/lib/club-notices&quot;;
+import { effectiveCapabilities } from &quot;@/modules/capabilities&quot;;
+import {
+  CLUB_NOTICES_PHOTO,
+  CLUB_NOTICES_POST,
+  CLUB_NOTICES_READ,
+  MAX_BODY,
+  noticeDate,
+  type NoticeRecord,
+} from &quot;@/lib/club-notices&quot;;
 
 function authHeaders(): HeadersInit {
   return { Authorization: `Bearer ${pb.authStore.token}` };
 }
 
-export default function ClubNoticesPage() {
-  return (
-    &lt;AuthGuard&gt;
-      &lt;CapabilityGuard capabilities={[&quot;member&quot;]}&gt;
-        &lt;NoticesInner /&gt;
-      &lt;/CapabilityGuard&gt;
-    &lt;/AuthGuard&gt;
-  );
-}
-
 function NoticesInner() {
-  const { capabilities } = useAuth();
-  const canPost = hasCapability(capabilities, &quot;club_notices&quot;);
+  const { role, capabilities, positions } = useAuth();
+  // SHOW path only: decides whether the box appears. The server re-checks
+  // the committee live on every post.
+  const canPost = hasCapability(effectiveCapabilities(role, capabilities, positions), CLUB_NOTICES_POST);
+
   const [notices, setNotices] = useState&lt;NoticeRecord[] | null&gt;(null);
+  const [loadError, setLoadError] = useState(&quot;&quot;);
   const [draft, setDraft] = useState(&quot;&quot;);
-  const [error, setError] = useState(&quot;&quot;);
+  const [postError, setPostError] = useState(&quot;&quot;);
+  const [saved, setSaved] = useState(false);
   const [saving, setSaving] = useState(false);
 
   const load = useCallback(async () =&gt; {
-    const res = await fetch(&quot;/api/club-notices&quot;, { headers: authHeaders() });
-    if (!res.ok) {
-      setError(&quot;Could not load notices&quot;);
+    try {
+      const data = await apiFetch&lt;{ notices: NoticeRecord[] }&gt;(&quot;/api/club-notices&quot;, { headers: authHeaders() });
+      setNotices(data.notices ?? []);
+      setLoadError(&quot;&quot;);
+    } catch (e) {
+      setLoadError(e instanceof Error ? e.message : &quot;Could not load the notices.&quot;);
       setNotices([]);
-      return;
     }
-    const data = await res.json();
-    setNotices(data.notices ?? []);
   }, []);
 
   useEffect(() =&gt; {
@@ -581,73 +831,185 @@ function NoticesInner() {
 
   async function post() {
     setSaving(true);
-    setError(&quot;&quot;);
-    const res = await fetch(&quot;/api/club-notices&quot;, {
-      method: &quot;POST&quot;,
-      headers: { ...authHeaders(), &quot;Content-Type&quot;: &quot;application/json&quot; },
-      body: JSON.stringify({ body: draft }),
-    });
-    setSaving(false);
-    if (!res.ok) {
-      const data = await res.json().catch(() =&gt; ({}));
-      setError(data.error ?? &quot;Could not save&quot;);
-      return;
+    setPostError(&quot;&quot;);
+    setSaved(false);
+    try {
+      await apiFetch(&quot;/api/club-notices&quot;, {
+        method: &quot;POST&quot;,
+        headers: { ...authHeaders(), &quot;Content-Type&quot;: &quot;application/json&quot; },
+        body: JSON.stringify({ body: draft }),
+      });
+      setDraft(&quot;&quot;);
+      setSaved(true);
+      await load();
+    } catch (e) {
+      setPostError(e instanceof Error ? e.message : &quot;Could not save the notice. Nothing was posted.&quot;);
+    } finally {
+      setSaving(false);
     }
-    setDraft(&quot;&quot;);
-    load();
   }
 
+  const count = notices?.length ?? 0;
+
   return (
-    &lt;div className=&quot;mx-auto max-w-2xl space-y-6 p-4&quot;&gt;
-      &lt;h1 className=&quot;text-2xl font-semibold&quot;&gt;Club Notices&lt;/h1&gt;
+    &lt;div className=&quot;mx-auto max-w-3xl space-y-6 p-4 sm:p-8&quot;&gt;
+      &lt;Hero
+        eyebrow=&quot;Your club&quot;
+        title=&quot;Club Notices&quot;
+        subtitle=&quot;Short notices from your club's Captain and Secretary.&quot;
+        bgImage={CLUB_NOTICES_PHOTO}
+        wash=&quot;green&quot;
+      /&gt;
 
       {canPost &amp;&amp; (
-        &lt;Card&gt;
-          &lt;Textarea
-            label=&quot;New notice&quot;
-            value={draft}
-            onChange={(e) =&gt; setDraft(e.target.value)}
-            maxLength={MAX_BODY}
-            placeholder=&quot;Write a short notice for your club&quot;
-          /&gt;
-          &lt;div className=&quot;mt-3 flex justify-end&quot;&gt;
-            &lt;Button onClick={post} disabled={saving || !draft.trim()}&gt;
-              {saving ? &quot;Posting&quot; : &quot;Post notice&quot;}
+        &lt;RecordCard title=&quot;Post a notice&quot;&gt;
+          &lt;div className=&quot;space-y-3 pt-3&quot;&gt;
+            &lt;Textarea
+              label=&quot;Your notice&quot;
+              value={draft}
+              onChange={(e) =&gt; {
+                setDraft(e.target.value);
+                setSaved(false);
+              }}
+              maxLength={MAX_BODY}
+              placeholder=&quot;For example: Lawn 2 is closed on Tuesday for repairs.&quot;
+            /&gt;
+            &lt;p className=&quot;text-sm text-muted-foreground&quot;&gt;
+              Every member of your club will see it. {MAX_BODY - draft.length} characters left.
+            &lt;/p&gt;
+            {postError &amp;&amp; &lt;Notice variant=&quot;error&quot;&gt;{postError}&lt;/Notice&gt;}
+            {saved &amp;&amp; &lt;Notice variant=&quot;saved&quot;&gt;Posted. Your club can see it now.&lt;/Notice&gt;}
+            &lt;Button size=&quot;lg&quot; onClick={post} loading={saving} disabled={!draft.trim()}&gt;
+              Post this notice
             &lt;/Button&gt;
           &lt;/div&gt;
-        &lt;/Card&gt;
+        &lt;/RecordCard&gt;
       )}
 
-      {error &amp;&amp; &lt;Notice&gt;{error}&lt;/Notice&gt;}
-      {notices === null &amp;&amp; &lt;Spinner /&gt;}
-      {notices?.length === 0 &amp;&amp; &lt;p className=&quot;text-sm opacity-70&quot;&gt;No notices yet.&lt;/p&gt;}
+      {loadError &amp;&amp; &lt;Notice variant=&quot;error&quot;&gt;{loadError}&lt;/Notice&gt;}
+      {notices === null &amp;&amp; (
+        &lt;div className=&quot;flex justify-center py-12&quot;&gt;
+          &lt;Spinner /&gt;
+        &lt;/div&gt;
+      )}
+      {notices !== null &amp;&amp; !loadError &amp;&amp; (
+        &lt;p className=&quot;text-base text-muted-foreground&quot; data-testid=&quot;notices-count&quot;&gt;
+          {count === 0
+            ? &quot;Your club has no notices yet.&quot;
+            : count === 1
+              ? &quot;One notice from your club.&quot;
+              : `${count} notices from your club, newest first.`}
+        &lt;/p&gt;
+      )}
       {notices?.map((n) =&gt; (
-        &lt;Card key={n.id}&gt;
-          &lt;p className=&quot;whitespace-pre-wrap&quot;&gt;{n.body}&lt;/p&gt;
-          &lt;p className=&quot;mt-2 text-xs opacity-60&quot;&gt;
-            {new Date(n.created).toLocaleDateString(&quot;en-AU&quot;, {
-              day: &quot;numeric&quot;,
-              month: &quot;long&quot;,
-              year: &quot;numeric&quot;,
-            })}
-          &lt;/p&gt;
-        &lt;/Card&gt;
+        &lt;RecordCard key={n.id} title={noticeDate(n.created)}&gt;
+          &lt;p className=&quot;whitespace-pre-wrap pt-2 text-base&quot;&gt;{n.body}&lt;/p&gt;
+        &lt;/RecordCard&gt;
       ))}
     &lt;/div&gt;
   );
 }
+
+export default function ClubNoticesPage() {
+  return (
+    &lt;AuthGuard&gt;
+      &lt;CapabilityGuard capabilities={CLUB_NOTICES_READ}&gt;
+        &lt;NoticesInner /&gt;
+      &lt;/CapabilityGuard&gt;
+    &lt;/AuthGuard&gt;
+  );
+}
 </code></pre>
-<p>The shared kit exports: <code>Button, LinkButton, Card, Input, SearchInput, Select, Textarea, Checkbox, ListPicker, ToggleGroup, Table, ScheduleRow, Spinner, Notice, NavTile, DemoBadge, HonourBoard, SectionHead, ToastProvider, useToast, Skeleton, SkeletonCard, SkeletonTableRows, SkeletonMemberCard, RecordCard, RecordRow, RecordEditRow, RecordFieldRow</code>. Import them from <code>@/components/ui</code>. Guards are default exports one level up: <code>@/components/AuthGuard</code>, <code>@/components/CapabilityGuard</code>, <code>@/components/RoleGuard</code>.</p>
-<p>Use the kit for every control. Do not bring in another component library.</p>
+<p><strong>The page guard names a list; it never types one.</strong> <code>&lt;CapabilityGuard capabilities={CLUB_NOTICES_READ}&gt;</code>, imported from your own lib file. Our app-wide test fails any page that types its own list of tags.</p>
+<p><strong>The page only decides what to show.</strong> Hiding the post box is a courtesy. The server route is the real gate. To decide what to show, read the person's tags through <code>effectiveCapabilities(role, capabilities, positions)</code>, as the example does, so seats and removed cards count.</p>
+<p><strong>The look.</strong> MyCroquet has one look. Do not invent a new one.</p>
+<ul>
+<li><strong><code>Hero</code> at the top of every page</strong>, from <code>@/components/hub/Hero</code>. Never a bare <code>&lt;h1&gt;</code>. Props: <code>eyebrow</code>, <code>title</code>, <code>subtitle</code>, <code>bgImage</code>, <code>wash</code> (<code>"maroon"</code> or <code>"green"</code>), and an optional <code>stat</code> when there is one real number worth showing.</li>
+<li><strong>A real photo.</strong> <code>bgImage</code> is a real photo the app already holds, never a drawing or a made-up picture. The example uses <code>/img/home/cards/club-profile-clubhouse.jpg</code>. If none fits, say what you want under "Open questions" in <code>MODULE.md</code> and we will find a real one.</li>
+<li><strong><code>apiFetch</code> for every call</strong>, from <code>@/lib/api-fetch</code>. Never a bare <code>fetch</code>. It times out, and it turns every failure into one plain message a member can act on. On a 4xx it throws an error carrying the server's own message, plus <code>status</code> and <code>code</code>.</li>
+<li><strong>The kit for every control.</strong> Import from <code>@/components/ui</code>: <code>Button, LinkButton, Card, Input, SearchInput, Select, Textarea, Checkbox, Switch, ListPicker, ToggleGroup, Tabs, Table, ScheduleRow, Spinner, Notice, StatusChip, ActionCard, CheckNote, NavTile, DemoBadge, HonourBoard, SectionHead, ToastProvider, useToast, Skeleton, SkeletonCard, SkeletonTableRows, SkeletonMemberCard, RecordCard, RecordRow, RecordEditRow, RecordFieldRow, RecordSheet, RecordGroup</code>. Guards are default exports one level up: <code>@/components/AuthGuard</code>, <code>@/components/CapabilityGuard</code>, <code>@/components/RoleGuard</code>. Do not bring in another component library.</li>
+<li><strong>Buttons look the same everywhere.</strong> Use <code>Button</code> or <code>LinkButton</code> with their own <code>variant</code> and <code>size</code>. Never give a button your own corner (<code>rounded-...</code>) or colour. The corner comes from one shared setting, so a change to it changes every button at once. A test fails a build that writes its own button corner.</li>
+<li><strong>Groups of details sit on a soft colour.</strong> When a page lists details in groups, use <code>RecordSheet</code> with <code>RecordGroup</code>, and give each group a <code>tint</code> from 1 to 5. Never pick your own background colour.</li>
+<li><strong>Colours and sizes come from the kit's names</strong>, such as <code>text-muted-foreground</code>, <code>border-border</code> and <code>bg-surface</code>. No hex colours. No one-off text sizes.</li>
+<li><strong>No training needed.</strong> A member using the screen for the first time must manage without a help page or a tour. Label everything in plain words.</li>
+<li>Member pages are <code>max-w-3xl</code>. Touch targets are at least 44 pixels tall.</li>
+</ul>
 <p>Prop contracts you will need most:</p>
 <ul>
 <li><code>Input</code>, <code>Textarea</code>, <code>Select</code> all <strong>require</strong> a <code>label</code> string. They accept every normal HTML attribute for their element (<code>value</code>, <code>onChange</code>, <code>placeholder</code>, <code>maxLength</code>, <code>disabled</code>) plus an optional <code>error</code> string.</li>
 <li><code>Select</code> also takes <code>options: { value: string; label: string }[]</code> and an optional <code>placeholder</code>. It renders a native select, so <code>onChange</code> gives you <code>e.target.value</code>.</li>
-<li><code>Card</code> takes an optional <code>title</code> and children. <code>Notice</code> takes children and an optional <code>variant</code>, default is an error style. <code>Button</code> is a normal button.</li>
+<li><code>Button</code> takes <code>variant</code> (<code>primary</code>, <code>secondary</code>, <code>ghost</code>, <code>danger</code>, <code>outline</code>, <code>greenOutline</code>, <code>maroonOutline</code>, <code>quiet</code>), <code>size</code> (<code>sm</code>, <code>default</code>, <code>lg</code>, <code>icon</code>), <code>loading</code> and <code>fullWidth</code>.</li>
+<li><code>RecordCard</code> takes a <code>title</code> and children. <code>Notice</code> takes children and a <code>variant</code>: <code>error</code> (the default), <code>saved</code>, <code>advisory</code> or <code>plain</code>.</li>
 </ul>
-<h3 id="45-srclibclub-noticestestts">4.5 <code>src/lib/club-notices.test.ts</code></h3>
+<h3 id="45-the-unit-tests">4.5 The unit tests</h3>
+<p>Two unit test files, plus the browser test in section 4.6.</p>
+<p><strong>Which tests you can run yourself.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Where it runs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/lib/&lt;id&gt;.test.ts</code>, the logic and the lists</td>
+<td>On your own machine. It needs nothing from our app.</td>
+</tr>
+<tr>
+<td><code>src/app/(frontend)/api/&lt;id&gt;/__tests__/route.test.ts</code>, the route</td>
+<td>Only inside our app. You write it; we run it at intake and send you the results.</td>
+</tr>
+<tr>
+<td><code>tests/&lt;id&gt;.staging.spec.ts</code>, the browser test</td>
+<td>Only against our staging site. You write it; we run it at intake and send you the results.</td>
+</tr>
+</tbody>
+</table>
+<p>To run the logic test on your own machine, keep two small files in a working folder, beside your package and outside it:</p>
+<pre><code>my-work/
+  package.json             { &quot;private&quot;: true, &quot;type&quot;: &quot;module&quot;, &quot;devDependencies&quot;: { &quot;vitest&quot;: &quot;^4.1.0&quot; } }
+  vitest.config.ts         (below)
+  mycroquet-module-&lt;id&gt;/   your package
+</code></pre>
+<pre><code class="language-ts">import { defineConfig } from &quot;vitest/config&quot;;
+import path from &quot;node:path&quot;;
+
+// Run from inside your package folder. &quot;@&quot; points at the package's own src.
+export default defineConfig({
+  resolve: { alias: { &quot;@&quot;: path.resolve(process.cwd(), &quot;src&quot;) } },
+});
+</code></pre>
+<p>Run <code>npm install</code> once in <code>my-work</code>. Then, from inside your package folder: <code>npx vitest run --config ../vitest.config.ts src/lib/&lt;id&gt;.test.ts</code>. The worked example's logic test passes this way, 12 of 12. This works only while your lib file and your manifest import nothing but types from the app (<code>import type</code>). Do not put <code>package.json</code>, <code>vitest.config.ts</code> or <code>node_modules</code> inside the package you hand in.</p>
+<p><code>src/lib/club-notices.test.ts</code> checks the logic, checks that the manifest's copy of the lists agrees with the lib's, and checks that the page and the route name the shared lists and never type a tag:</p>
 <pre><code class="language-ts">import { describe, it, expect } from &quot;vitest&quot;;
-import { validateBody, MAX_BODY } from &quot;./club-notices&quot;;
+import { readFileSync } from &quot;node:fs&quot;;
+import { join } from &quot;node:path&quot;;
+import { clubNotices } from &quot;@/modules/club-notices&quot;;
+import {
+  CLUB_NOTICES_POST,
+  CLUB_NOTICES_READ,
+  CLUB_NOTICES_TAG,
+  MAX_BODY,
+  MODULE_ID,
+  NOTICES_COLLECTION,
+  noticeDate,
+  validateBody,
+} from &quot;./club-notices&quot;;
+
+const APP = join(process.cwd(), &quot;src&quot;, &quot;app&quot;, &quot;(frontend)&quot;);
+const PAGE = join(APP, &quot;club-notices&quot;, &quot;page.tsx&quot;);
+const ROUTE = join(APP, &quot;api&quot;, &quot;club-notices&quot;, &quot;route.ts&quot;);
+
+/** The source with comments taken out, so a list typed in a comment does not count. */
+function code(file: string): string {
+  return readFileSync(file, &quot;utf-8&quot;).replace(/\/\*[\s\S]*?\*\//g, &quot;&quot;).replace(/(^|[^:])\/\/.*$/gm, &quot;$1&quot;);
+}
+
+function anyOf(req: unknown): string[] {
+  expect(req, &quot;not an any-of requirement&quot;).toHaveProperty(&quot;anyCapability&quot;);
+  return [...(req as { anyCapability: readonly string[] }).anyCapability].sort();
+}
 
 describe(&quot;validateBody&quot;, () =&gt; {
   it(&quot;rejects empty&quot;, () =&gt; {
@@ -662,22 +1024,358 @@ describe(&quot;validateBody&quot;, () =&gt; {
     expect(validateBody(&quot;Lawn 2 closed Tuesday for repairs.&quot;)).toBeNull();
   });
 });
+
+describe(&quot;noticeDate&quot;, () =&gt; {
+  it(&quot;writes the day in Queensland time, in words&quot;, () =&gt; {
+    // 14:30 UTC on the 25th is 00:30 on the 26th in Brisbane.
+    expect(noticeDate(&quot;2026-10-25 14:30:00.000Z&quot;)).toBe(&quot;26 October 2026&quot;);
+  });
+  it(&quot;answers blank for a value that is not a date&quot;, () =&gt; {
+    expect(noticeDate(&quot;&quot;)).toBe(&quot;&quot;);
+  });
+});
+
+describe(&quot;the manifest's copy of the lists agrees with this module's own lists&quot;, () =&gt; {
+  // The manifest cannot import from @/lib (it runs in edge middleware), so it
+  // types the lists again. This is the check that the two copies still agree.
+  it(&quot;same id and collection&quot;, () =&gt; {
+    expect(clubNotices.contract.id).toBe(MODULE_ID);
+    expect(clubNotices.contract.collections).toEqual([NOTICES_COLLECTION]);
+  });
+
+  it(&quot;the menu link asks for exactly the read list&quot;, () =&gt; {
+    expect(clubNotices.nav).toHaveLength(1);
+    expect(anyOf(clubNotices.nav[0].requires)).toEqual([...CLUB_NOTICES_READ].sort());
+  });
+
+  it(&quot;contract.requires names every card the module uses: read and post&quot;, () =&gt; {
+    expect(anyOf(clubNotices.contract.requires)).toEqual([...new Set([...CLUB_NOTICES_READ, ...CLUB_NOTICES_POST])].sort());
+    expect(CLUB_NOTICES_POST).toEqual([CLUB_NOTICES_TAG]);
+  });
+
+  it(&quot;explicitOnly is off on both, as MODULE.md says&quot;, () =&gt; {
+    expect(clubNotices.contract.requires.explicitOnly).toBeFalsy();
+    expect(clubNotices.nav[0].requires.explicitOnly).toBeFalsy();
+  });
+
+  it(&quot;ships dark&quot;, () =&gt; {
+    expect(clubNotices.contract.enabled).toBe(false);
+  });
+});
+
+describe(&quot;the page and the route read the shared lists, never a typed list&quot;, () =&gt; {
+  it(&quot;the page guard names CLUB_NOTICES_READ and types no tag&quot;, () =&gt; {
+    const src = code(PAGE);
+    expect(src).toMatch(/&lt;CapabilityGuard\s+capabilities=\{CLUB_NOTICES_READ\}&gt;/);
+    expect(src).not.toMatch(/capabilities=\{\[/);
+    expect(src).not.toMatch(/[&quot;']club_notices[&quot;']/);
+  });
+
+  it(&quot;the route gates on the shared names and types no tag&quot;, () =&gt; {
+    const src = code(ROUTE);
+    expect(src).toContain(&quot;hasMemberAccessTo(user, MODULE_ID)&quot;);
+    expect(src).toContain(&quot;requirePositionOrCustomAccess(user, CLUB_NOTICES_TAG, CLUB_NOTICES_POST,&quot;);
+    expect(src).not.toMatch(/hasCapabilityServer\(/);
+    expect(src).not.toMatch(/[&quot;'](member|club_notices)[&quot;']/);
+  });
+});
+</code></pre>
+<p><code>src/app/(frontend)/api/club-notices/__tests__/route.test.ts</code> calls the real route. It fakes only the sign-in check and the database. The access decisions are the app's real ones. Copy this shape. Your route test must prove the <strong>refusals</strong>, not only the happy path:</p>
+<ul>
+<li>a member who removed the card is refused;</li>
+<li>a member with no seat cannot act;</li>
+<li>a seat in another position, or at another club, gives nothing;</li>
+<li>a seat the club has not confirmed gives nothing;</li>
+<li>a position cached on the login, with no seat behind it, gives nothing;</li>
+<li>a club named in the request is ignored;</li>
+<li>what the association's admin can and cannot reach;</li>
+<li>every refusal writes nothing.</li>
+</ul>
+<p><strong>The fake committee.</strong> The route test fakes our committee table, <code>club_officeholders</code>. Each row is <code>{ member, club, position, data_status }</code>. <code>data_status: "current"</code> is a seat the club has confirmed; any other value gives nothing. That table is ours. Your routes never read it: the access helpers do. In your route test, copy the example's fake as it is, and use only those four fields.</p>
+<pre><code class="language-ts">/**
+ * /api/club-notices: who may read, who may post, and what each one gets.
+ *
+ * Only the sign-in check and the database are faked. The access decisions are
+ * the app's real ones: hasMemberAccessTo, requirePositionOrCustomAccess and
+ * the live committee read behind it. The committee is a fake
+ * club_officeholders table the real resolver reads, so a stale position cached
+ * on the login cannot pass, exactly as on the real site.
+ *
+ * The &quot;may post&quot; tests need the POSITION_GRANTS row MODULE.md asks for
+ * (club_notices: captain, secretary). Without it they fail, which is the point.
+ */
+
+import { describe, it, expect, vi, beforeEach } from &quot;vitest&quot;;
+import { NextRequest } from &quot;next/server&quot;;
+
+const mockVerifyAuth = vi.fn();
+vi.mock(&quot;@/lib/api-auth&quot;, async (importOriginal) =&gt; {
+  const actual = await importOriginal&lt;typeof import(&quot;@/lib/api-auth&quot;)&gt;();
+  return { ...actual, verifyAuth: (...args: unknown[]) =&gt; mockVerifyAuth(...args) };
+});
+vi.mock(&quot;@/lib/api-module-gate&quot;, () =&gt; ({ requireModuleApi: () =&gt; null }));
+
+type Row = Record&lt;string, unknown&gt;;
+const db: Record&lt;string, Row[]&gt; = {};
+const created: Row[] = [];
+
+/** pb.filter(): kept as data, so the fake can apply the bound values. */
+function filter(expr: string, params: Record&lt;string, unknown&gt;): string {
+  return JSON.stringify({ expr, params });
+}
+
+function matches(row: Row, f: string | undefined): boolean {
+  if (!f) return true;
+  const { expr, params } = JSON.parse(f) as { expr: string; params: Record&lt;string, unknown&gt; };
+  // Each &quot;field = {:name}&quot; clause, joined by &amp;&amp;.
+  return expr.split(&quot;&amp;&amp;&quot;).every((clause) =&gt; {
+    const m = /^\s*(\w+)\s*=\s*\{:(\w+)\}\s*$/.exec(clause);
+    if (!m) throw new Error(`fake PB cannot read filter clause: ${clause}`);
+    return row[m[1]] === params[m[2]];
+  });
+}
+
+const fakePB = {
+  filter,
+  collection: (name: string) =&gt; ({
+    getFullList: async (opts: { filter?: string } = {}) =&gt; (db[name] ?? []).filter((r) =&gt; matches(r, opts.filter)),
+    getList: async (_page: number, _per: number, opts: { filter?: string } = {}) =&gt; ({
+      items: (db[name] ?? []).filter((r) =&gt; matches(r, opts.filter)),
+    }),
+    create: async (data: Row) =&gt; {
+      const row = { id: `n${created.length + 1}`, ...data };
+      created.push({ collection: name, ...row });
+      return row;
+    },
+  }),
+};
+
+vi.mock(&quot;@/lib/pocketbase-admin&quot;, () =&gt; ({
+  getAdminPB: async () =&gt; fakePB,
+  withAdminPB: async (fn: (pb: unknown) =&gt; unknown) =&gt; fn(fakePB),
+}));
+
+import { GET, POST } from &quot;../route&quot;;
+
+const CLUB_A = &quot;club-a&quot;;
+const CLUB_B = &quot;club-b&quot;;
+
+/** A plain member of club A. Each test changes only what it is about. */
+const MEMBER = {
+  role: &quot;player&quot;,
+  email: &quot;member@club-a.test&quot;,
+  memberId: &quot;m-plain&quot;,
+  userId: &quot;u-plain&quot;,
+  clubId: CLUB_A,
+  capabilities: [] as string[],
+  positions: [] as string[],
+};
+
+function seat(member: string, club: string, position: string, data_status = &quot;current&quot;) {
+  db.club_officeholders.push({ member, club, position, data_status });
+}
+
+function getReq() {
+  return new NextRequest(&quot;http://localhost/api/club-notices&quot;, { headers: { Authorization: &quot;Bearer t&quot; } });
+}
+
+function postReq(body: unknown) {
+  return new NextRequest(&quot;http://localhost/api/club-notices&quot;, {
+    method: &quot;POST&quot;,
+    headers: { Authorization: &quot;Bearer t&quot;, &quot;Content-Type&quot;: &quot;application/json&quot; },
+    body: JSON.stringify(body),
+  });
+}
+
+beforeEach(() =&gt; {
+  mockVerifyAuth.mockReset();
+  mockVerifyAuth.mockResolvedValue(MEMBER);
+  created.length = 0;
+  db.club_officeholders = [];
+  db.club_notice_posts = [
+    { id: &quot;a1&quot;, club: CLUB_A, author: &quot;u-cap&quot;, body: &quot;Lawn 2 closed Tuesday.&quot; },
+    { id: &quot;b1&quot;, club: CLUB_B, author: &quot;u-other&quot;, body: &quot;Club B only: AGM moved.&quot; },
+  ];
+});
+
+describe(&quot;GET: any member reads their OWN club's notices&quot;, () =&gt; {
+  it(&quot;a plain member gets club A's notices and never club B's&quot;, async () =&gt; {
+    const res = await GET(getReq());
+    expect(res.status).toBe(200);
+    const { notices } = await res.json();
+    expect(notices.map((n: Row) =&gt; n.id)).toEqual([&quot;a1&quot;]);
+  });
+
+  it(&quot;a club B member gets only club B's&quot;, async () =&gt; {
+    mockVerifyAuth.mockResolvedValue({ ...MEMBER, clubId: CLUB_B });
+    const { notices } = await (await GET(getReq())).json();
+    expect(notices.map((n: Row) =&gt; n.id)).toEqual([&quot;b1&quot;]);
+  });
+
+  it(&quot;a ?club= in the address is ignored: the club comes from the login&quot;, async () =&gt; {
+    const req = new NextRequest(`http://localhost/api/club-notices?club=${CLUB_B}`, {
+      headers: { Authorization: &quot;Bearer t&quot; },
+    });
+    const { notices } = await (await GET(req)).json();
+    expect(notices.map((n: Row) =&gt; n.id)).toEqual([&quot;a1&quot;]);
+  });
+
+  it(&quot;a login with no club gets an empty list, not every club's&quot;, async () =&gt; {
+    mockVerifyAuth.mockResolvedValue({ ...MEMBER, clubId: undefined });
+    expect(await (await GET(getReq())).json()).toEqual({ notices: [] });
+  });
+
+  it(&quot;a member who removed the Club Notices card is refused&quot;, async () =&gt; {
+    mockVerifyAuth.mockResolvedValue({ ...MEMBER, capabilities: [&quot;no:module:club-notices&quot;] });
+    expect((await GET(getReq())).status).toBe(403);
+  });
+
+  it(&quot;not signed in: 401&quot;, async () =&gt; {
+    mockVerifyAuth.mockRejectedValue(new Error(&quot;bad token&quot;));
+    expect((await GET(getReq())).status).toBe(401);
+  });
+});
+
+describe(&quot;POST: the club's Captain and Secretary post, from their committee seat&quot;, () =&gt; {
+  it(&quot;a current Captain of club A may post, and the notice lands on club A&quot;, async () =&gt; {
+    seat(&quot;m-cap&quot;, CLUB_A, &quot;captain&quot;);
+    mockVerifyAuth.mockResolvedValue({ ...MEMBER, memberId: &quot;m-cap&quot;, userId: &quot;u-cap&quot; });
+    const res = await POST(postReq({ body: &quot;  Lawn 3 open again.  &quot; }));
+    expect(res.status).toBe(201);
+    expect(created).toEqual([
+      { collection: &quot;club_notice_posts&quot;, id: &quot;n1&quot;, club: CLUB_A, author: &quot;u-cap&quot;, body: &quot;Lawn 3 open again.&quot; },
+    ]);
+  });
+
+  it(&quot;a current Secretary of club A may post&quot;, async () =&gt; {
+    seat(&quot;m-sec&quot;, CLUB_A, &quot;secretary&quot;);
+    mockVerifyAuth.mockResolvedValue({ ...MEMBER, memberId: &quot;m-sec&quot;, userId: &quot;u-sec&quot; });
+    expect((await POST(postReq({ body: &quot;Fees due 1 July.&quot; }))).status).toBe(201);
+  });
+
+  it(&quot;a club in the request body is ignored: the notice goes to the poster's own club&quot;, async () =&gt; {
+    seat(&quot;m-cap&quot;, CLUB_A, &quot;captain&quot;);
+    mockVerifyAuth.mockResolvedValue({ ...MEMBER, memberId: &quot;m-cap&quot;, userId: &quot;u-cap&quot; });
+    await POST(postReq({ body: &quot;Hello&quot;, club: CLUB_B }));
+    expect(created[0].club).toBe(CLUB_A);
+  });
+
+  it(&quot;someone gifted the club_notices card may post without a seat&quot;, async () =&gt; {
+    mockVerifyAuth.mockResolvedValue({ ...MEMBER, capabilities: [&quot;club_notices&quot;] });
+    expect((await POST(postReq({ body: &quot;Working bee Saturday.&quot; }))).status).toBe(201);
+  });
+});
+
+describe(&quot;POST: everyone else is refused, and nothing is written&quot;, () =&gt; {
+  it(&quot;a member with no position cannot post&quot;, async () =&gt; {
+    const res = await POST(postReq({ body: &quot;Hi&quot; }));
+    expect(res.status).toBe(403);
+    expect((await res.json()).code).toBe(&quot;position_required&quot;);
+    expect(created).toEqual([]);
+  });
+
+  it(&quot;another committee position (treasurer, committee member) does not give posting&quot;, async () =&gt; {
+    seat(&quot;m-tre&quot;, CLUB_A, &quot;treasurer&quot;);
+    seat(&quot;m-tre&quot;, CLUB_A, &quot;committee_member&quot;);
+    mockVerifyAuth.mockResolvedValue({ ...MEMBER, memberId: &quot;m-tre&quot; });
+    expect((await POST(postReq({ body: &quot;Hi&quot; }))).status).toBe(403);
+    expect(created).toEqual([]);
+  });
+
+  it(&quot;a position cached on the login, with no live seat behind it, cannot post&quot;, async () =&gt; {
+    mockVerifyAuth.mockResolvedValue({ ...MEMBER, positions: [&quot;captain&quot;] });
+    expect((await POST(postReq({ body: &quot;Hi&quot; }))).status).toBe(403);
+    expect(created).toEqual([]);
+  });
+
+  it(&quot;a seat that is not confirmed yet gives nothing&quot;, async () =&gt; {
+    seat(&quot;m-cap&quot;, CLUB_A, &quot;captain&quot;, &quot;unconfirmed&quot;);
+    mockVerifyAuth.mockResolvedValue({ ...MEMBER, memberId: &quot;m-cap&quot; });
+    expect((await POST(postReq({ body: &quot;Hi&quot; }))).status).toBe(403);
+  });
+
+  it(&quot;a Captain of ANOTHER club cannot post at their own login's club&quot;, async () =&gt; {
+    seat(&quot;m-cap&quot;, CLUB_B, &quot;captain&quot;);
+    mockVerifyAuth.mockResolvedValue({ ...MEMBER, memberId: &quot;m-cap&quot;, clubId: CLUB_A });
+    expect((await POST(postReq({ body: &quot;Hi&quot; }))).status).toBe(403);
+    expect(created).toEqual([]);
+  });
+
+  it(&quot;a Captain who removed the club_notices card cannot post (and can still read)&quot;, async () =&gt; {
+    seat(&quot;m-cap&quot;, CLUB_A, &quot;captain&quot;);
+    const removed = { ...MEMBER, memberId: &quot;m-cap&quot;, capabilities: [&quot;no:club_notices@club_notices&quot;] };
+    mockVerifyAuth.mockResolvedValue(removed);
+    expect((await POST(postReq({ body: &quot;Hi&quot; }))).status).toBe(403);
+    expect((await GET(getReq())).status).toBe(200);
+    expect(created).toEqual([]);
+  });
+
+  it(&quot;a Captain who removed the whole Club Notices card cannot post&quot;, async () =&gt; {
+    seat(&quot;m-cap&quot;, CLUB_A, &quot;captain&quot;);
+    mockVerifyAuth.mockResolvedValue({ ...MEMBER, memberId: &quot;m-cap&quot;, capabilities: [&quot;no:module:club-notices&quot;] });
+    expect((await POST(postReq({ body: &quot;Hi&quot; }))).status).toBe(403);
+    expect(created).toEqual([]);
+  });
+
+  it(&quot;an empty notice is refused&quot;, async () =&gt; {
+    seat(&quot;m-cap&quot;, CLUB_A, &quot;captain&quot;);
+    mockVerifyAuth.mockResolvedValue({ ...MEMBER, memberId: &quot;m-cap&quot; });
+    expect((await POST(postReq({ body: &quot;   &quot; }))).status).toBe(400);
+    expect(created).toEqual([]);
+  });
+});
+
+describe(&quot;CAQ admins (explicitOnly is off, see MODULE.md)&quot;, () =&gt; {
+  const ADMIN = { ...MEMBER, role: &quot;caq_admin&quot;, memberId: &quot;m-admin&quot;, userId: &quot;u-admin&quot; };
+
+  it(&quot;reads and posts for the club on their own login, with no seat&quot;, async () =&gt; {
+    mockVerifyAuth.mockResolvedValue(ADMIN);
+    const { notices } = await (await GET(getReq())).json();
+    expect(notices.map((n: Row) =&gt; n.id)).toEqual([&quot;a1&quot;]);
+    expect((await POST(postReq({ body: &quot;From CAQ.&quot; }))).status).toBe(201);
+    expect(created[0].club).toBe(CLUB_A);
+  });
+
+  it(&quot;never reaches another club: with no club on the login, nothing to read and nowhere to post&quot;, async () =&gt; {
+    mockVerifyAuth.mockResolvedValue({ ...ADMIN, clubId: undefined });
+    expect(await (await GET(getReq())).json()).toEqual({ notices: [] });
+    expect((await POST(postReq({ body: &quot;Hi&quot;, club: CLUB_B }))).status).toBe(403);
+    expect(created).toEqual([]);
+  });
+});
 </code></pre>
 <h3 id="46-testsclub-noticesstagingspects">4.6 <code>tests/club-notices.staging.spec.ts</code></h3>
-<p>A browser test that runs against our staging site. You cannot run it. Write it anyway so we can. Our helper file <code>./helpers</code> exports <code>login(page, email)</code>, <code>ADMIN_EMAIL</code>, <code>PLAYER_EMAIL</code>, <code>CLUBADMIN_EMAIL</code>, <code>CLUBADMIN2_EMAIL</code> (a second club, for cross-club tests), <code>TEST_PREFIX</code> and <code>uniqueName()</code>.</p>
+<p>A browser test that runs against our staging site. You cannot run it. Write it anyway: we run it at intake and send you the results. Our helper file <code>./helpers</code> exports <code>login(page, email)</code>, <code>ADMIN_EMAIL</code>, <code>PLAYER_EMAIL</code>, <code>CLUBADMIN_EMAIL</code>, <code>CLUBADMIN2_EMAIL</code>, <code>TEST_PREFIX</code> and <code>uniqueName()</code>.</p>
+<ul>
+<li><code>ADMIN_EMAIL</code> is the association's admin.</li>
+<li><code>PLAYER_EMAIL</code> is a plain member.</li>
+<li><code>CLUBADMIN_EMAIL</code> and <code>CLUBADMIN2_EMAIL</code> are club-side logins at two different clubs, for cross-club tests.</li>
+</ul>
+<p>Staging data changes, and which committee seats these logins hold is not fixed. So do not write a browser test that depends on a seat. Your route tests prove the seat rules.</p>
 <pre><code class="language-ts">import { test, expect } from &quot;@playwright/test&quot;;
 import { login, ADMIN_EMAIL } from &quot;./helpers&quot;;
 
+// Runs against the staging site, where the module is lit by its allowedHosts
+// entry while it is still dark on the live site. The access rules themselves
+// (who may post, other clubs, removed cards) are proved by the unit tests in
+// src/app/(frontend)/api/club-notices/__tests__/route.test.ts.
+
 test.describe(&quot;club-notices&quot;, () =&gt; {
-  test(&quot;a member sees the notices page&quot;, async ({ page }) =&gt; {
+  test(&quot;a signed-in member sees the notices page&quot;, async ({ page }) =&gt; {
     await login(page, ADMIN_EMAIL);
     await page.goto(&quot;/club-notices&quot;);
-    await expect(page.getByRole(&quot;heading&quot;, { name: &quot;Club Notices&quot; })).toBeVisible();
+    await expect(page.getByRole(&quot;heading&quot;, { level: 1, name: &quot;Club Notices&quot; })).toBeVisible();
+    await expect(page.getByTestId(&quot;notices-count&quot;)).toBeVisible();
   });
 
-  test(&quot;the API refuses an unauthenticated call&quot;, async ({ request }) =&gt; {
+  test(&quot;reading without signing in is refused&quot;, async ({ request }) =&gt; {
     const res = await request.get(&quot;/api/club-notices&quot;);
     expect([401, 404]).toContain(res.status()); // 404 when dark, 401 when lit
+  });
+
+  test(&quot;posting without signing in is refused and writes nothing&quot;, async ({ request }) =&gt; {
+    const res = await request.post(&quot;/api/club-notices&quot;, { data: { body: &quot;should not land&quot; } });
+    expect([401, 404]).toContain(res.status());
   });
 });
 </code></pre>
@@ -687,40 +1385,140 @@ test.describe(&quot;club-notices&quot;, () =&gt; {
   &quot;instance&quot;: &quot;core&quot;,
   &quot;collections&quot;: [
     {
-      &quot;name&quot;: &quot;club_notices&quot;,
+      &quot;name&quot;: &quot;club_notice_posts&quot;,
       &quot;type&quot;: &quot;base&quot;,
       &quot;fields&quot;: [
         { &quot;name&quot;: &quot;club&quot;,   &quot;type&quot;: &quot;relation&quot;, &quot;collection&quot;: &quot;clubs&quot;, &quot;required&quot;: true, &quot;maxSelect&quot;: 1 },
         { &quot;name&quot;: &quot;author&quot;, &quot;type&quot;: &quot;relation&quot;, &quot;collection&quot;: &quot;users&quot;, &quot;required&quot;: true, &quot;maxSelect&quot;: 1 },
         { &quot;name&quot;: &quot;body&quot;,   &quot;type&quot;: &quot;text&quot;, &quot;required&quot;: true, &quot;max&quot;: 500 }
       ],
-      &quot;indexes&quot;: [&quot;CREATE INDEX idx_club_notices_club ON club_notices (club)&quot;],
+      &quot;indexes&quot;: [&quot;CREATE INDEX idx_club_notice_posts_club ON club_notice_posts (club)&quot;],
       &quot;rules&quot;: { &quot;list&quot;: null, &quot;view&quot;: null, &quot;create&quot;: null, &quot;update&quot;: null, &quot;delete&quot;: null }
     }
   ]
 }
 </code></pre>
+<p><strong><code>instance</code></strong> is which of our databases holds the collection. Use <code>"core"</code>. It holds members, clubs, logins and the tables of nearly every module. We have a few others for our own services. If you think your data belongs elsewhere, say why under "Open questions" and we decide on intake.</p>
 <p><code>created</code> and <code>updated</code> autodate fields are added for you. Field types available: <code>text</code>, <code>number</code>, <code>bool</code>, <code>email</code>, <code>url</code>, <code>date</code>, <code>select</code>, <code>relation</code>, <code>file</code>, <code>json</code>, <code>editor</code>.</p>
 <p>A <code>select</code> field lists its choices: <code>{ "name": "status", "type": "select", "values": ["open", "closed"], "maxSelect": 1 }</code>.</p>
 <p><strong>Collections that already exist and you may relate to:</strong> <code>users</code> (the login record, holds <code>role</code> and <code>capabilities</code>), <code>members</code> (the person, holds names), <code>clubs</code> (the club). Relate to these by id. Do not copy their fields into your own collection.</p>
-<p>If you suspect a collection for your idea already exists (lawns, events, documents), do not build a parallel one. Write it under "Open questions" in <code>MODULE.md</code> and we will tell you.</p>
+<p><strong>Name it after your module</strong> (section 3, "Collection names"). If you suspect a collection for your idea already exists (lawns, events, documents), do not build a parallel one. Write it under "Open questions" in <code>MODULE.md</code> and we will tell you.</p>
+<p><strong>Stopping the same thing being written twice.</strong> <code>indexes</code> takes PocketBase index lines. A unique index makes the database refuse a second row with the same values, for example <code>"CREATE UNIQUE INDEX idx_lawn_booking_slot ON lawn_booking_slots (lawn, day, start)"</code>. Your route then turns that refusal into a plain message, such as "Someone has just booked that lawn."</p>
+<p><strong>Data questions.</strong> You cannot see our data, so some questions only we can answer: is there already a table for lawns, which club fields exist, how to stop two people booking the same slot. Ask each one under "Open questions" in <code>MODULE.md</code>. We tell you which existing tables and fields you may read, and how to stop double writes.</p>
+<h3 id="48-demo-datajson">4.8 <code>demo-data.json</code></h3>
+<p>Optional. Made-up records for our public demo site, so people can see your module working without any real data. Made-up clubs and made-up people only. Never a real name, email or phone number.</p>
+<pre><code class="language-json">{
+  &quot;_about&quot;: &quot;Made-up notices for the public demo. Made-up clubs and made-up people only. Each $ref points at a demo club or demo login. user:secretary is the Secretary at Bottlebrush Bay; user:handicapper is the Captain at Jacaranda Downs. So each author holds a posting seat at their notice's club.&quot;,
+  &quot;module&quot;: &quot;club-notices&quot;,
+  &quot;records&quot;: [
+    {
+      &quot;collection&quot;: &quot;club_notice_posts&quot;,
+      &quot;key&quot;: { &quot;club&quot;: { &quot;$ref&quot;: &quot;club:demo-bottlebrush-bay&quot; }, &quot;body&quot;: &quot;Lawn 2 is closed on Tuesday morning for coring. Lawns 1 and 3 are open as usual.&quot; },
+      &quot;data&quot;: { &quot;author&quot;: { &quot;$ref&quot;: &quot;user:secretary&quot; } }
+    },
+    {
+      &quot;collection&quot;: &quot;club_notice_posts&quot;,
+      &quot;key&quot;: { &quot;club&quot;: { &quot;$ref&quot;: &quot;club:demo-bottlebrush-bay&quot; }, &quot;body&quot;: &quot;Working bee this Saturday from 8 am. Bring gloves; morning tea is on the club.&quot; },
+      &quot;data&quot;: { &quot;author&quot;: { &quot;$ref&quot;: &quot;user:secretary&quot; } }
+    },
+    {
+      &quot;collection&quot;: &quot;club_notice_posts&quot;,
+      &quot;key&quot;: { &quot;club&quot;: { &quot;$ref&quot;: &quot;club:demo-bottlebrush-bay&quot; }, &quot;body&quot;: &quot;Welcome to our three new members who joined after the Come and Try day.&quot; },
+      &quot;data&quot;: { &quot;author&quot;: { &quot;$ref&quot;: &quot;user:secretary&quot; } }
+    },
+    {
+      &quot;collection&quot;: &quot;club_notice_posts&quot;,
+      &quot;key&quot;: { &quot;club&quot;: { &quot;$ref&quot;: &quot;club:demo-jacaranda-downs&quot; }, &quot;body&quot;: &quot;Pennant team list for Sunday is on the clubhouse board. Tell the Captain by Thursday if you cannot play.&quot; },
+      &quot;data&quot;: { &quot;author&quot;: { &quot;$ref&quot;: &quot;user:handicapper&quot; } }
+    }
+  ]
+}
+</code></pre>
+<ul>
+<li><code>records</code> is a list. Each one names its <code>collection</code>, a <code>key</code> that makes it unique, and the rest of its <code>data</code>.</li>
+<li><code>{ "$ref": "club:&lt;name&gt;" }</code> points at a demo club, and <code>{ "$ref": "user:&lt;name&gt;" }</code> at a demo login. Use only the ones below. If you need another, ask under "Open questions".</li>
+<li>We load it the same way every time, so loading it twice adds nothing twice.</li>
+</ul>
+<p>The demo clubs: <code>club:demo-bottlebrush-bay</code>, <code>club:demo-jacaranda-downs</code>, <code>club:demo-kookaburra-creek</code> and <code>club:demo-frangipani-heights</code>. All are made up.</p>
+<p>The demo logins:</p>
+<table>
+<thead>
+<tr>
+<th><code>$ref</code></th>
+<th>Who it is</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>user:member</code></td>
+<td>A plain member at Bottlebrush Bay</td>
+</tr>
+<tr>
+<td><code>user:secretary</code></td>
+<td>The Secretary at Bottlebrush Bay</td>
+</tr>
+<tr>
+<td><code>user:handicapper</code></td>
+<td>The Captain at Jacaranda Downs (named for the handicap job a Captain does)</td>
+</tr>
+<tr>
+<td><code>user:officer</code></td>
+<td>The association's admin</td>
+</tr>
+<tr>
+<td><code>user:everything</code></td>
+<td>The association's admin who also holds a Vice President seat at Bottlebrush Bay</td>
+</tr>
+</tbody>
+</table>
+<p>So in the example, each notice's author holds a posting seat at that notice's club: the Secretary at Bottlebrush Bay, the Captain at Jacaranda Downs.</p>
+<p><strong>Dates that stay fresh.</strong> The demo is reset every night, so never write a fixed date. Write it relative to the day of the reset:</p>
+<ul>
+<li><code>{ "$day": 3 }</code> is three days after the reset day, for a date field. <code>{ "$day": -10 }</code> is ten days before.</li>
+<li><code>{ "$date": 3 }</code> is the same day, as plain text <code>"YYYY-MM-DD"</code>, for a text date field.</li>
+<li><code>{ "$weekday": "Saturday", "week": 1 }</code> is the Saturday on or after the reset day, plus one week. A negative <code>week</code> is in the past.</li>
+</ul>
 <hr />
 <h2 id="5-the-rules-that-do-not-bend">5. The rules that do not bend</h2>
 <p>Each rule has a reason. The reason is why we will not waive it.</p>
 <ul>
-<li><strong>Three gates, in code order.</strong> <code>requireModuleApi</code> then <code>verifyAuth</code> then <code>hasCapabilityServer</code>. The middleware also gates the route, but the route must defend itself. A future middleware edit must not open your API.</li>
+<li><strong>Three gates, in code order.</strong> <code>requireModuleApi</code>, then <code>verifyAuth</code>, then the access check from the table in section 4.3. The middleware also gates the route, but it checks only whether the module is on. The route must defend itself.</li>
+<li><strong>One list, imported.</strong> Every list of tags lives in your own <code>src/lib/&lt;id&gt;.ts</code>. Pages and routes import it. Only the manifest types a copy, and a test checks it agrees. Copies typed by hand drift apart, and that once locked real people out.</li>
+<li><strong>Writes trust the committee, not the cache.</strong> A write that a seat allows calls <code>requirePositionOrCustomAccess</code> or <code>requirePositionCapability</code>. Never <code>user.positions</code>.</li>
+<li><strong>Removed cards stay removed.</strong> A card every member holds is checked with <code>hasMemberAccessTo</code>.</li>
 <li><strong><code>pb.filter()</code> for every filter.</strong> String-built filters are an injection hole. We test for it.</li>
-<li><strong>Shared database clients only.</strong> <code>getAdminPB()</code> on the server. <code>pb</code> from <code>@/lib/pocketbase</code> in the browser. A second client means a second auth state and bugs nobody can reproduce.</li>
+<li><strong>Shared database clients only.</strong> <code>getAdminPB()</code> on the server. <code>pb</code> from <code>@/lib/pocketbase</code> in the browser, and only for the sign-in token. A second client means a second auth state and bugs nobody can reproduce.</li>
 <li><strong>Collections are superuser-only.</strong> All five rules <code>null</code>. A permissive rule once let a member promote themselves. Your API routes are the boundary.</li>
 <li><strong>Club scoping comes from the verified user.</strong> Never trust a <code>clubId</code> in a request. Members of one club must not see another club's data.</li>
-<li><strong>No secrets in code.</strong> Read config from <code>process.env</code>. List every variable you need in <code>MODULE.md</code>. We set them on staging first, then live.</li>
+<li><strong>No secrets in code.</strong> Read config from <code>process.env</code>. List every variable you need in <code>MODULE.md</code>. We set them on our sites before any code that reads them goes out.</li>
 <li><strong>Exempt endpoints are named and commented.</strong> A cron, webhook or public endpoint goes in <code>exemptApis</code> with a comment saying who calls it. Otherwise it returns 404 the moment the module is dark.</li>
-<li><strong>Links to other modules use <code>hrefFor("&lt;nav-item-id&gt;")</code></strong> from <code>@/modules</code> guarded by <code>isModuleEnabled("&lt;id&gt;")</code> from <code>@/modules/gate</code>. Never a hardcoded path. <code>hrefFor</code> throws on an unknown id, which is the point.</li>
-<li><strong>The shared kit for every control.</strong> <code>@/components/ui</code>. Tailwind classes for layout. No other UI library.</li>
+<li><strong>Links to other modules use <code>hrefFor("&lt;nav-item-id&gt;")</code></strong> from <code>@/modules</code> guarded by <code>isModuleEnabled("&lt;id&gt;")</code> from <code>@/modules/gate</code>. Never a hardcoded path. <code>hrefFor</code> throws on an unknown id, which is the point. Most menu item ids are the module's id, but not all. Name the link you want under "Open questions" and we confirm the id on intake.</li>
+<li><strong>The shared kit and the shared look.</strong> <code>@/components/ui</code> for every control, <code>Hero</code> on every page, <code>apiFetch</code> for every call, the shared button and colour settings. Tailwind classes for layout. No other UI library. Section 4.4.</li>
 <li><strong>Server components by default.</strong> Add <code>"use client"</code> only when you need state or browser APIs.</li>
 <li><strong>Manifest imports only <code>./types</code>.</strong> Build-enforced.</li>
-<li><strong>Ship dark.</strong> <code>enabled: false</code>. We flip it.</li>
-<li><strong>Do not touch shared files.</strong> No edits to <code>src/modules/index.ts</code>, <code>src/modules/types.ts</code>, the middleware, the nav, or anything outside your own folders. We do the registration on intake.</li>
+<li><strong>Ship dark.</strong> <code>enabled: false</code>. We switch it on.</li>
+<li><strong>Do not touch shared files.</strong> No edits to the module list, the types, the middleware, the nav, the position grants, the gifting screen, our test lists, or anything outside your own folders. Ask for those lines in <code>MODULE.md</code>. We make them on intake.</li>
+</ul>
+<h3 id="member-data-one-member-card">Member data: one member card</h3>
+<p>A member's details live on ONE member card, which the app owns. The member and an officer looking at that member see the same card and edit it the same way, with the same pencil, in place.</p>
+<ul>
+<li><strong>No module builds its own view or editor of a member.</strong> No second profile page, no list of members with their details, no form that changes a member's name, contact details or handicap.</li>
+<li>Show only what your job needs about a person, usually just their name. Link to their member card for the rest.</li>
+<li>If your module needs a new detail about a member, ask under "Open questions" in <code>MODULE.md</code>. If we agree, we add it to the member card, where everyone edits it the same way.</li>
+<li>Never copy a member's details into your own collection. Relate to <code>members</code> or <code>users</code> by id.</li>
+</ul>
+<p><strong>How to point at a member and show their name.</strong></p>
+<ul>
+<li>Store the person as a relation to <code>members</code>. In a route, the signed-in person's own record is <code>user.memberId</code> from <code>verifyAuth</code>.</li>
+<li>To show a name, read it on the server and send back only the name: <code>getOne(id, { fields: "id,first_name,last_name" })</code> on <code>members</code>, joined as "First Last". Never send the whole record to the browser.</li>
+<li>The member card for a member is the page <code>/profile/&lt;member id&gt;</code>. The card decides for itself who may open it: a member opens their own, a club officer opens the cards of their own club's members, and the association opens all. Link to it only when <code>isModuleEnabled("membership")</code> is true, and only for people who may open that card. For everyone else, show just the name.</li>
+</ul>
+<h3 id="ai">AI</h3>
+<ul>
+<li><strong>AI calls go only through the app's shared AI helper</strong>, from <code>@/lib/llm</code>, and only from a server route. No AI company's library, no AI web address and no key of your own.</li>
+<li><strong>The AI may not see personal details.</strong> No names, emails, phone numbers, addresses, dates of birth or member numbers in anything you send it. Send it the text of the job, not the people.</li>
+<li>Say in <code>MODULE.md</code> what the AI does, what text it is sent, and what happens when it gives no answer. The module must still work when the AI is down. We confirm which of the helper's calls you use on intake.</li>
+<li><strong>The call you will most likely use:</strong> <code>callSolid({ messages, maxTokens, jsonMode })</code> from <code>@/lib/llm</code>. <code>messages</code> is a list of <code>{ role: "system" | "user", content: string }</code>. It answers the reply as text. It tries more than once by itself, and gives up after about two and a half minutes by throwing <code>SolidFailedError</code>. Catch that and carry on without the AI. Set <code>jsonMode: true</code> when you want the reply as JSON. Do not pick a model: the helper does.</li>
 </ul>
 <hr />
 <h2 id="6-what-you-hand-in-the-package">6. What you hand in: the package</h2>
@@ -729,62 +1527,89 @@ test.describe(&quot;club-notices&quot;, () =&gt; {
   MODULE.md
   CHECKLIST.md
   collections.json
+  demo-data.json                       (optional, made-up records for our demo site)
   src/
     modules/club-notices.ts
     lib/club-notices.ts
     lib/club-notices.test.ts
     app/(frontend)/club-notices/page.tsx
     app/(frontend)/api/club-notices/route.ts
-    components/club-notices/          (optional, your own components)
+    app/(frontend)/api/club-notices/__tests__/route.test.ts
+    components/club-notices/           (optional, your own components)
   tests/
     club-notices.staging.spec.ts
 </code></pre>
-<p>The <code>src/</code> tree mirrors ours. We copy it straight in.</p>
+<p>The <code>src/</code> tree mirrors ours. We copy it straight in. Extra route files (such as <code>[id]/route.ts</code>) and extra pages go under your own <code>club-notices</code> folders.</p>
 <h3 id="modulemd-must-answer"><code>MODULE.md</code> must answer</h3>
 <ol>
 <li><strong>Name and id.</strong> <code>Club Notices</code>, <code>club-notices</code>.</li>
 <li><strong>What it does.</strong> Three sentences at most.</li>
-<li><strong>Who uses it.</strong> Which roles. Which clubs.</li>
+<li><strong>Who uses it.</strong> Who reads, and who does each job. Name the committee positions that do the job, if any. Which clubs.</li>
 <li><strong>The member sentence.</strong> The one line that appears under the menu entry.</li>
-<li><strong>Capability tag requested.</strong> <code>club_notices</code>. Who should hold it.</li>
+<li><strong>Capability tags requested.</strong> For each new tag: what it lets a person do; the positions that get it automatically, or none; whether it can also be gifted; and whether it is a <strong>club-level</strong> or <strong>association-wide</strong> card.</li>
 <li><strong>Nav section and order.</strong></li>
 <li><strong>Environment variables.</strong> Name, purpose, example value. Or "none".</li>
 <li><strong>Collections.</strong> Or "none". Detail in <code>collections.json</code>.</li>
 <li><strong>Exempt endpoints.</strong> Or "none". Who calls each.</li>
 <li><strong>Who to contact.</strong> Name and email of the author.</li>
-<li><strong>Open questions.</strong> Anything the standard did not answer. An honest question here beats a guess in the code.</li>
+<li><strong>Open questions.</strong> Anything the standard did not answer. An honest question here beats a guess in the code. Data questions belong here too (section 4.7): which existing tables and fields you may read, and how to stop double writes.</li>
 </ol>
+<p>Then three short sections:</p>
+<ul>
+<li><strong>Who can do what.</strong> A table, like the one in section 4: each kind of person, and what they can and cannot do.</li>
+<li><strong>What we must add on intake.</strong> The lines outside your folder that your module needs. Usually:</li>
+<li>each new tag, with a one-line description;</li>
+<li>the position grant row, for example <code>club_notices: ["captain", "secretary"]</code>, or "none";</li>
+<li>whether the tag must never be gifted;</li>
+<li>a label and description for the gifting screen, when the tag can be gifted;</li>
+<li>an icon, if yours is not in the list;</li>
+<li>your collections and your demo data, if any.</li>
+</ul>
+<p>We also add your module to the module list, your page to our app-wide guard test, and your staging spec to our staging test list. You do not need to ask for those.
+- <strong>Other things to know.</strong> <code>explicitOnly</code> on or off and why, if AI is used and how, the photo you want, and anything else we should read first.</p>
 <h3 id="checklistmd"><code>CHECKLIST.md</code></h3>
-<p>Copy section 7. Tick each line. Under each tick, one line of evidence. "Tested" is not evidence. "Ran <code>npx vitest run src/lib/club-notices.test.ts</code>, 3 passed" is evidence.</p>
+<p>Copy section 7. Tick each line. Under each tick, one line of evidence. "Tested" is not evidence. "Ran <code>npx vitest run src/lib/club-notices.test.ts</code>, 12 passed" is evidence.</p>
 <hr />
 <h2 id="7-acceptance-checklist">7. Acceptance checklist</h2>
 <h3 id="you-check-before-you-hand-in">You check before you hand in</h3>
 <ul>
 <li>&#9744; Manifest at <code>src/modules/&lt;id&gt;.ts</code>, <code>enabled: false</code>, imports only <code>./types</code></li>
-<li>&#9744; Own capability tag requested in <code>MODULE.md</code>, or a written reason an existing tag is right</li>
-<li>&#9744; Every API handler: <code>requireModuleApi</code> then <code>verifyAuth</code> then <code>hasCapabilityServer</code>, in that order</li>
+<li>&#9744; Own capability tag requested in <code>MODULE.md</code> for each job, or a written reason an existing tag is right</li>
+<li>&#9744; The positions that do the job, and the position grant row, are asked for in <code>MODULE.md</code>, or "none"</li>
+<li>&#9744; <code>contract.requires</code> names every tag the module uses; each <code>nav[].requires</code> matches its page guard</li>
+<li>&#9744; Every list of tags lives in <code>src/lib/&lt;id&gt;.ts</code>; the page guard and the routes import it and type no tag; a test checks the manifest's copy agrees</li>
+<li>&#9744; Every API handler: <code>requireModuleApi</code> then <code>verifyAuth</code> then the access check from section 4.3, in that order</li>
+<li>&#9744; A card every member holds is checked with <code>hasMemberAccessTo</code>, so a removed card is refused</li>
+<li>&#9744; Every write a committee seat allows calls <code>requirePositionOrCustomAccess</code> (or <code>requirePositionCapability</code> when the tag can never be gifted); none trusts <code>user.positions</code></li>
 <li>&#9744; Every database filter uses <code>pb.filter()</code> with placeholders</li>
 <li>&#9744; Database access only via <code>getAdminPB()</code> on the server, <code>pb</code> from <code>@/lib/pocketbase</code> in the browser</li>
 <li>&#9744; Club scoping reads <code>user.clubId</code> from <code>verifyAuth</code>, never from the request</li>
 <li>&#9744; Exempt endpoints listed and commented, or none</li>
-<li>&#9744; <code>collections.json</code> present, all rules <code>null</code>, or an empty list</li>
+<li>&#9744; <code>collections.json</code> present, all rules <code>null</code>, or an empty list; every name starts with your module's word</li>
 <li>&#9744; No secrets in code. Every env var named in <code>MODULE.md</code></li>
-<li>&#9744; Unit tests exist and pass with <code>npx vitest run &lt;your test file&gt;</code></li>
-<li>&#9744; A staging spec exists at <code>tests/&lt;id&gt;.staging.spec.ts</code></li>
-<li>&#9744; Only the shared kit for UI controls</li>
+<li>&#9744; The logic test <code>src/lib/&lt;id&gt;.test.ts</code> passes on your own machine, run as section 4.5 shows</li>
+<li>&#9744; Route tests written in <code>src/app/(frontend)/api/&lt;id&gt;/__tests__/</code> that prove the refusals: removed card, no seat, wrong seat, other club, unconfirmed seat, club in the request, the association's admin (we run them at intake)</li>
+<li>&#9744; A staging spec written at <code>tests/&lt;id&gt;.staging.spec.ts</code> (we run it at intake)</li>
+<li>&#9744; <code>Hero</code> with a real photo on every page; <code>apiFetch</code> for every call; only the shared kit for controls; no own button corners or colours</li>
+<li>&#9744; No view or editor of a member's details of your own; links go to the member card</li>
+<li>&#9744; AI, if any, only through <code>@/lib/llm</code> from a server route, with no personal details sent; or no AI</li>
+<li>&#9744; <code>demo-data.json</code> holds made-up records only, or is left out</li>
+<li>&#9744; <code>MODULE.md</code> says whether each card is club-level or association-wide</li>
 <li>&#9744; No file outside the package layout in section 6</li>
-<li>&#9744; <code>MODULE.md</code> answers all eleven questions</li>
+<li>&#9744; <code>MODULE.md</code> answers all eleven questions and has the three short sections</li>
 </ul>
 <h3 id="we-check-on-intake">We check on intake</h3>
 <ul>
-<li>&#9744; The id is not already taken</li>
-<li>&#9744; Type check passes with your files in place</li>
-<li>&#9744; Registry and gate invariant tests still pass</li>
-<li>&#9744; Dark on staging: page redirects, API returns 404, no menu entry</li>
-<li>&#9744; Lit on the staging host: works end to end</li>
+<li>&#9744; The ids, tags and collection names are not already taken</li>
+<li>&#9744; Type check passes with your files and our intake lines in place</li>
+<li>&#9744; Our whole test suite passes with your route tests in it, including the app-wide guard and module tests</li>
+<li>&#9744; Your staging spec runs on our staging site</li>
+<li>&#9744; Dark away from the staging host: on any address not in <code>allowedHosts</code>, the page redirects, the API returns 404 and there is no menu entry</li>
+<li>&#9744; Switched on at the staging host: works end to end, for each kind of person in your table</li>
+<li>&#9744; We send you the results of all of the above</li>
 <li>&#9744; Cross-club isolation probed</li>
-<li>&#9744; Security harness run over your API routes</li>
-<li>&#9744; Wade's go before anything reaches live</li>
+<li>&#9744; Security checks run over your API routes</li>
+<li>&#9744; The association signs off before anything reaches live</li>
 </ul>
 <hr />
 <h2 id="8-the-prompt-to-give-your-ai">8. The prompt to give your AI</h2>
@@ -797,23 +1622,69 @@ Build a module package for: &lt;describe your idea in two or three sentences&gt;
 Rules:
 
 - Follow the standard exactly. Where the standard shows a shape, copy the shape.
+  The worked example in section 4 is the shape to copy.
 - Output the complete folder described in section 6. Every file in full. No placeholders.
-- Every API handler opens with the three gates in the order shown in section 4.3.
-- Do not create or edit any file outside the package layout.
+- Do not create or edit any file outside the package layout. Anything shared that the
+  module needs goes in MODULE.md under &quot;What we must add on intake&quot;.
+- Put every list of tags in src/lib/&lt;id&gt;.ts. The page guard and the routes import it
+  and never type a tag string. The manifest types a copy, and a unit test checks it agrees.
+- contract.requires names every tag the module uses. nav requires matches the page guard.
+- Every API handler opens with the three gates in the order shown in section 4.3, and
+  picks its access check from the table there. If committee positions do the job, ask
+  for a position grant row; do not invent a role.
+- Write route tests in src/app/(frontend)/api/&lt;id&gt;/__tests__/ that prove the refusals
+  listed in section 4.5, not only the happy path. Route tests and the staging spec
+  need the real app, so they cannot run here: write them anyway, and the MyCroquet
+  team runs them. The logic test in src/lib can run here (section 4.5): run it.
+- Never guess at existing data (tables, club fields, how to stop double writes).
+  Ask under &quot;Open questions&quot;.
+- Use Hero with a real photo, apiFetch for every call, and the shared kit for every
+  control. No button corners or colours of your own. No new look.
+- Never build a view or editor of a member's details. Link to the member card.
+- AI only through @/lib/llm from a server route, with no personal details. Or no AI.
+- Say in MODULE.md whether each card is club-level or association-wide.
+- Start every collection name with the module's own word.
+- Demo data, if any, is made-up only.
 - Fill CHECKLIST.md from section 7 with one line of real evidence per tick.
 - If the standard does not answer a question, write the question in MODULE.md
   under &quot;Open questions&quot; instead of guessing.
 </code></pre>
 <hr />
 <h2 id="9-glossary">9. Glossary</h2>
-<p><strong>Capability tag.</strong> A short string like <code>club_notices</code> that a person holds. Gates check tags. Roles grant tags. Extra tags are granted one person at a time.</p>
-<p><strong>Role.</strong> One of five: <code>player</code>, <code>club_captain</code>, <code>club_membership</code>, <code>curator</code>, <code>caq_admin</code>. A role is a bundle of tags.</p>
+<p><strong>Capability tag.</strong> A short string like <code>club_notices</code> that a person holds. Gates check tags. A person gets tags from their role, from their seat on their club's committee, and from gifts.</p>
+<p><strong>Role.</strong> One of five: <code>player</code>, <code>club_captain</code>, <code>club_membership</code>, <code>curator</code>, <code>caq_admin</code>. A role is a small bundle of tags.</p>
+<p><strong>Position.</strong> A seat on a club's committee: <code>president</code>, <code>secretary</code>, <code>treasurer</code>, <code>vice_president</code>, <code>captain</code>, <code>committee_member</code>, <code>registrar</code>. The club keeps its committee in MyCroquet. A seat counts only at the person's own club, and only once the club has confirmed it.</p>
+<p><strong>Position grant.</strong> A row that says which positions get a tag automatically, such as <code>club_notices: ["captain", "secretary"]</code>. You ask for it in <code>MODULE.md</code>. We add it.</p>
+<p><strong>Gift.</strong> Giving a tag straight to a named person, for someone who does the job without the seat. Each gift is for one person; there is no limit on how many. A tag given by a seat can usually be gifted as well.</p>
+<p><strong>Card.</strong> This word has four meanings here. Read it by its context.</p>
+<ol>
+<li><strong>A module's card:</strong> how a member sees a module in their menu and on My cards. Members can hide or remove most cards. A removed card is gone for that person everywhere.</li>
+<li><strong>A job's card:</strong> the tag for one job, as a member sees it. "Gift the posting card" means gift the <code>club_notices</code> tag.</li>
+<li><strong>A front-page tile:</strong> the picture box on the front page. There is one per section, not one per module (section 3, rule 5).</li>
+<li><strong>The member card:</strong> the one place a member's details are shown and edited (below).</li>
+</ol>
+<p><strong>My cards.</strong> The page where a member sees their cards and can hide or remove them.</p>
+<p><strong>CAQ.</strong> Croquet Association Queensland, "the association" in this document. It runs MyCroquet.</p>
+<p><strong>Intake.</strong> What we do when your package arrives: copy it in, add the shared lines it asks for, run the tests and try it on staging.</p>
+<p><strong>Switched on, lit.</strong> The same thing: the module counts as enabled at that address, so its menu entry, pages and API answer. "Dark" is the opposite.</p>
+<p><strong>Edge middleware.</strong> Code that runs before every page and API call, to check whether the module is switched on. It can load almost nothing from the app, which is why the manifest imports only <code>./types</code>.</p>
+<p><strong>Curate, curator.</strong> Choosing which stories and photos the association shows. The <code>curate</code> tag belongs to the people who do that.</p>
+<p><strong>Providore.</strong> The club member who looks after catering. Clubs may list one on their committee. The seat gives no tags.</p>
+<p><strong>Come &amp; Try, Come &amp; Try Control.</strong> Come &amp; Try is free taster sessions where clubs welcome people new to croquet. Come &amp; Try Control is the association's own control room for those sessions, for association staff only. Do not put a club module in it.</p>
+<p><strong>Removal marker.</strong> What the app stores when a member removes a card: <code>no:module:&lt;module id&gt;</code> or <code>no:&lt;tag&gt;</code>, sometimes followed by <code>@</code> and the tags that bring it back. Section 4.3.</p>
+<p><strong>Club-level card.</strong> A card that works only inside the holder's own club. Gifting by a club's president or secretary is being added.</p>
+<p><strong>Association-wide card.</strong> A card that reaches every club. Only the association gives it.</p>
+<p><strong>explicitOnly.</strong> A switch on a requirement that stops the association's admin passing automatically. Only a person actually given the tag gets in.</p>
+<p><strong>Member card.</strong> The one place a member's details are shown and edited. The member and an officer see the same card. No module builds its own.</p>
+<p><strong>Shared AI helper.</strong> The one way a module may call an AI, <code>@/lib/llm</code>, from a server route. It may not be sent personal details.</p>
 <p><strong>Manifest.</strong> The one file that declares a module. Section 3.</p>
-<p><strong>Dark ship.</strong> Handing in with <code>enabled: false</code>. The module is in the code but invisible. We flip it on later.</p>
-<p><strong>Allowed host.</strong> A domain where a dark module counts as enabled. We use it to test on staging.</p>
-<p><strong>Family route.</strong> An API route that a sibling Croquet Queensland website may call as the logged-in member. <code>GET /api/auth/me</code> is one. We build and register these. You do not.</p>
+<p><strong>Dark ship.</strong> Handing in with <code>enabled: false</code>. The module is in the code but invisible. We switch it on later.</p>
+<p><strong>Staging.</strong> Our test copy of MyCroquet, with made-up data. Your module is tried there before live. Its address may change.</p>
+<p><strong>Allowed host.</strong> An address where a dark module counts as switched on. We use it to test on staging. Everywhere else the module stays dark.</p>
+<p><strong>Sign-off.</strong> The association's yes. Adding a module always needs it before the module reaches live.</p>
+<p><strong>Demo data.</strong> Made-up records in <code>demo-data.json</code> for our public demo site. Never real people.</p>
 <p><strong>PocketBase.</strong> The database. One record per row. Collections instead of tables. Five API rules per collection control who may list, view, create, update, delete. Ours are all <code>null</code>, which means server only.</p>
-<p><strong>Gate.</strong> A check that returns early. Module gate: is the module on? Auth gate: who is this? Capability gate: may they do this?</p>
+<p><strong>Gate.</strong> A check that returns early. Module gate: is the module on? Auth gate: who is this? Access gate: may they do this?</p>
 <p><strong>Package.</strong> The one folder you hand in. Section 6.</p>
 <hr />
 <h2 id="changes-to-this-standard">Changes to this standard</h2>
@@ -825,6 +1696,10 @@ Rules:
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>2026-10-26</td>
+<td>Version 2.0. Jobs from committee positions; one list of tags, imported; <code>contract.requires</code> names every tag; <code>hasMemberAccessTo</code>, <code>requirePositionOrCustomAccess</code> and <code>explicitOnly</code>; the shared look; one member card; AI rules; demo data and route tests in the package; club-level or association-wide cards; what happens after you send it; taken names, icons and the kit list brought up to date; the worked example rebuilt and tested against the real app.</td>
+</tr>
 <tr>
 <td>2026-09-04</td>
 <td>Version 1.0. First public version. Native modules only; no embedded path.</td>
