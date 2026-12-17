@@ -6,7 +6,7 @@
 <title>How CroquetClaude answers an email</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:,">
-<meta name="claude:search" content="A working demo of how CroquetClaude answers an email for the Croquet Association Queensland Secretary. You step through one sample email: the asks are found, each ask gets an action you can Go or Hold, the actions are done and checked, a reply is drafted for you to edit and send, and the email is kept on record. Maroon and cream, like an email inbox with a step-by-step guide beside it.">
+<meta name="claude:search" content="A working demo of how CroquetClaude answers email for the Croquet Association Queensland Secretary. You step through a sample email conversation of two emails: the asks are found, each ask is checked and gets a proposed action you can Go or Hold, the actions are done and checked, a reply is drafted for you to edit and send, and each email is kept on record. Maroon and cream, like an email inbox with a step-by-step guide beside it.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -21,21 +21,30 @@ header{background:var(--m);color:#FCF6DA;padding:28px 20px 22px}
 header .wrap{padding:0}
 header p{margin:8px 0 0;max-width:62ch;opacity:.92}
 .sample{font-size:14px;opacity:.8;margin-top:6px}
-nav{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.rounds{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 0}
+.rounds button{font:700 15px Lato,sans-serif;border:0;border-radius:10px;padding:10px 16px;min-height:44px;cursor:pointer;background:#5a1222;color:#FCF6DA;text-align:left}
+.rounds button.on{background:#FCF6DA;color:var(--m)}
+.rounds button small{display:block;font-weight:400;font-size:13px;opacity:.85}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0}
 nav button{font:700 15px Lato,sans-serif;border:2px solid #FCF6DA55;background:transparent;color:#FCF6DA;border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
 nav button.on{background:#FCF6DA;color:var(--m);border-color:#FCF6DA}
 nav button.done{border-color:var(--g)}
 main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;padding:24px 0 40px}
 @media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
-.mail .meta{font-size:15px;color:var(--soft);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:12px}
-.mail .meta b{color:var(--ink)}
-.mail p{margin:0 0 12px}
+#mail{display:flex;flex-direction:column;gap:14px;align-self:start}
+.mailbody{padding:14px 16px}
+.mailbody p{margin:0 0 12px}
 .ask{border-radius:4px;transition:background .3s}
 .show .ask{background:var(--mark);padding:1px 3px}
 .n{display:none;font:700 13px Lato;background:var(--m);color:#fff;border-radius:999px;width:22px;height:22px;align-items:center;justify-content:center;margin-right:4px;vertical-align:2px}
-.show .n{display:inline-flex}
-.thread{margin-top:16px;border-top:2px dashed var(--line);padding-top:14px}
+.show .n,.n.on{display:inline-flex}
+.new{display:inline-block;font:700 12px Lato;background:var(--m);color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px}
+.thtitle{font-weight:700;color:var(--soft);font-size:14px}
+details.earlier{border:1px dashed var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
+details.earlier summary{cursor:pointer;font-weight:700;color:var(--mt);min-height:32px;display:flex;align-items:center}
+details.earlier[open] summary{margin-bottom:10px}
+details.earlier .email{margin-bottom:10px}
 .lead{color:var(--soft);margin:0 0 16px}
 .row{border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px;background:var(--card)}
 .row h3{margin:0 0 6px;font-size:18px;display:flex;gap:8px;align-items:center}
@@ -49,15 +58,28 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;pad
 .chkd .sh{color:var(--gt)}.prop .sh{color:var(--mt)}
 .ic{display:inline-flex;width:24px;height:24px;border-radius:999px;align-items:center;justify-content:center;font-size:14px;color:#fff}
 .chkd .ic{background:#4f7a34}.prop .ic{background:var(--m)}
-.att{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px;margin:0 0 10px}
-.file{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
 .editme{background:var(--abg);color:var(--ink);border:2px dashed var(--amb);border-radius:10px;padding:10px 14px;margin:0 0 8px;font-size:16px}
-#reply{border:2px solid var(--amb)}
-#reply:focus{outline:3px solid var(--g);outline-offset:1px}
+.email{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);box-shadow:0 2px 10px light-dark(#0000000f,#0004)}
+.ehead{background:light-dark(#f7f2e2,#241a1c);padding:12px 16px;border-bottom:1px solid var(--line)}
+.r{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;padding:4px 0;font-size:15px;border-bottom:1px solid var(--line)}
+.r:last-of-type{border-bottom:0}
+.k{color:var(--soft);font-size:14px}
+.thr{font-size:13px;color:var(--soft);margin-top:6px}
+.atts{padding:12px 16px;border-bottom:1px solid var(--line)}
+.atts .k{margin-bottom:8px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.tile{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--bg)}
+.tile b{display:block;font-size:14px;overflow-wrap:anywhere}
+.tile small{display:block;font-size:13px;color:var(--soft);line-height:1.35;margin-top:2px}
+.pdf{flex:none;width:36px;height:44px;border-radius:5px;background:#b3261e;color:#fff;font:700 11px Lato,sans-serif;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px}
+textarea{width:100%;font:16px/1.5 Lato,sans-serif;background:var(--card);color:var(--ink)}
+#reply{border:0;border-radius:0;min-height:520px;padding:16px;outline:3px dashed transparent;outline-offset:-6px}
+#reply:hover{outline-color:var(--amb)}
+#reply:focus{outline:3px solid var(--g);outline-offset:-4px}
 .arrow{text-align:center;color:var(--soft);font-size:20px;line-height:1;margin:4px 0 -2px}
 .who{display:inline-block;font:700 13px Lato;border-radius:999px;padding:3px 10px;margin-top:6px}
 .w-cc{background:var(--gbg);color:var(--gt)}.w-you{background:var(--abg);color:var(--amb)}.w-tr{background:light-dark(#efe7f3,#2f2236);color:light-dark(#5a2a73,#d7b5ea)}
-.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}
 button.b{font:700 16px Lato,sans-serif;min-height:44px;padding:8px 18px;border-radius:10px;border:2px solid var(--m);background:transparent;color:var(--mt);cursor:pointer}
 button.b.pri{background:var(--m);color:#FCF6DA}
 button.b.go.sel{background:var(--g);border-color:var(--g);color:#1C1816}
@@ -66,15 +88,13 @@ button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
 button:disabled{opacity:.45;cursor:default}
 .tick{color:var(--gt);font-weight:700}.held{color:var(--amb);font-weight:700}
 .wait{color:var(--soft)}
-textarea{width:100%;min-height:560px;font:16px/1.5 Lato,sans-serif;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card);color:var(--ink)}
-.from{font-size:15px;color:var(--soft);margin-bottom:8px}
 .note{background:var(--abg);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:12px}
 .ok{background:var(--gbg);border-radius:10px;padding:12px 14px;margin-top:12px}
 .foot{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
 table{width:100%;border-collapse:collapse;font-size:15px}
 th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--soft);font-size:14px}
-.sent-reply{white-space:pre-wrap;font-size:16px}
+.sent-reply{white-space:pre-wrap;font-size:16px;padding:14px 16px}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
@@ -83,147 +103,186 @@ th{color:var(--soft);font-size:14px}
 <body>
 <header><div class="wrap">
 <h1>How CroquetClaude answers an email</h1>
-<p>One email to the CAQ Secretary, from start to finish. CroquetClaude finds what the person asks for. It sorts out the actions. You say Go or Hold. Then it does the work, checks it, and writes the reply for you to send.</p>
-<p class="sample">Sample email. The club and people are made up. Nothing is sent from this page.</p>
+<p>One email conversation with the CAQ Secretary, from start to finish. CroquetClaude finds what the person asks for. It checks the facts and proposes the actions. You say Go or Hold. Then it does the work, checks it, and writes the reply for you to send. When the person writes back, it does the same again.</p>
+<p class="sample">Sample emails. The club and people are made up. Nothing is sent from this page.</p>
+<div class="rounds" id="rounds"></div>
 <nav id="nav" aria-label="Steps"></nav>
 </div></header>
 
 <div class="wrap"><main>
-<section class="card mail" id="mail" aria-label="The email">
-<div class="meta"><b>From:</b> Margaret Ellis, Secretary, Hillview Croquet Club<br><b>To:</b> secretary@croquetqld.org<br><b>Date:</b> Monday 15 December 2026, 9:12 am<br><b>Subject:</b> New members, minutes and hoops</div>
-<p>Hi,</p>
-<p><span class="ask"><span class="n">1</span>We have two new members, Joan Lee and Peter Lee. Can you please add them to our club?</span> <span class="ask"><span class="n">2</span>And please send us the invoice for their affiliation fees.</span></p>
-<p><span class="ask"><span class="n">3</span>Also, where can I find the minutes of the last CAQ committee meeting?</span></p>
-<p>Our hoops are very old now and some are bent. <span class="ask"><span class="n">4</span>Is there any chance CAQ could help us with the cost of a new set?</span></p>
-<p>Thanks so much,<br>Margaret</p>
-<div id="threadReply"></div>
-</section>
-
+<section id="mail" aria-label="The email conversation"></section>
 <section id="panel" aria-live="polite"></section>
 </main></div>
 
 <script>
 {
-const ASKS=[
- {id:'a1',t:'Add Joan Lee and Peter Lee to Hillview',chk:'Looked them up in myCroquet. Neither has a record yet. No one with the same name and email.',act:'Make a member record for each, at Hillview.',who:'cc',done:'Joan Lee and Peter Lee are now on Hillview\'s member list in myCroquet. Checked by reading the list again.'},
- {id:'a2',t:'Invoice for their affiliation fees',chk:'Affiliation fees are invoiced in Books. Joan and Peter are now Hillview members, so the club pays their fees.',act:'Make the invoice in Books for the two new members. The Treasurer checks it. Then it is attached to the reply.',who:'tr',done:'The invoice is in Books and the Treasurer has checked it. It is attached to the reply.'},
- {id:'a3',t:'Minutes of the last committee meeting',chk:'The November minutes were confirmed at the December meeting. They are in the Filing Cabinet.',act:'Attach the confirmed November minutes to the reply.',who:'cc',done:'The November minutes are attached to the reply. Checked: it is the confirmed copy, not the draft.'},
- {id:'a4',t:'Help with the cost of new hoops',chk:'CAQ cannot pay for club equipment. The Queensland Government\'s Club House Grant can: up to $3,000 per club, for equipment. The next draw closes 18 February 2027.',act:'Tell Margaret that CAQ cannot pay. Point her to the Club House Grant in Projects & Grants in myCroquet, where her committee can prepare the application.',who:'you',done:'The grant information is attached to the reply. The reply points Margaret to the Club House Grant in Projects & Grants.'}
+const SIG=['','Digital regards,','CroquetClaude','AI Assistant for Croquet Association of Queensland','hello@croquetqld.org'];
+const ROUNDS=[
+{tab:'Email 1',title:'New members, minutes and hoops',date:'Monday 15 December 2026, 9:12 am',sentDate:'Monday 15 December 2026',short:'15 Dec 2026',subject:'New members, minutes and hoops',
+ body:`<p>Hi,</p><p><span class="ask"><span class="n">1</span>We have two new members, Joan Lee and Peter Lee. Can you please add them to our club?</span> <span class="ask"><span class="n">2</span>And please send us the invoice for their affiliation fees.</span></p><p><span class="ask"><span class="n">3</span>Also, where can I find the minutes of the last CAQ committee meeting?</span></p><p>Our hoops are very old now and some are bent. <span class="ask"><span class="n">4</span>Is there any chance CAQ could help us with the cost of a new set?</span></p><p>Thanks so much,<br>Margaret</p>`,
+ asks:[
+  {id:'a1',t:'Add Joan Lee and Peter Lee to Hillview',chk:'Looked them up in myCroquet. Neither has a record yet. No one with the same name and email.',act:'Make a member record for each, at Hillview.',who:'cc',done:'Joan Lee and Peter Lee are now on Hillview\'s member list in myCroquet. Checked by reading the list again.',yes:'Joan Lee and Peter Lee are now members of Hillview in myCroquet.',no:'The Secretary will be in touch about Joan and Peter\'s membership.'},
+  {id:'a2',t:'Invoice for their affiliation fees',chk:'Affiliation fees are invoiced in Books. Joan and Peter are now Hillview members, so the club pays their fees.',act:'Make the invoice in Books for the two new members. The Treasurer checks it. Then it is attached to the reply.',who:'tr',done:'The invoice is in Books and the Treasurer has checked it. It is attached to the reply.',yes:'The invoice for their affiliation fees is attached.',no:'The Secretary will be in touch about the affiliation invoice.'},
+  {id:'a3',t:'Minutes of the last committee meeting',chk:'The November minutes were confirmed at the December meeting. They are in the Filing Cabinet.',act:'Attach the confirmed November minutes to the reply.',who:'cc',done:'The November minutes are attached to the reply. Checked: it is the confirmed copy, not the draft.',yes:'The minutes of the November committee meeting are attached.',no:'The Secretary will send you the November minutes.'},
+  {id:'a4',t:'Help with the cost of new hoops',chk:'CAQ cannot pay for club equipment. The Queensland Government\'s Club House Grant can: up to $3,000 per club, for equipment. The next draw closes 18 February 2027.',act:'Tell Margaret that CAQ cannot pay. Point her to the Club House Grant in Projects & Grants in myCroquet, where her committee can prepare the application.',who:'you',done:'The grant information is attached to the reply. The reply points Margaret to the Club House Grant in Projects & Grants.',yes:'CAQ cannot pay for club equipment, but the Queensland Government\'s Club House Grant can. It gives a club up to $3,000 for equipment such as hoops. The next draw closes on 18 February 2027. The grant information is attached.\n\nYour committee can find this grant in myCroquet, under Projects & Grants. It takes you through three steps: ideas for what to ask for, getting ready, and writing the application, with my help. If you get stuck, reply to this email.',no:'The Secretary will reply to you about the hoops.'}
+ ],
+ att:[
+  {ask:'a2',n:'Hillview affiliation invoice.pdf',d:'Invoice from Books for Joan Lee and Peter Lee',s:'1 page · 64 KB'},
+  {ask:'a3',n:'November committee minutes.pdf',d:'Confirmed minutes of the CAQ committee meeting',s:'4 pages · 180 KB'},
+  {ask:'a4',n:'Club House Grant information.pdf',d:'What the grant pays for, up to $3,000, the 18 February 2027 closing date, and how to apply',s:'2 pages · 220 KB'}
+ ],
+ about:'New members, minutes, hoops',follow:g=>g.a2==='go'?'Treasurer: send the invoice':'None',
+ intro:'Margaret writes to the Secretary\'s address. CroquetClaude reads it as soon as it lands. You do not need to do anything yet.'},
+{tab:'Email 2',title:'Margaret writes back',date:'Tuesday 16 December 2026, 10:04 am',sentDate:'Tuesday 16 December 2026',short:'16 Dec 2026',subject:'Re: New members, minutes and hoops',
+ body:`<p>Hi CroquetClaude,</p><p>Thank you, that was quick! Joan and Peter are very keen to learn. <span class="ask"><span class="n">1</span>Could CAQ arrange some coaching for them?</span></p><p>And before we apply for the grant, <span class="ask"><span class="n">2</span>which hoop set do you recommend?</span></p><p>Thanks again,<br>Margaret</p>`,
+ asks:[
+  {id:'b1',t:'Coaching for Joan and Peter',chk:'CAQ gives coaching when a club asks for it. The coaching coordinator for Hillview\'s region sets up sessions for new players.',act:'Send the request to the coaching coordinator, with Margaret\'s contact details, so they can set a date with her.',who:'cc',done:'The coaching coordinator has the request and Margaret\'s contact details. Checked: the request shows as received.',yes:'I have sent your request to the coaching coordinator for your region. They will contact you to set a date for Joan and Peter.',no:'The Secretary will be in touch about coaching for Joan and Peter.'},
+  {id:'b2',t:'Which hoop set to buy',chk:'CAQ does not recommend one brand of hoops. The equipment guide says what to look for in a hoop set, and lists the suppliers clubs use.',act:'Attach the equipment guide. Tell Margaret that Projects & Grants will help her put the hoop set in the grant application.',who:'you',done:'The equipment guide is attached to the reply.',yes:'CAQ does not recommend one brand of hoops. I have attached a guide on what to look for in a hoop set, with the suppliers other clubs use. When you have picked a set, Projects & Grants will help you put it in your grant application.',no:'The Secretary will reply to you about the hoops.'}
+ ],
+ att:[
+  {ask:'b2',n:'Choosing croquet hoops.pdf',d:'What to look for in a hoop set, and the suppliers clubs use',s:'3 pages · 150 KB'}
+ ],
+ about:'Coaching, hoop set',follow:g=>g.b1==='go'?'Coaching coordinator: contact Margaret':'None',
+ intro:'Margaret writes back in the same email thread. CroquetClaude reads her new email together with the earlier emails, so it knows the whole story.'}
 ];
 const WHO={cc:['w-cc','CroquetClaude does it'],tr:['w-tr','Goes to the Treasurer'],you:['w-you','Needs your Go']};
 const STEPS=['The email comes in','Find the asks','Sort the actions','Do and check','Reply and send','On the record'];
-let S={step:0,go:{a1:'go',a2:'go',a3:'go',a4:'go'},approved:false,ran:0,edited:false,reply:'',sent:false};
+const fresh=i=>({go:Object.fromEntries(ROUNDS[i].asks.map(a=>[a.id,'go'])),approved:false,ran:0,edited:false,reply:'',sent:false});
+const blank=()=>({round:0,step:0,R:[fresh(0),fresh(1)]});
+let S=blank();
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const C=()=>S.R[S.round], RD=()=>ROUNDS[S.round];
 
-function buildReply(){
- const g=S.go,L=['Hi Margaret,',''];
- L.push(g.a1==='go'?'Joan Lee and Peter Lee are now members of Hillview in myCroquet.':'The Secretary will be in touch about Joan and Peter\'s membership.');
- L.push('');
- L.push(g.a2==='go'?'The invoice for their affiliation fees is attached.':'The Secretary will be in touch about the affiliation invoice.');
- L.push('');
- L.push(g.a3==='go'?'The minutes of the November committee meeting are attached.':'The Secretary will send you the November minutes.');
- L.push('');
- L.push(g.a4==='go'?'CAQ cannot pay for club equipment, but the Queensland Government\'s Club House Grant can. It gives a club up to $3,000 for equipment such as hoops. The next draw closes on 18 February 2027. The grant information is attached.\n\nYour committee can find this grant in myCroquet, under Projects & Grants. It takes you through three steps: ideas for what to ask for, getting ready, and writing the application, with my help. If you get stuck, reply to this email.':'The Secretary will reply to you about the hoops.');
- L.push('','Digital regards,','CroquetClaude','AI Assistant for Croquet Association of Queensland','hello@croquetqld.org');
- return L.join('\n');
+function buildReply(i){
+ const r=ROUNDS[i],g=S.R[i].go,L=['Hi Margaret,'];
+ r.asks.forEach(a=>L.push('',g[a.id]==='go'?a.yes:a.no));
+ return L.concat(SIG).join('\n');
 }
+const attOf=i=>ROUNDS[i].att.filter(a=>S.R[i].go[a.ask]==='go');
+function tiles(list,desc){return list.length?`<div class="atts"><div class="k">${list.length} attachment${list.length>1?'s':''}</div><div class="tiles">${list.map(a=>`<div class="tile"><span class="pdf" aria-hidden="true">PDF</span><span><b>${a.n}</b>${desc?`<small>${a.d}</small>`:''}<small>${a.s}</small></span></div>`).join('')}</div></div>`:''}
+function inMail(i,show){const r=ROUNDS[i];return `<div class="email ${show?'show':''}"><div class="ehead">
+ <div class="r"><span class="k">From</span><span><b>Margaret Ellis</b>, Secretary, Hillview Croquet Club${i===S.round?'<span class="new">New</span>':''}</span></div>
+ <div class="r"><span class="k">To</span><span><b>CAQ Secretary</b> &lt;secretary@croquetqld.org&gt;</span></div>
+ <div class="r"><span class="k">Date</span><span>${r.date}</span></div>
+ <div class="r"><span class="k">Subject</span><span><b>${r.subject}</b></span></div></div>
+ <div class="mailbody">${r.body}</div></div>`}
+function outMail(i){const r=ROUNDS[i];return `<div class="email"><div class="ehead">
+ <div class="r"><span class="k">From</span><span><b>CroquetClaude</b> &lt;hello@croquetqld.org&gt;</span></div>
+ <div class="r"><span class="k">To</span><span><b>Margaret Ellis</b>, Secretary, Hillview Croquet Club</span></div>
+ <div class="r"><span class="k">Sent</span><span>${r.sentDate}</span></div>
+ <div class="r"><span class="k">Subject</span><span><b>Re: New members, minutes and hoops</b></span></div></div>
+ ${tiles(attOf(i),false)}<div class="sent-reply">${esc(S.R[i].reply)}</div></div>`}
 
+function thread(){
+ let h=`<div class="thtitle">The conversation, oldest first</div>`;
+ if(S.round===1){h+=`<details class="earlier"><summary>Earlier in this conversation (2 emails)</summary>${inMail(0,false)}${S.R[0].sent?outMail(0):''}</details>`}
+ h+=inMail(S.round,S.step>=1);
+ if(C().sent)h+=outMail(S.round);
+ $('mail').innerHTML=h;
+}
+function rounds(){
+ $('rounds').innerHTML=ROUNDS.map((r,i)=>`<button data-round="${i}" class="${i===S.round?'on':''}" ${i===1&&!S.R[0].sent?'disabled':''}>${r.tab}<small>${r.title}</small></button>`).join('');
+}
 function nav(){
  $('nav').innerHTML=STEPS.map((s,i)=>`<button data-s="${i}" class="${i===S.step?'on':''} ${i<S.step?'done':''}" ${i===S.step?'aria-current="step"':''}>${i+1}. ${s}</button>`).join('');
 }
 function foot(nextOk=true,nextTxt='Next'){
  return `<div class="foot">${S.step>0?'<button class="b" data-a="back">Back</button>':'<span></span>'}${S.step<STEPS.length-1?`<button class="b pri" data-a="next" ${nextOk?'':'disabled'}>${nextTxt}</button>`:''}</div>`;
 }
-function whoTag(w){return `<span class="who ${WHO[w][0]}">${WHO[w][1]}</span>`}
+const whoTag=w=>`<span class="who ${WHO[w][0]}">${WHO[w][1]}</span>`;
+const num=i=>`<span class="n on">${i+1}</span>`;
+const cnt=(g,v)=>Object.values(g).filter(x=>x===v).length;
 
 const VIEW=[
  ()=>`<div class="card"><h2>1. The email comes in</h2>
- <p class="lead">Margaret writes to the Secretary's address. CroquetClaude reads it as soon as it lands. You do not need to do anything yet.</p>
- <p>Read Margaret's email on the left. How many things does she ask for?</p>
- <div class="note">In real life, the email also shows any earlier emails from the same person, so CroquetClaude knows the whole story.</div>
+ <p class="lead">${RD().intro}</p>
+ <p>Read Margaret's ${S.round?'new ':''}email on the left. How many things does she ask for?</p>
+ ${S.round?'<div class="note">The earlier emails are folded on the left. Open them to see what was said before.</div>':'<div class="note">In real life, CroquetClaude also reads any earlier emails from the same person, so it knows the whole story.</div>'}
  ${foot(true,'Find the asks')}</div>`,
  ()=>`<div class="card"><h2>2. Find the asks</h2>
  <p class="lead">CroquetClaude marks each thing Margaret asks for. The numbers on the left match this list.</p>
- ${ASKS.map((a,i)=>`<div class="row"><h3><span class="n" style="display:inline-flex">${i+1}</span>${esc(a.t)}</h3></div>`).join('')}
+ ${RD().asks.map((a,i)=>`<div class="row"><h3>${num(i)}${esc(a.t)}</h3></div>`).join('')}
  <div class="note">One email often holds several asks. Each ask gets its own action, so nothing is missed.</div>
  ${foot(true,'Sort the actions')}</div>`,
- ()=>`<div class="card"><h2>3. Sort the actions</h2>
+ ()=>{const c=C();return `<div class="card"><h2>3. Sort the actions</h2>
  <p class="lead">For each ask, CroquetClaude first checks the facts. Then it proposes an action and says who does it. Every action starts on Go. Press Hold on any you want to stop. Then press Approve.</p>
- ${ASKS.map((a,i)=>`<div class="row"><h3><span class="n" style="display:inline-flex">${i+1}</span>${esc(a.t)}</h3>
+ ${RD().asks.map((a,i)=>`<div class="row"><h3>${num(i)}${esc(a.t)}</h3>
  <div class="stage chkd"><div class="sh"><span class="ic">✓</span>1. CroquetClaude checked</div><p>${esc(a.chk)}</p></div>
  <div class="arrow" aria-hidden="true">↓</div>
  <div class="stage prop"><div class="sh"><span class="ic">→</span>2. Proposed action</div><p>${esc(a.act)}</p>${whoTag(a.who)}</div>
- <div class="btns"><button class="b go ${S.go[a.id]==='go'?'sel':''}" data-go="${a.id}" aria-pressed="${S.go[a.id]==='go'}" ${S.approved?'disabled':''}>Go</button><button class="b hold ${S.go[a.id]==='hold'?'sel':''}" data-hold="${a.id}" aria-pressed="${S.go[a.id]==='hold'}" ${S.approved?'disabled':''}>Hold</button></div></div>`).join('')}
- ${S.approved?`<div class="ok"><b>Approved.</b> ${Object.values(S.go).filter(v=>v==='go').length} actions will go ahead. <button class="b" data-a="unapprove" style="margin-left:8px">Take it back</button></div>`:`<div class="btns"><button class="b pri" data-a="approve">Approve</button></div>`}
- ${foot(S.approved,'Do and check')}</div>`,
- ()=>`<div class="card"><h2>4. Do and check</h2>
+ <div class="btns"><button class="b go ${c.go[a.id]==='go'?'sel':''}" data-go="${a.id}" aria-pressed="${c.go[a.id]==='go'}" ${c.approved?'disabled':''}>Go</button><button class="b hold ${c.go[a.id]==='hold'?'sel':''}" data-hold="${a.id}" aria-pressed="${c.go[a.id]==='hold'}" ${c.approved?'disabled':''}>Hold</button></div></div>`).join('')}
+ ${c.approved?`<div class="ok"><b>Approved.</b> ${cnt(c.go,'go')} action${cnt(c.go,'go')===1?'':'s'} will go ahead. <button class="b" data-a="unapprove" style="margin-left:8px">Take it back</button></div>`:`<div class="btns"><button class="b pri" data-a="approve">Approve</button></div>`}
+ ${foot(c.approved,'Do and check')}</div>`},
+ ()=>{const c=C(),A=RD().asks;return `<div class="card"><h2>4. Do and check</h2>
  <p class="lead">CroquetClaude does each approved action. Then it checks that the action worked, before the reply says it is done.</p>
- ${ASKS.map((a,i)=>{const h=S.go[a.id]==='hold',d=!h&&S.ran>i;return `<div class="row"><h3><span class="n" style="display:inline-flex">${i+1}</span>${esc(a.t)}</h3>
+ ${A.map((a,i)=>{const h=c.go[a.id]==='hold',d=!h&&c.ran>i;return `<div class="row"><h3>${num(i)}${esc(a.t)}</h3>
  <p>${h?'<span class="held">Held.</span> Not done. The reply says you will be in touch.':d?`<span class="tick">Done and checked.</span> ${esc(a.done)}`:'<span class="wait">Working on it…</span>'}</p></div>`}).join('')}
- ${foot(S.ran>=ASKS.length,'Write the reply')}</div>`,
- ()=>S.sent?`<div class="card"><h2>5. Reply and send</h2>
+ ${foot(c.ran>=A.length,'Write the reply')}</div>`},
+ ()=>{const c=C();return c.sent?`<div class="card"><h2>5. Reply and send</h2>
  <div class="ok"><b>Sent</b> (in the demo only). In real life the reply goes from hello@croquetqld.org, in the same email thread as Margaret's email. You can see it under her email on the left.</div>
  ${foot(true,'On the record')}</div>`:`<div class="card"><h2>5. Reply and send</h2>
  <p class="lead">CroquetClaude writes the reply. It only says what was really done. You can change any words. Then press Send.</p>
- <div class="from"><b>From:</b> hello@croquetqld.org · <b>To:</b> Margaret Ellis · <b>Subject:</b> Re: New members, minutes and hoops</div>
- ${(()=>{const f=[S.go.a2==='go'&&'Hillview affiliation invoice.pdf',S.go.a3==='go'&&'November committee minutes.pdf',S.go.a4==='go'&&'Club House Grant information.pdf'].filter(Boolean);return f.length?`<div class="att"><b>Attached:</b> ${f.map(x=>`<span class="file">${x}</span>`).join('')}</div>`:''})()}
- <div class="editme"><b>You can edit this email now.</b> Click in the box below and change any words. Try it.</div>
- <textarea id="reply" aria-label="The reply, you can edit it">${esc(S.reply)}</textarea>
- ${S.edited?'<p class="lbl">You changed the words. Your words are the ones that go.</p>':''}
+ <div class="editme"><b>You can edit this email now.</b> Click in the white box and change any words. Try it.</div>
+ <div class="email"><div class="ehead">
+  <div class="r"><span class="k">From</span><span><b>CroquetClaude</b> &lt;hello@croquetqld.org&gt;</span></div>
+  <div class="r"><span class="k">To</span><span><b>Margaret Ellis</b>, Secretary, Hillview Croquet Club</span></div>
+  <div class="r"><span class="k">Subject</span><span><b>Re: New members, minutes and hoops</b></span></div>
+  <div class="thr">Reply in the same email thread as Margaret's email</div></div>
+ ${tiles(attOf(S.round),true)}
+ <textarea id="reply" aria-label="The reply, you can edit it">${esc(c.reply)}</textarea></div>
+ ${c.edited?'<p class="lbl">You changed the words. Your words are the ones that go.</p>':''}
  <div class="btns"><button class="b pri" data-a="send">Send</button></div>
- ${foot(false)}</div>`,
- ()=>`<div class="card"><h2>6. On the record</h2>
+ ${foot(false)}</div>`},
+ ()=>{const rows=ROUNDS.map((r,i)=>i>S.round?'':`<tr><td>${r.short}</td><td>Hillview Croquet Club (Margaret Ellis)</td><td>${r.about}</td><td>${cnt(S.R[i].go,'go')} done, ${cnt(S.R[i].go,'hold')} held</td><td>${S.R[i].sent?'Sent '+r.short.slice(0,6):'Not sent'}</td><td>${r.follow(S.R[i].go)}</td></tr>`).join('');
+ return `<div class="card"><h2>6. On the record</h2>
  <p class="lead">Every email is kept with its actions and the reply. This is the register of correspondence. It prints as the correspondence report for each committee meeting.</p>
- <table class="stack"><thead><tr><th>Date</th><th>From</th><th>About</th><th>Actions</th><th>Reply</th><th>Follow-up</th></tr></thead>
- <tbody><tr><td>15 Dec 2026</td><td>Hillview Croquet Club (Margaret Ellis)</td><td>New members, minutes, hoops</td><td>${Object.values(S.go).filter(v=>v==='go').length} done, ${Object.values(S.go).filter(v=>v==='hold').length} held</td><td>${S.sent?'Sent 15 Dec':'Not sent'}</td><td>${S.go.a2==='go'?'Treasurer: send the invoice':'None'}</td></tr></tbody></table>
- <div class="note">The register is being built into myCroquet now. You will see it there as Secretary.</div>
+ <table class="stack"><thead><tr><th>Date</th><th>From</th><th>About</th><th>Actions</th><th>Reply</th><th>Follow-up</th></tr></thead><tbody>${rows}</tbody></table>
+ ${S.round===0?`<div class="note"><b>The conversation goes on.</b> Margaret writes back the next day with two more asks. See how CroquetClaude answers again.</div>
+ <div class="btns"><button class="b pri" data-a="round2">Margaret writes back</button></div>${foot()}`:`
  <h2 style="margin-top:22px">What you do as Secretary</h2>
- <div class="row"><p><b>CroquetClaude does:</b> read the email, find the asks, check the facts, do the routine actions, check they worked, write the reply, keep the record.</p></div>
+ <div class="row"><p><b>CroquetClaude does:</b> read each email with the earlier ones, find the asks, check the facts, do the routine actions, check they worked, write the reply, keep the record.</p></div>
  <div class="row"><p><b>You do:</b> look over the actions, press Go or Hold, change the reply words if you want, and press Send. Anything that needs a decision, like money or a rule, comes to you or the committee.</p></div>
- <div class="btns"><button class="b" data-a="restart">Start the demo again</button></div>
- ${foot()}</div>`
+ <div class="btns"><button class="b" data-a="restart">Start the demo again</button></div>${foot()}`}</div>`}
 ];
 
-function threadReply(){
- $('threadReply').innerHTML=S.sent?`<div class="thread"><div class="meta"><b>Reply from:</b> CroquetClaude, hello@croquetqld.org<br><b>Sent:</b> Monday 15 December 2026</div><div class="sent-reply">${esc(S.reply)}</div></div>`:'';
-}
 let timer=null;
 function runJobs(){
  clearInterval(timer);
- if(S.ran>=ASKS.length)return;
- const fast=matchMedia('(prefers-reduced-motion: reduce)').matches;
- if(fast){S.ran=ASKS.length;return}
- timer=setInterval(()=>{S.ran++;if(S.ran>=ASKS.length)clearInterval(timer);if(S.step===3)render()},900);
+ const c=C(),n=RD().asks.length;
+ if(c.ran>=n)return;
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){c.ran=n;return}
+ timer=setInterval(()=>{c.ran++;if(c.ran>=n)clearInterval(timer);if(S.step===3)render()},900);
 }
 function render(){
- nav();
- $('mail').classList.toggle('show',S.step>=1);
+ rounds();nav();thread();
  $('panel').innerHTML=VIEW[S.step]();
- threadReply();
  const r=$('reply');
- if(r)r.addEventListener('input',e=>{e.stopPropagation();S.reply=r.value;if(!S.edited){S.edited=true}});
+ if(r)r.addEventListener('input',e=>{e.stopPropagation();C().reply=r.value;C().edited=true});
 }
-function go(n){S.step=Math.max(0,Math.min(STEPS.length-1,n));if(S.step===3)runJobs();if(S.step===4&&!S.edited&&!S.sent)S.reply=buildReply();render();$('panel').scrollIntoView({block:'nearest'})}
+function go(n){S.step=Math.max(0,Math.min(STEPS.length-1,n));const c=C();if(S.step===3)runJobs();if(S.step===4&&!c.edited&&!c.sent)c.reply=buildReply(S.round);render();$('panel').scrollIntoView({block:'nearest'})}
 
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;
- if(t.dataset.s!==undefined){const n=+t.dataset.s;if(n>3&&!S.approved)return go(2);return go(n)}
- if(t.dataset.go){S.go[t.dataset.go]='go';return render()}
- if(t.dataset.hold){S.go[t.dataset.hold]='hold';return render()}
+ const c=C();
+ if(t.dataset.round!==undefined){S.round=+t.dataset.round;return go(C().sent?5:0)}
+ if(t.dataset.s!==undefined){const n=+t.dataset.s;if(n>3&&!c.approved)return go(2);if(n>4&&!c.sent)return go(4);return go(n)}
+ if(t.dataset.go){c.go[t.dataset.go]='go';return render()}
+ if(t.dataset.hold){c.go[t.dataset.hold]='hold';return render()}
  const a=t.dataset.a;
  if(a==='next')go(S.step+1);
  else if(a==='back')go(S.step-1);
- else if(a==='approve'){S.approved=true;S.ran=0;render()}
- else if(a==='unapprove'){S.approved=false;S.ran=0;S.sent=false;S.edited=false;render()}
- else if(a==='send'){const r=$('reply');if(r)S.reply=r.value;S.sent=true;render()}
- else if(a==='restart'){clearInterval(timer);S={step:0,go:{a1:'go',a2:'go',a3:'go',a4:'go'},approved:false,ran:0,edited:false,reply:'',sent:false};render()}
+ else if(a==='approve'){c.approved=true;c.ran=0;render()}
+ else if(a==='unapprove'){c.approved=false;c.ran=0;c.sent=false;c.edited=false;render()}
+ else if(a==='send'){const r=$('reply');if(r)c.reply=r.value;c.sent=true;render()}
+ else if(a==='round2'){S.round=1;go(0);window.scrollTo({top:0})}
+ else if(a==='restart'){clearInterval(timer);S=blank();render();window.scrollTo({top:0})}
 });
 document.addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;if(e.key==='ArrowRight'){const b=document.querySelector('[data-a=next]:not(:disabled)');if(b)b.click()}if(e.key==='ArrowLeft'&&S.step>0)go(S.step-1)});
 
 const h=window.claude?.hot;
 h?.snapshot(()=>S);
-const start=d=>{if(d&&typeof d.step==='number'){S=Object.assign(S,d);if(S.step===3&&S.ran<ASKS.length)runJobs()}render()};
+const start=d=>{if(d&&Array.isArray(d.R)&&d.R.length===2){S=d;if(S.step===3)runJobs()}render()};
 h?.ready?h.ready(start):start(h?.data??{});
 }
 </script>
