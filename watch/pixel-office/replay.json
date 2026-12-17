@@ -1,133 +1,8 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T05:24:02.723Z",
-  "durationMs": 15740631,
+  "generatedAt": "2026-12-17T05:27:56.363Z",
+  "durationMs": 15942533,
   "events": [
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: sed",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796952476701
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796952476947
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: playwriter",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796952477380
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: grep",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796952479837
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796952480076
-    },
-    {
-      "t": "userInterrupt",
-      "ts": 1796952485202
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: cut",
-      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
-      "ts": 1796952488017
-    },
-    {
-      "t": "toolDone",
-      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
-      "ts": 1796952488289
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: cd",
-      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
-      "ts": 1796952489851
-    },
-    {
-      "t": "toolDone",
-      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
-      "ts": 1796952490118
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: python",
-      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
-      "ts": 1796952494304
-    },
-    {
-      "t": "toolDone",
-      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
-      "ts": 1796952495345
-    },
-    {
-      "t": "toolDone",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796952498079
-    },
-    {
-      "t": "userInterrupt",
-      "ts": 1796952501534
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: sed",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796952503178
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796952503618
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: cd",
-      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
-      "ts": 1796952505627
-    },
-    {
-      "t": "toolDone",
-      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
-      "ts": 1796952506222
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: playwriter",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796952507503
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: sed",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796952508141
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: cd",
-      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
-      "ts": 1796952508297
-    },
     {
       "t": "toolDone",
       "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
@@ -19626,11 +19501,6 @@
     },
     {
       "t": "agentDespawn",
-      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
-      "ts": 1796968135277
-    },
-    {
-      "t": "agentDespawn",
       "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
       "ts": 1796968164756
     },
@@ -19723,1172 +19593,1308 @@
       "ts": 1796968187583
     },
     {
-      "t": "agentSpawn",
-      "agentId": "0820c621-ed69-4288-9581-f418293a9c23",
-      "role": "primary",
-      "ts": 1796968209638
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "0820c621-ed69-4288-9581-f418293a9c23",
-      "ts": 1796968209652
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "0973e0c0-58ea-4895-92e7-38a8b313d86b",
-      "role": "primary",
-      "ts": 1796968209663
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "0973e0c0-58ea-4895-92e7-38a8b313d86b",
-      "ts": 1796968209669
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "0ab6e31d-0bb5-48cb-ad0e-aeeaaf52cce6",
-      "role": "primary",
-      "ts": 1796968209674
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "0ab6e31d-0bb5-48cb-ad0e-aeeaaf52cce6",
-      "ts": 1796968209677
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "0cfbb59f-168c-4e72-92e2-133b547126bb",
-      "role": "primary",
-      "ts": 1796968209775
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "0cfbb59f-168c-4e72-92e2-133b547126bb",
-      "ts": 1796968209883
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "123a67e9-e66e-4dd3-b365-525fca47b8bc",
-      "role": "primary",
-      "ts": 1796968209887
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "123a67e9-e66e-4dd3-b365-525fca47b8bc",
-      "ts": 1796968209889
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "1425c7ea-7eec-473d-90b6-a7d025f3d570",
-      "role": "primary",
-      "ts": 1796968209926
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "1425c7ea-7eec-473d-90b6-a7d025f3d570",
-      "ts": 1796968209971
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "15a46010-d21a-4a4d-a1aa-dd65e9b611de",
-      "role": "primary",
-      "ts": 1796968209976
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "15a46010-d21a-4a4d-a1aa-dd65e9b611de",
-      "ts": 1796968209978
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "17b62c4c-1f98-448e-a948-aac287a23d06",
-      "role": "primary",
-      "ts": 1796968209983
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "17b62c4c-1f98-448e-a948-aac287a23d06",
-      "ts": 1796968209986
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "189e2c01-bee1-4d99-a532-3cf71a960b58",
-      "role": "primary",
-      "ts": 1796968209994
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "189e2c01-bee1-4d99-a532-3cf71a960b58",
-      "ts": 1796968209998
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "1d0a164f-bfd0-483c-81f1-fa669431a071",
-      "role": "primary",
-      "ts": 1796968210353
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "1d0a164f-bfd0-483c-81f1-fa669431a071",
-      "ts": 1796968210733
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
-      "role": "primary",
-      "ts": 1796968210827
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "1e42e453-6fd2-4b63-a428-38b5cc8b8a75",
-      "role": "primary",
-      "ts": 1796968210932
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "1e42e453-6fd2-4b63-a428-38b5cc8b8a75",
-      "ts": 1796968210944
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "20b17ff3-6ebc-45dd-bf82-814222ad5709",
-      "role": "primary",
-      "ts": 1796968210962
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "20b17ff3-6ebc-45dd-bf82-814222ad5709",
-      "ts": 1796968210980
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "21c2a7ed-eea5-4a1f-b961-7e2faa57aac6",
-      "role": "primary",
-      "ts": 1796968210984
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "21c2a7ed-eea5-4a1f-b961-7e2faa57aac6",
-      "ts": 1796968210985
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "23231049-8371-4953-80fa-33ded0ca86b5",
-      "role": "primary",
-      "ts": 1796968210989
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "23231049-8371-4953-80fa-33ded0ca86b5",
-      "ts": 1796968210991
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "235f24c6-ed87-4a3c-91f6-a16c9e24be6a",
-      "role": "primary",
-      "ts": 1796968210996
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "235f24c6-ed87-4a3c-91f6-a16c9e24be6a",
-      "ts": 1796968210999
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "27586d76-be67-45b7-8398-6aea4eebd3c2",
-      "role": "primary",
-      "ts": 1796968211005
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "27586d76-be67-45b7-8398-6aea4eebd3c2",
-      "ts": 1796968211007
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "290db8c7-37dc-42ee-823a-d67372e762db",
-      "role": "primary",
-      "ts": 1796968211013
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "290db8c7-37dc-42ee-823a-d67372e762db",
-      "ts": 1796968211015
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "2eace808-ee46-4c1a-8664-d83d348386c7",
-      "role": "primary",
-      "ts": 1796968211951
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "2eace808-ee46-4c1a-8664-d83d348386c7",
-      "ts": 1796968211953
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "2f2daee6-3b3a-42c3-b3ba-b7cc30c34dd7",
-      "role": "primary",
-      "ts": 1796968211956
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "2f2daee6-3b3a-42c3-b3ba-b7cc30c34dd7",
-      "ts": 1796968211958
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "2f8a7cc3-acee-41cc-8bf8-78087f4c33b4",
-      "role": "primary",
-      "ts": 1796968211962
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "2f8a7cc3-acee-41cc-8bf8-78087f4c33b4",
-      "ts": 1796968211964
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "32753f8e-4a83-4f86-a841-02766711aee6",
-      "role": "primary",
-      "ts": 1796968211969
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "32753f8e-4a83-4f86-a841-02766711aee6",
-      "ts": 1796968211975
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "3644364b-3cf3-40b2-b687-12b58bf4f418",
-      "role": "primary",
-      "ts": 1796968211979
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "3644364b-3cf3-40b2-b687-12b58bf4f418",
-      "ts": 1796968211980
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "3be1b8f0-bbed-48a3-9ae9-fe21e78566ef",
-      "role": "primary",
-      "ts": 1796968211984
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "3be1b8f0-bbed-48a3-9ae9-fe21e78566ef",
-      "ts": 1796968211987
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "3c1d5404-800a-46b5-963c-d0e058ac0188",
-      "role": "primary",
-      "ts": 1796968211991
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "3c1d5404-800a-46b5-963c-d0e058ac0188",
-      "ts": 1796968211993
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "40bc9ff2-dd12-4abd-bba1-719eceb525ab",
-      "role": "primary",
-      "ts": 1796968211996
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "40bc9ff2-dd12-4abd-bba1-719eceb525ab",
-      "ts": 1796968211998
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "40bd0f8f-829a-4b9c-8a52-d226e0208f8f",
-      "role": "primary",
-      "ts": 1796968212002
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "40bd0f8f-829a-4b9c-8a52-d226e0208f8f",
-      "ts": 1796968212003
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "442535f2-783f-4ed6-a373-550b4bc0f42a",
-      "role": "primary",
-      "ts": 1796968212009
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "442535f2-783f-4ed6-a373-550b4bc0f42a",
-      "ts": 1796968212011
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "4799c6a0-a416-474c-8860-f10a5bdfc760",
-      "role": "primary",
-      "ts": 1796968212027
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "4799c6a0-a416-474c-8860-f10a5bdfc760",
-      "ts": 1796968212042
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "485c9a45-131f-4b53-9eb6-b5961818c316",
-      "role": "primary",
-      "ts": 1796968212049
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "485c9a45-131f-4b53-9eb6-b5961818c316",
-      "ts": 1796968212051
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "4b295b77-9b0e-454a-ac95-94a05829d25d",
-      "role": "primary",
-      "ts": 1796968212056
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "4b295b77-9b0e-454a-ac95-94a05829d25d",
-      "ts": 1796968212059
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "4be99753-24be-4649-9866-e989967ff405",
-      "role": "primary",
-      "ts": 1796968212063
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "4be99753-24be-4649-9866-e989967ff405",
-      "ts": 1796968212064
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "4c9f5724-ddb8-45b0-b0c4-fe71003a5cf6",
-      "role": "primary",
-      "ts": 1796968212069
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "4c9f5724-ddb8-45b0-b0c4-fe71003a5cf6",
-      "ts": 1796968212072
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "5091df6a-4192-40a7-a93c-0ad1f6c50ec1",
-      "role": "primary",
-      "ts": 1796968212075
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "5091df6a-4192-40a7-a93c-0ad1f6c50ec1",
-      "ts": 1796968212077
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "role": "primary",
-      "ts": 1796968212163
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "55733a31-9e00-414d-bd77-b27a1b44d895",
-      "role": "primary",
-      "ts": 1796968212251
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "55733a31-9e00-414d-bd77-b27a1b44d895",
-      "ts": 1796968212253
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "586b4b8e-5913-4186-809d-4694a9983339",
-      "role": "primary",
-      "ts": 1796968212573
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "586b4b8e-5913-4186-809d-4694a9983339",
-      "ts": 1796968212796
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "5a75f2ca-3ffe-48a8-9cd6-8a626d5ed5b0",
-      "role": "primary",
-      "ts": 1796968212802
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "5a75f2ca-3ffe-48a8-9cd6-8a626d5ed5b0",
-      "ts": 1796968212804
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "5d329363-5c1c-4619-848e-dc17ce821328",
-      "role": "primary",
-      "ts": 1796968212808
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "5d329363-5c1c-4619-848e-dc17ce821328",
-      "ts": 1796968212810
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "5daa0ff5-4ebb-49e5-9faa-d741c7f82f06",
-      "role": "primary",
-      "ts": 1796968212814
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "5daa0ff5-4ebb-49e5-9faa-d741c7f82f06",
-      "ts": 1796968212816
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "60d0990f-4094-4e96-b26e-c878e51bb8b0",
-      "role": "primary",
-      "ts": 1796968212819
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "60d0990f-4094-4e96-b26e-c878e51bb8b0",
-      "ts": 1796968212820
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "61b386cc-ec54-4c06-b997-4cacf42a71c1",
-      "role": "primary",
-      "ts": 1796968212848
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "61b386cc-ec54-4c06-b997-4cacf42a71c1",
-      "ts": 1796968212877
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "62a2fc4f-f639-4abe-8919-b38d25022ca9",
-      "role": "primary",
-      "ts": 1796968212888
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "62a2fc4f-f639-4abe-8919-b38d25022ca9",
-      "ts": 1796968212899
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "65ceee58-659b-47b2-b070-9f175c7667ef",
-      "role": "primary",
-      "ts": 1796968212911
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "65ceee58-659b-47b2-b070-9f175c7667ef",
-      "ts": 1796968212922
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "68578b89-5a69-4d36-80dd-722119079e1c",
-      "role": "primary",
-      "ts": 1796968212926
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "68578b89-5a69-4d36-80dd-722119079e1c",
-      "ts": 1796968212928
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "6a242cbe-fcd5-4e17-bd6d-9e36430de28b",
-      "role": "primary",
-      "ts": 1796968212956
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "6a242cbe-fcd5-4e17-bd6d-9e36430de28b",
-      "ts": 1796968212992
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "6c5f295f-355e-4d41-8406-dc9ec5bec453",
-      "role": "primary",
-      "ts": 1796968212995
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "6c5f295f-355e-4d41-8406-dc9ec5bec453",
-      "ts": 1796968212997
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "750e2dd1-2502-4139-a799-ad2270268952",
-      "role": "primary",
-      "ts": 1796968213001
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "750e2dd1-2502-4139-a799-ad2270268952",
-      "ts": 1796968213003
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "role": "primary",
-      "ts": 1796968213024
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796968213050
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "771db1c6-1f07-4bf3-8234-94f901aaecf5",
-      "role": "primary",
-      "ts": 1796968213057
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "771db1c6-1f07-4bf3-8234-94f901aaecf5",
-      "ts": 1796968213062
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "7843d8fc-fff5-488a-8766-fd9e1d3a8854",
-      "role": "primary",
-      "ts": 1796968213345
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "7843d8fc-fff5-488a-8766-fd9e1d3a8854",
-      "ts": 1796968213406
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "79b4eb07-faba-4229-8ef5-22d8f9599cfa",
-      "role": "primary",
-      "ts": 1796968213416
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "79b4eb07-faba-4229-8ef5-22d8f9599cfa",
-      "ts": 1796968213427
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "7a9dbd62-62a8-4938-abe3-477ecc47f1ba",
-      "role": "primary",
-      "ts": 1796968214027
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "7a9dbd62-62a8-4938-abe3-477ecc47f1ba",
-      "ts": 1796968214029
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "7b8e746f-48d2-4a2b-97e6-2f3fea9950b8",
-      "role": "primary",
-      "ts": 1796968214035
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "7b8e746f-48d2-4a2b-97e6-2f3fea9950b8",
-      "ts": 1796968214039
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "8494cb74-2428-494f-adbc-d018f2ae33d8",
-      "role": "primary",
-      "ts": 1796968214046
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "8494cb74-2428-494f-adbc-d018f2ae33d8",
-      "ts": 1796968214050
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "84b8132c-0b8f-45e3-9560-dc7d450200aa",
-      "role": "primary",
-      "ts": 1796968214059
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "84b8132c-0b8f-45e3-9560-dc7d450200aa",
-      "ts": 1796968214076
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "89d67933-90b4-4798-ad81-caead4df1019",
-      "role": "primary",
-      "ts": 1796968214083
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "89d67933-90b4-4798-ad81-caead4df1019",
-      "ts": 1796968214086
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "8a4c1fbc-c06c-415c-b171-ccd80e50c1f7",
-      "role": "primary",
-      "ts": 1796968214101
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "8a4c1fbc-c06c-415c-b171-ccd80e50c1f7",
-      "ts": 1796968214120
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "8b554cbe-faed-44df-9498-f06657259963",
-      "role": "primary",
-      "ts": 1796968214132
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "8dbaa578-1339-45b9-979d-8f7f7588e6b2",
-      "role": "primary",
-      "ts": 1796968214204
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "8dbaa578-1339-45b9-979d-8f7f7588e6b2",
-      "ts": 1796968214269
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "916a5ea8-2695-4ef7-9867-7ca79f1afe34",
-      "role": "primary",
-      "ts": 1796968214275
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "916a5ea8-2695-4ef7-9867-7ca79f1afe34",
-      "ts": 1796968214278
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "931d483a-f3e9-484e-b709-3fc16361045b",
-      "role": "primary",
-      "ts": 1796968214284
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "931d483a-f3e9-484e-b709-3fc16361045b",
-      "ts": 1796968214287
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "role": "primary",
-      "ts": 1796968214347
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796968214447
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "95778a3f-8817-4a9f-9229-0ad78a6615b7",
-      "role": "primary",
-      "ts": 1796968214457
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "95778a3f-8817-4a9f-9229-0ad78a6615b7",
-      "ts": 1796968214464
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "98f2bfd0-399e-4c26-a43c-26281642f4d3",
-      "role": "primary",
-      "ts": 1796968214475
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "98f2bfd0-399e-4c26-a43c-26281642f4d3",
-      "ts": 1796968214481
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "9d5670a3-c46a-46f6-9cd3-a2ce9b20f6fe",
-      "role": "primary",
-      "ts": 1796968214491
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "9d5670a3-c46a-46f6-9cd3-a2ce9b20f6fe",
-      "ts": 1796968214498
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "9d653448-da97-4489-a6b2-c510ed274150",
-      "role": "primary",
-      "ts": 1796968214534
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "9d653448-da97-4489-a6b2-c510ed274150",
-      "ts": 1796968214572
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "a542ba44-6859-4dc4-8783-5cb0d46bb57d",
-      "role": "primary",
-      "ts": 1796968214580
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "a542ba44-6859-4dc4-8783-5cb0d46bb57d",
-      "ts": 1796968214583
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "a8f8d017-532b-4d45-85ea-99bbb3339fb7",
-      "role": "primary",
-      "ts": 1796968214697
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "a8f8d017-532b-4d45-85ea-99bbb3339fb7",
-      "ts": 1796968214800
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "aaa85e6f-7258-439c-b6ee-a5300dc110a7",
-      "role": "primary",
-      "ts": 1796968214806
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "aaa85e6f-7258-439c-b6ee-a5300dc110a7",
-      "ts": 1796968214812
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "ae573c9d-324b-434f-bd90-a9f9ff79c7dc",
-      "role": "primary",
-      "ts": 1796968214819
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "ae573c9d-324b-434f-bd90-a9f9ff79c7dc",
-      "ts": 1796968214821
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "b0421380-fa66-4dbe-bd4b-c4c0ae5428c7",
-      "role": "primary",
-      "ts": 1796968214827
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "b0421380-fa66-4dbe-bd4b-c4c0ae5428c7",
-      "ts": 1796968214836
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "b143a9b3-3f8e-4b8b-80ec-2b50d8bc42c0",
-      "role": "primary",
-      "ts": 1796968214840
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "b143a9b3-3f8e-4b8b-80ec-2b50d8bc42c0",
-      "ts": 1796968214843
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "b1be8927-0cc5-4a47-bdd9-a469add58e31",
-      "role": "primary",
-      "ts": 1796968214987
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "b1be8927-0cc5-4a47-bdd9-a469add58e31",
-      "ts": 1796968215131
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "b2273a3f-e2d6-4416-b1df-c254c3cf2f79",
-      "role": "primary",
-      "ts": 1796968215135
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "b2273a3f-e2d6-4416-b1df-c254c3cf2f79",
-      "ts": 1796968215137
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "b286ca2d-cec7-4acc-9d88-92132ec34efc",
-      "role": "primary",
-      "ts": 1796968215181
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "b3cfc7c9-73e2-498e-a2e3-96205de38191",
-      "role": "primary",
-      "ts": 1796968215311
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "b3cfc7c9-73e2-498e-a2e3-96205de38191",
-      "ts": 1796968215313
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "b63a8f93-cbe3-410b-819d-2dcbf94f803c",
-      "role": "primary",
-      "ts": 1796968215320
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "b63a8f93-cbe3-410b-819d-2dcbf94f803c",
-      "ts": 1796968215324
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "b8dde78f-45d2-4e0f-8cef-8a7d73f5951f",
-      "role": "primary",
-      "ts": 1796968215328
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "b8dde78f-45d2-4e0f-8cef-8a7d73f5951f",
-      "ts": 1796968215332
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "b976278e-2673-4c44-b4e3-951330f0b1aa",
-      "role": "primary",
-      "ts": 1796968215337
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "b976278e-2673-4c44-b4e3-951330f0b1aa",
-      "ts": 1796968215340
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "ba2a5c28-a570-433b-8ed5-a7397b27788c",
-      "role": "primary",
-      "ts": 1796968215347
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "ba2a5c28-a570-433b-8ed5-a7397b27788c",
-      "ts": 1796968215350
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "bf2cd780-1e80-4ca2-8b37-242e1e20316c",
-      "role": "primary",
-      "ts": 1796968215359
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "bf2cd780-1e80-4ca2-8b37-242e1e20316c",
-      "ts": 1796968215364
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "bfc41370-9816-4c2f-a322-0de18d3e36d3",
-      "role": "primary",
-      "ts": 1796968215371
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "bfc41370-9816-4c2f-a322-0de18d3e36d3",
-      "ts": 1796968215375
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "c0b7db56-c555-4e77-96a3-2588daecd711",
-      "role": "primary",
-      "ts": 1796968215536
-    },
-    {
       "t": "toolDone",
       "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
       "ts": 1796968215780
     },
     {
+      "t": "toolStart",
+      "kind": "typing",
+      "label": "Editing apps",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796968217432
+    },
+    {
+      "t": "toolDone",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796968217849
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: tail",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796968250681
+    },
+    {
+      "t": "toolDone",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796968251124
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: cd",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796968255423
+    },
+    {
+      "t": "toolDone",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796968267147
+    },
+    {
+      "t": "userInterrupt",
+      "ts": 1796968288021
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: sleep",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796968291556
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: MSYS_NO_PATHCONV=1",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796968300759
+    },
+    {
+      "t": "toolDone",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796968303545
+    },
+    {
+      "t": "toolStart",
+      "kind": "typing",
+      "label": "Editing .claude",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796968306370
+    },
+    {
+      "t": "toolDone",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796968306864
+    },
+    {
+      "t": "userInterrupt",
+      "ts": 1796968318133
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: python",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796968319299
+    },
+    {
+      "t": "toolDone",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796968322078
+    },
+    {
+      "t": "toolDone",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796968322485
+    },
+    {
+      "t": "toolStart",
+      "kind": "typing",
+      "label": "Editing resources",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796968324034
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796968324592
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796968327697
+    },
+    {
+      "t": "userInterrupt",
+      "ts": 1796968327840
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: date",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796968333037
+    },
+    {
+      "t": "toolDone",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796968334598
+    },
+    {
+      "t": "userInterrupt",
+      "ts": 1796968340329
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: for",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796968340398
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796968344380
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796968345872
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "0820c621-ed69-4288-9581-f418293a9c23",
+      "role": "primary",
+      "ts": 1796968443146
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "0820c621-ed69-4288-9581-f418293a9c23",
+      "ts": 1796968443167
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "0973e0c0-58ea-4895-92e7-38a8b313d86b",
+      "role": "primary",
+      "ts": 1796968443181
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "0973e0c0-58ea-4895-92e7-38a8b313d86b",
+      "ts": 1796968443200
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "0ab6e31d-0bb5-48cb-ad0e-aeeaaf52cce6",
+      "role": "primary",
+      "ts": 1796968443210
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "0ab6e31d-0bb5-48cb-ad0e-aeeaaf52cce6",
+      "ts": 1796968443216
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "0cfbb59f-168c-4e72-92e2-133b547126bb",
+      "role": "primary",
+      "ts": 1796968443340
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "0cfbb59f-168c-4e72-92e2-133b547126bb",
+      "ts": 1796968443536
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "123a67e9-e66e-4dd3-b365-525fca47b8bc",
+      "role": "primary",
+      "ts": 1796968443541
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "123a67e9-e66e-4dd3-b365-525fca47b8bc",
+      "ts": 1796968443545
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "1425c7ea-7eec-473d-90b6-a7d025f3d570",
+      "role": "primary",
+      "ts": 1796968443588
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "1425c7ea-7eec-473d-90b6-a7d025f3d570",
+      "ts": 1796968443655
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "15a46010-d21a-4a4d-a1aa-dd65e9b611de",
+      "role": "primary",
+      "ts": 1796968443661
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "15a46010-d21a-4a4d-a1aa-dd65e9b611de",
+      "ts": 1796968443664
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "17b62c4c-1f98-448e-a948-aac287a23d06",
+      "role": "primary",
+      "ts": 1796968443671
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "17b62c4c-1f98-448e-a948-aac287a23d06",
+      "ts": 1796968443676
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "189e2c01-bee1-4d99-a532-3cf71a960b58",
+      "role": "primary",
+      "ts": 1796968443683
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "189e2c01-bee1-4d99-a532-3cf71a960b58",
+      "ts": 1796968443689
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "1d0a164f-bfd0-483c-81f1-fa669431a071",
+      "role": "primary",
+      "ts": 1796968444071
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "1d0a164f-bfd0-483c-81f1-fa669431a071",
+      "ts": 1796968444606
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "role": "primary",
+      "ts": 1796968444726
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "1e42e453-6fd2-4b63-a428-38b5cc8b8a75",
+      "role": "primary",
+      "ts": 1796968444912
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "1e42e453-6fd2-4b63-a428-38b5cc8b8a75",
+      "ts": 1796968444935
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "20b17ff3-6ebc-45dd-bf82-814222ad5709",
+      "role": "primary",
+      "ts": 1796968444962
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "20b17ff3-6ebc-45dd-bf82-814222ad5709",
+      "ts": 1796968444990
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "21c2a7ed-eea5-4a1f-b961-7e2faa57aac6",
+      "role": "primary",
+      "ts": 1796968444994
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "21c2a7ed-eea5-4a1f-b961-7e2faa57aac6",
+      "ts": 1796968444996
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "23231049-8371-4953-80fa-33ded0ca86b5",
+      "role": "primary",
+      "ts": 1796968445001
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "23231049-8371-4953-80fa-33ded0ca86b5",
+      "ts": 1796968445004
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "235f24c6-ed87-4a3c-91f6-a16c9e24be6a",
+      "role": "primary",
+      "ts": 1796968445012
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "235f24c6-ed87-4a3c-91f6-a16c9e24be6a",
+      "ts": 1796968445016
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "27586d76-be67-45b7-8398-6aea4eebd3c2",
+      "role": "primary",
+      "ts": 1796968445024
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "27586d76-be67-45b7-8398-6aea4eebd3c2",
+      "ts": 1796968445028
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "290db8c7-37dc-42ee-823a-d67372e762db",
+      "role": "primary",
+      "ts": 1796968445033
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "290db8c7-37dc-42ee-823a-d67372e762db",
+      "ts": 1796968445035
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "2eace808-ee46-4c1a-8664-d83d348386c7",
+      "role": "primary",
+      "ts": 1796968445041
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "2eace808-ee46-4c1a-8664-d83d348386c7",
+      "ts": 1796968445045
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "2f2daee6-3b3a-42c3-b3ba-b7cc30c34dd7",
+      "role": "primary",
+      "ts": 1796968445050
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "2f2daee6-3b3a-42c3-b3ba-b7cc30c34dd7",
+      "ts": 1796968445052
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "2f8a7cc3-acee-41cc-8bf8-78087f4c33b4",
+      "role": "primary",
+      "ts": 1796968445058
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "2f8a7cc3-acee-41cc-8bf8-78087f4c33b4",
+      "ts": 1796968445061
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "32753f8e-4a83-4f86-a841-02766711aee6",
+      "role": "primary",
+      "ts": 1796968445069
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "32753f8e-4a83-4f86-a841-02766711aee6",
+      "ts": 1796968445077
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "3644364b-3cf3-40b2-b687-12b58bf4f418",
+      "role": "primary",
+      "ts": 1796968445083
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "3644364b-3cf3-40b2-b687-12b58bf4f418",
+      "ts": 1796968445087
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "3be1b8f0-bbed-48a3-9ae9-fe21e78566ef",
+      "role": "primary",
+      "ts": 1796968445091
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "3be1b8f0-bbed-48a3-9ae9-fe21e78566ef",
+      "ts": 1796968445094
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "3c1d5404-800a-46b5-963c-d0e058ac0188",
+      "role": "primary",
+      "ts": 1796968445099
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "3c1d5404-800a-46b5-963c-d0e058ac0188",
+      "ts": 1796968445102
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "40bc9ff2-dd12-4abd-bba1-719eceb525ab",
+      "role": "primary",
+      "ts": 1796968445106
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "40bc9ff2-dd12-4abd-bba1-719eceb525ab",
+      "ts": 1796968445108
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "40bd0f8f-829a-4b9c-8a52-d226e0208f8f",
+      "role": "primary",
+      "ts": 1796968445113
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "40bd0f8f-829a-4b9c-8a52-d226e0208f8f",
+      "ts": 1796968445115
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "442535f2-783f-4ed6-a373-550b4bc0f42a",
+      "role": "primary",
+      "ts": 1796968445123
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "442535f2-783f-4ed6-a373-550b4bc0f42a",
+      "ts": 1796968445127
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "4799c6a0-a416-474c-8860-f10a5bdfc760",
+      "role": "primary",
+      "ts": 1796968445151
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "4799c6a0-a416-474c-8860-f10a5bdfc760",
+      "ts": 1796968445177
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "485c9a45-131f-4b53-9eb6-b5961818c316",
+      "role": "primary",
+      "ts": 1796968445184
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "485c9a45-131f-4b53-9eb6-b5961818c316",
+      "ts": 1796968445188
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "4b295b77-9b0e-454a-ac95-94a05829d25d",
+      "role": "primary",
+      "ts": 1796968445198
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "4b295b77-9b0e-454a-ac95-94a05829d25d",
+      "ts": 1796968445201
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "4be99753-24be-4649-9866-e989967ff405",
+      "role": "primary",
+      "ts": 1796968445207
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "4be99753-24be-4649-9866-e989967ff405",
+      "ts": 1796968445209
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "4c9f5724-ddb8-45b0-b0c4-fe71003a5cf6",
+      "role": "primary",
+      "ts": 1796968445216
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "4c9f5724-ddb8-45b0-b0c4-fe71003a5cf6",
+      "ts": 1796968445222
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "5091df6a-4192-40a7-a93c-0ad1f6c50ec1",
+      "role": "primary",
+      "ts": 1796968445228
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "5091df6a-4192-40a7-a93c-0ad1f6c50ec1",
+      "ts": 1796968445232
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
+      "role": "primary",
+      "ts": 1796968445360
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "55733a31-9e00-414d-bd77-b27a1b44d895",
+      "role": "primary",
+      "ts": 1796968445550
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "55733a31-9e00-414d-bd77-b27a1b44d895",
+      "ts": 1796968445553
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "586b4b8e-5913-4186-809d-4694a9983339",
+      "role": "primary",
+      "ts": 1796968446001
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "586b4b8e-5913-4186-809d-4694a9983339",
+      "ts": 1796968446553
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "5a75f2ca-3ffe-48a8-9cd6-8a626d5ed5b0",
+      "role": "primary",
+      "ts": 1796968446565
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "5a75f2ca-3ffe-48a8-9cd6-8a626d5ed5b0",
+      "ts": 1796968446572
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "5d329363-5c1c-4619-848e-dc17ce821328",
+      "role": "primary",
+      "ts": 1796968446579
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "5d329363-5c1c-4619-848e-dc17ce821328",
+      "ts": 1796968446582
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "5daa0ff5-4ebb-49e5-9faa-d741c7f82f06",
+      "role": "primary",
+      "ts": 1796968446589
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "5daa0ff5-4ebb-49e5-9faa-d741c7f82f06",
+      "ts": 1796968446593
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "60d0990f-4094-4e96-b26e-c878e51bb8b0",
+      "role": "primary",
+      "ts": 1796968446599
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "60d0990f-4094-4e96-b26e-c878e51bb8b0",
+      "ts": 1796968446601
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "61b386cc-ec54-4c06-b997-4cacf42a71c1",
+      "role": "primary",
+      "ts": 1796968446636
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "61b386cc-ec54-4c06-b997-4cacf42a71c1",
+      "ts": 1796968446690
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "62a2fc4f-f639-4abe-8919-b38d25022ca9",
+      "role": "primary",
+      "ts": 1796968446707
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "62a2fc4f-f639-4abe-8919-b38d25022ca9",
+      "ts": 1796968446728
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "65ceee58-659b-47b2-b070-9f175c7667ef",
+      "role": "primary",
+      "ts": 1796968446745
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "65ceee58-659b-47b2-b070-9f175c7667ef",
+      "ts": 1796968446766
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "68578b89-5a69-4d36-80dd-722119079e1c",
+      "role": "primary",
+      "ts": 1796968446771
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "68578b89-5a69-4d36-80dd-722119079e1c",
+      "ts": 1796968446775
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "6a242cbe-fcd5-4e17-bd6d-9e36430de28b",
+      "role": "primary",
+      "ts": 1796968446817
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "6a242cbe-fcd5-4e17-bd6d-9e36430de28b",
+      "ts": 1796968446892
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "6c5f295f-355e-4d41-8406-dc9ec5bec453",
+      "role": "primary",
+      "ts": 1796968446897
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "6c5f295f-355e-4d41-8406-dc9ec5bec453",
+      "ts": 1796968446900
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "750e2dd1-2502-4139-a799-ad2270268952",
+      "role": "primary",
+      "ts": 1796968446907
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "750e2dd1-2502-4139-a799-ad2270268952",
+      "ts": 1796968446911
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
+      "role": "primary",
+      "ts": 1796968446945
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
+      "ts": 1796968446999
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "771db1c6-1f07-4bf3-8234-94f901aaecf5",
+      "role": "primary",
+      "ts": 1796968447009
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "771db1c6-1f07-4bf3-8234-94f901aaecf5",
+      "ts": 1796968447022
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "7843d8fc-fff5-488a-8766-fd9e1d3a8854",
+      "role": "primary",
+      "ts": 1796968447093
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "7843d8fc-fff5-488a-8766-fd9e1d3a8854",
+      "ts": 1796968447201
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "79b4eb07-faba-4229-8ef5-22d8f9599cfa",
+      "role": "primary",
+      "ts": 1796968447218
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "79b4eb07-faba-4229-8ef5-22d8f9599cfa",
+      "ts": 1796968447245
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "7a9dbd62-62a8-4938-abe3-477ecc47f1ba",
+      "role": "primary",
+      "ts": 1796968447247
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "7a9dbd62-62a8-4938-abe3-477ecc47f1ba",
+      "ts": 1796968447249
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "7b8e746f-48d2-4a2b-97e6-2f3fea9950b8",
+      "role": "primary",
+      "ts": 1796968447253
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "7b8e746f-48d2-4a2b-97e6-2f3fea9950b8",
+      "ts": 1796968447258
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "8494cb74-2428-494f-adbc-d018f2ae33d8",
+      "role": "primary",
+      "ts": 1796968447266
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "8494cb74-2428-494f-adbc-d018f2ae33d8",
+      "ts": 1796968447271
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "84b8132c-0b8f-45e3-9560-dc7d450200aa",
+      "role": "primary",
+      "ts": 1796968447278
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "84b8132c-0b8f-45e3-9560-dc7d450200aa",
+      "ts": 1796968447289
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "89d67933-90b4-4798-ad81-caead4df1019",
+      "role": "primary",
+      "ts": 1796968447294
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "89d67933-90b4-4798-ad81-caead4df1019",
+      "ts": 1796968447297
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "8a4c1fbc-c06c-415c-b171-ccd80e50c1f7",
+      "role": "primary",
+      "ts": 1796968447308
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "8a4c1fbc-c06c-415c-b171-ccd80e50c1f7",
+      "ts": 1796968447322
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "8b554cbe-faed-44df-9498-f06657259963",
+      "role": "primary",
+      "ts": 1796968447327
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "8dbaa578-1339-45b9-979d-8f7f7588e6b2",
+      "role": "primary",
+      "ts": 1796968447391
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "8dbaa578-1339-45b9-979d-8f7f7588e6b2",
+      "ts": 1796968447477
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "916a5ea8-2695-4ef7-9867-7ca79f1afe34",
+      "role": "primary",
+      "ts": 1796968447483
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "916a5ea8-2695-4ef7-9867-7ca79f1afe34",
+      "ts": 1796968447488
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "931d483a-f3e9-484e-b709-3fc16361045b",
+      "role": "primary",
+      "ts": 1796968447493
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "931d483a-f3e9-484e-b709-3fc16361045b",
+      "ts": 1796968447496
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "role": "primary",
+      "ts": 1796968447569
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "95778a3f-8817-4a9f-9229-0ad78a6615b7",
+      "role": "primary",
+      "ts": 1796968447729
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "95778a3f-8817-4a9f-9229-0ad78a6615b7",
+      "ts": 1796968447736
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "98f2bfd0-399e-4c26-a43c-26281642f4d3",
+      "role": "primary",
+      "ts": 1796968447745
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "98f2bfd0-399e-4c26-a43c-26281642f4d3",
+      "ts": 1796968447751
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "9d5670a3-c46a-46f6-9cd3-a2ce9b20f6fe",
+      "role": "primary",
+      "ts": 1796968447762
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "9d5670a3-c46a-46f6-9cd3-a2ce9b20f6fe",
+      "ts": 1796968447767
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "9d653448-da97-4489-a6b2-c510ed274150",
+      "role": "primary",
+      "ts": 1796968447803
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "9d653448-da97-4489-a6b2-c510ed274150",
+      "ts": 1796968447863
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "a542ba44-6859-4dc4-8783-5cb0d46bb57d",
+      "role": "primary",
+      "ts": 1796968447875
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "a542ba44-6859-4dc4-8783-5cb0d46bb57d",
+      "ts": 1796968447881
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "a8f8d017-532b-4d45-85ea-99bbb3339fb7",
+      "role": "primary",
+      "ts": 1796968448010
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "a8f8d017-532b-4d45-85ea-99bbb3339fb7",
+      "ts": 1796968448137
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "aaa85e6f-7258-439c-b6ee-a5300dc110a7",
+      "role": "primary",
+      "ts": 1796968448145
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "aaa85e6f-7258-439c-b6ee-a5300dc110a7",
+      "ts": 1796968448150
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "ae573c9d-324b-434f-bd90-a9f9ff79c7dc",
+      "role": "primary",
+      "ts": 1796968448158
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "ae573c9d-324b-434f-bd90-a9f9ff79c7dc",
+      "ts": 1796968448162
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "b0421380-fa66-4dbe-bd4b-c4c0ae5428c7",
+      "role": "primary",
+      "ts": 1796968448167
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "b0421380-fa66-4dbe-bd4b-c4c0ae5428c7",
+      "ts": 1796968448176
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "b143a9b3-3f8e-4b8b-80ec-2b50d8bc42c0",
+      "role": "primary",
+      "ts": 1796968448181
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "b143a9b3-3f8e-4b8b-80ec-2b50d8bc42c0",
+      "ts": 1796968448185
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "b1be8927-0cc5-4a47-bdd9-a469add58e31",
+      "role": "primary",
+      "ts": 1796968448359
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "b1be8927-0cc5-4a47-bdd9-a469add58e31",
+      "ts": 1796968448580
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "b2273a3f-e2d6-4416-b1df-c254c3cf2f79",
+      "role": "primary",
+      "ts": 1796968448586
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "b2273a3f-e2d6-4416-b1df-c254c3cf2f79",
+      "ts": 1796968448590
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "b286ca2d-cec7-4acc-9d88-92132ec34efc",
+      "role": "primary",
+      "ts": 1796968448650
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "b3cfc7c9-73e2-498e-a2e3-96205de38191",
+      "role": "primary",
+      "ts": 1796968448739
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "b3cfc7c9-73e2-498e-a2e3-96205de38191",
+      "ts": 1796968448740
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "b63a8f93-cbe3-410b-819d-2dcbf94f803c",
+      "role": "primary",
+      "ts": 1796968448748
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "b63a8f93-cbe3-410b-819d-2dcbf94f803c",
+      "ts": 1796968448752
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "b8dde78f-45d2-4e0f-8cef-8a7d73f5951f",
+      "role": "primary",
+      "ts": 1796968448759
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "b8dde78f-45d2-4e0f-8cef-8a7d73f5951f",
+      "ts": 1796968448762
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "b976278e-2673-4c44-b4e3-951330f0b1aa",
+      "role": "primary",
+      "ts": 1796968448768
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "b976278e-2673-4c44-b4e3-951330f0b1aa",
+      "ts": 1796968448771
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "ba2a5c28-a570-433b-8ed5-a7397b27788c",
+      "role": "primary",
+      "ts": 1796968448777
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "ba2a5c28-a570-433b-8ed5-a7397b27788c",
+      "ts": 1796968448781
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "bf2cd780-1e80-4ca2-8b37-242e1e20316c",
+      "role": "primary",
+      "ts": 1796968448791
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "bf2cd780-1e80-4ca2-8b37-242e1e20316c",
+      "ts": 1796968448798
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "bfc41370-9816-4c2f-a322-0de18d3e36d3",
+      "role": "primary",
+      "ts": 1796968448805
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "bfc41370-9816-4c2f-a322-0de18d3e36d3",
+      "ts": 1796968448810
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "c0b7db56-c555-4e77-96a3-2588daecd711",
+      "role": "primary",
+      "ts": 1796968449033
+    },
+    {
       "t": "agentDespawn",
       "agentId": "c0b7db56-c555-4e77-96a3-2588daecd711",
-      "ts": 1796968215814
+      "ts": 1796968449396
     },
     {
       "t": "agentSpawn",
       "agentId": "c5c0216e-8300-4ed5-8f53-ed9f8f5871d2",
       "role": "primary",
-      "ts": 1796968215831
+      "ts": 1796968449413
     },
     {
       "t": "agentDespawn",
       "agentId": "c5c0216e-8300-4ed5-8f53-ed9f8f5871d2",
-      "ts": 1796968215859
+      "ts": 1796968449436
     },
     {
       "t": "agentSpawn",
       "agentId": "caf356b1-b0af-411b-9034-e42a5e82f404",
       "role": "primary",
-      "ts": 1796968215868
+      "ts": 1796968449441
     },
     {
       "t": "agentDespawn",
       "agentId": "caf356b1-b0af-411b-9034-e42a5e82f404",
-      "ts": 1796968215870
+      "ts": 1796968449444
     },
     {
       "t": "agentSpawn",
       "agentId": "cbf1d9c0-bdd3-4299-84ac-5848b6266445",
       "role": "primary",
-      "ts": 1796968215880
+      "ts": 1796968449449
     },
     {
       "t": "agentDespawn",
       "agentId": "cbf1d9c0-bdd3-4299-84ac-5848b6266445",
-      "ts": 1796968215893
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
-      "ts": 1796968215894
+      "ts": 1796968449452
     },
     {
       "t": "agentSpawn",
       "agentId": "cca19f14-c9bb-4bd7-ae82-7b1124084c65",
       "role": "primary",
-      "ts": 1796968215903
+      "ts": 1796968449460
     },
     {
       "t": "agentDespawn",
       "agentId": "cca19f14-c9bb-4bd7-ae82-7b1124084c65",
-      "ts": 1796968215908
+      "ts": 1796968449464
     },
     {
       "t": "agentSpawn",
       "agentId": "ce1e5ea1-cf20-45b7-b013-35831a6a10e3",
       "role": "primary",
-      "ts": 1796968215915
+      "ts": 1796968449470
     },
     {
       "t": "agentDespawn",
       "agentId": "ce1e5ea1-cf20-45b7-b013-35831a6a10e3",
-      "ts": 1796968215920
+      "ts": 1796968449475
     },
     {
       "t": "agentSpawn",
       "agentId": "d4b60d28-ed85-4c0e-ac1a-2fb2ae4f78b1",
       "role": "primary",
-      "ts": 1796968215927
+      "ts": 1796968449483
     },
     {
       "t": "agentDespawn",
       "agentId": "d4b60d28-ed85-4c0e-ac1a-2fb2ae4f78b1",
-      "ts": 1796968215933
+      "ts": 1796968449486
     },
     {
       "t": "agentSpawn",
       "agentId": "d6906b7b-5cd7-4887-a545-dc718551bb70",
       "role": "primary",
-      "ts": 1796968215946
+      "ts": 1796968449499
     },
     {
       "t": "agentDespawn",
       "agentId": "d6906b7b-5cd7-4887-a545-dc718551bb70",
-      "ts": 1796968215954
+      "ts": 1796968449506
     },
     {
       "t": "agentSpawn",
       "agentId": "da150980-33d4-43d9-8bf9-6bc8cafe10e5",
       "role": "primary",
-      "ts": 1796968215962
+      "ts": 1796968449514
     },
     {
       "t": "agentDespawn",
       "agentId": "da150980-33d4-43d9-8bf9-6bc8cafe10e5",
-      "ts": 1796968215965
+      "ts": 1796968449519
     },
     {
       "t": "agentSpawn",
       "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
       "role": "primary",
-      "ts": 1796968216134
+      "ts": 1796968449541
     },
     {
       "t": "agentSpawn",
       "agentId": "dd3dd97b-4abd-45cb-9591-ed08f49b8e1f",
       "role": "primary",
-      "ts": 1796968216148
+      "ts": 1796968449570
     },
     {
       "t": "agentDespawn",
       "agentId": "dd3dd97b-4abd-45cb-9591-ed08f49b8e1f",
-      "ts": 1796968216155
+      "ts": 1796968449578
     },
     {
       "t": "agentSpawn",
       "agentId": "e6af671a-3315-4151-b13b-28bfb4ae8ab6",
       "role": "primary",
-      "ts": 1796968216160
+      "ts": 1796968449586
     },
     {
       "t": "agentDespawn",
       "agentId": "e6af671a-3315-4151-b13b-28bfb4ae8ab6",
-      "ts": 1796968216163
+      "ts": 1796968449591
     },
     {
       "t": "agentSpawn",
       "agentId": "e6c6e61b-9252-4535-ba84-592dded49ae7",
       "role": "primary",
-      "ts": 1796968216166
+      "ts": 1796968449598
     },
     {
       "t": "agentDespawn",
       "agentId": "e6c6e61b-9252-4535-ba84-592dded49ae7",
-      "ts": 1796968216168
+      "ts": 1796968449600
     },
     {
       "t": "agentSpawn",
       "agentId": "e81f3e39-bd66-4c4c-a694-3819d2442c97",
       "role": "primary",
-      "ts": 1796968216356
+      "ts": 1796968449823
     },
     {
       "t": "agentDespawn",
       "agentId": "e81f3e39-bd66-4c4c-a694-3819d2442c97",
-      "ts": 1796968216635
+      "ts": 1796968450120
     },
     {
       "t": "agentSpawn",
       "agentId": "eacd6073-220e-4e6a-8b0f-08922978e2cc",
       "role": "primary",
-      "ts": 1796968216646
+      "ts": 1796968450131
     },
     {
       "t": "agentDespawn",
       "agentId": "eacd6073-220e-4e6a-8b0f-08922978e2cc",
-      "ts": 1796968216659
+      "ts": 1796968450144
     },
     {
       "t": "agentSpawn",
       "agentId": "ed3f7921-683e-46ea-8581-14cef6d736b9",
       "role": "primary",
-      "ts": 1796968216665
+      "ts": 1796968450151
     },
     {
       "t": "agentDespawn",
       "agentId": "ed3f7921-683e-46ea-8581-14cef6d736b9",
-      "ts": 1796968216668
+      "ts": 1796968450155
     },
     {
       "t": "agentSpawn",
       "agentId": "ef969403-8e10-4a4a-a6e1-ef5ad5592cea",
       "role": "primary",
-      "ts": 1796968216676
+      "ts": 1796968450162
     },
     {
       "t": "agentDespawn",
       "agentId": "ef969403-8e10-4a4a-a6e1-ef5ad5592cea",
-      "ts": 1796968216679
+      "ts": 1796968450165
     },
     {
       "t": "agentSpawn",
       "agentId": "f021c949-97e3-48e7-832b-e9f4e02c12a9",
       "role": "primary",
-      "ts": 1796968216918
+      "ts": 1796968450435
     },
     {
       "t": "agentDespawn",
       "agentId": "f021c949-97e3-48e7-832b-e9f4e02c12a9",
-      "ts": 1796968217249
+      "ts": 1796968450904
     },
     {
       "t": "agentSpawn",
       "agentId": "f1a57cad-cda1-4b71-b445-02d4dfa3787f",
       "role": "primary",
-      "ts": 1796968217256
+      "ts": 1796968450911
     },
     {
       "t": "agentDespawn",
       "agentId": "f1a57cad-cda1-4b71-b445-02d4dfa3787f",
-      "ts": 1796968217260
+      "ts": 1796968450914
     },
     {
       "t": "agentSpawn",
       "agentId": "f448e146-a451-49ef-bdfa-20dde9f2b7a9",
       "role": "primary",
-      "ts": 1796968217268
+      "ts": 1796968450920
     },
     {
       "t": "agentDespawn",
       "agentId": "f448e146-a451-49ef-bdfa-20dde9f2b7a9",
-      "ts": 1796968217273
+      "ts": 1796968450923
     },
     {
       "t": "agentSpawn",
       "agentId": "f49419b4-1043-4983-87aa-d3c067c3cafc",
       "role": "primary",
-      "ts": 1796968217286
+      "ts": 1796968450931
     },
     {
       "t": "agentDespawn",
       "agentId": "f49419b4-1043-4983-87aa-d3c067c3cafc",
-      "ts": 1796968217291
+      "ts": 1796968450936
     },
     {
       "t": "agentSpawn",
       "agentId": "f6efadd4-5bff-407e-b802-397f1528be47",
       "role": "primary",
-      "ts": 1796968217300
+      "ts": 1796968450943
     },
     {
       "t": "agentSpawn",
       "agentId": "f8ea194d-b32a-4d71-9d4b-908aada542a8",
       "role": "primary",
-      "ts": 1796968217315
+      "ts": 1796968450956
     },
     {
       "t": "agentDespawn",
       "agentId": "f8ea194d-b32a-4d71-9d4b-908aada542a8",
-      "ts": 1796968217318
+      "ts": 1796968450959
     },
     {
       "t": "agentSpawn",
       "agentId": "fa877a95-d6d3-44f4-bba0-3378d03baa13",
       "role": "primary",
-      "ts": 1796968217325
+      "ts": 1796968450964
     },
     {
       "t": "agentDespawn",
       "agentId": "fa877a95-d6d3-44f4-bba0-3378d03baa13",
-      "ts": 1796968217328
+      "ts": 1796968450968
     },
     {
       "t": "agentSpawn",
       "agentId": "e989e2fa-bcdd-4aa8-ba37-7bcd06b3dba3",
       "role": "primary",
-      "ts": 1796968217331
+      "ts": 1796968450970
     },
     {
       "t": "agentDespawn",
       "agentId": "e989e2fa-bcdd-4aa8-ba37-7bcd06b3dba3",
-      "ts": 1796968217332
+      "ts": 1796968450972
     }
   ]
 }
