@@ -49,6 +49,11 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;pad
 .chkd .sh{color:var(--gt)}.prop .sh{color:var(--mt)}
 .ic{display:inline-flex;width:24px;height:24px;border-radius:999px;align-items:center;justify-content:center;font-size:14px;color:#fff}
 .chkd .ic{background:#4f7a34}.prop .ic{background:var(--m)}
+.att{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:15px;margin:0 0 10px}
+.file{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:4px 10px}
+.editme{background:var(--abg);color:var(--ink);border:2px dashed var(--amb);border-radius:10px;padding:10px 14px;margin:0 0 8px;font-size:16px}
+#reply{border:2px solid var(--amb)}
+#reply:focus{outline:3px solid var(--g);outline-offset:1px}
 .arrow{text-align:center;color:var(--soft);font-size:20px;line-height:1;margin:4px 0 -2px}
 .who{display:inline-block;font:700 13px Lato;border-radius:999px;padding:3px 10px;margin-top:6px}
 .w-cc{background:var(--gbg);color:var(--gt)}.w-you{background:var(--abg);color:var(--amb)}.w-tr{background:light-dark(#efe7f3,#2f2236);color:light-dark(#5a2a73,#d7b5ea)}
@@ -61,7 +66,7 @@ button:focus-visible{outline:3px solid var(--g);outline-offset:2px}
 button:disabled{opacity:.45;cursor:default}
 .tick{color:var(--gt);font-weight:700}.held{color:var(--amb);font-weight:700}
 .wait{color:var(--soft)}
-textarea{width:100%;min-height:320px;font:16px/1.5 Lato,sans-serif;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card);color:var(--ink)}
+textarea{width:100%;min-height:560px;font:16px/1.5 Lato,sans-serif;border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--card);color:var(--ink)}
 .from{font-size:15px;color:var(--soft);margin-bottom:8px}
 .note{background:var(--abg);border-radius:10px;padding:12px 14px;font-size:15px;margin-top:12px}
 .ok{background:var(--gbg);border-radius:10px;padding:12px 14px;margin-top:12px}
@@ -101,9 +106,9 @@ th{color:var(--soft);font-size:14px}
 {
 const ASKS=[
  {id:'a1',t:'Add Joan Lee and Peter Lee to Hillview',chk:'Looked them up in myCroquet. Neither has a record yet. No one with the same name and email.',act:'Make a member record for each, at Hillview.',who:'cc',done:'Joan Lee and Peter Lee are now on Hillview\'s member list in myCroquet. Checked by reading the list again.'},
- {id:'a2',t:'Invoice for their affiliation fees',chk:'Affiliation fees are invoiced in Books. Joan and Peter are now Hillview members, so the club pays their fees.',act:'Make the invoice in Books for the two new members. Then it goes to the Treasurer.',who:'tr',done:'The invoice is in Books. The Treasurer has it, ready to check and send to the club.'},
+ {id:'a2',t:'Invoice for their affiliation fees',chk:'Affiliation fees are invoiced in Books. Joan and Peter are now Hillview members, so the club pays their fees.',act:'Make the invoice in Books for the two new members. The Treasurer checks it. Then it is attached to the reply.',who:'tr',done:'The invoice is in Books and the Treasurer has checked it. It is attached to the reply.'},
  {id:'a3',t:'Minutes of the last committee meeting',chk:'The November minutes were confirmed at the December meeting. They are in the Filing Cabinet.',act:'Attach the confirmed November minutes to the reply.',who:'cc',done:'The November minutes are attached to the reply. Checked: it is the confirmed copy, not the draft.'},
- {id:'a4',t:'Help with the cost of new hoops',chk:'CAQ cannot pay for club equipment. The Queensland Government\'s Club House Grant can: up to $3,000 per club, for equipment. The next draw closes 18 February 2027.',act:'Tell Margaret that CAQ cannot pay, and send her the Club House Grant details and how to apply.',who:'you',done:'The Club House Grant details and how to apply are in the reply.'}
+ {id:'a4',t:'Help with the cost of new hoops',chk:'CAQ cannot pay for club equipment. The Queensland Government\'s Club House Grant can: up to $3,000 per club, for equipment. The next draw closes 18 February 2027.',act:'Tell Margaret that CAQ cannot pay. Point her to the Club House Grant in Projects & Grants in myCroquet, where her committee can prepare the application.',who:'you',done:'The grant information is attached to the reply. The reply points Margaret to the Club House Grant in Projects & Grants.'}
 ];
 const WHO={cc:['w-cc','CroquetClaude does it'],tr:['w-tr','Goes to the Treasurer'],you:['w-you','Needs your Go']};
 const STEPS=['The email comes in','Find the asks','Sort the actions','Do and check','Reply and send','On the record'];
@@ -115,11 +120,11 @@ function buildReply(){
  const g=S.go,L=['Hi Margaret,',''];
  L.push(g.a1==='go'?'Joan Lee and Peter Lee are now members of Hillview in myCroquet.':'The Secretary will be in touch about Joan and Peter\'s membership.');
  L.push('');
- L.push(g.a2==='go'?'The invoice for their affiliation fees is with the Treasurer, who will send it to the club.':'The Secretary will be in touch about the affiliation invoice.');
+ L.push(g.a2==='go'?'The invoice for their affiliation fees is attached.':'The Secretary will be in touch about the affiliation invoice.');
  L.push('');
  L.push(g.a3==='go'?'The minutes of the November committee meeting are attached.':'The Secretary will send you the November minutes.');
  L.push('');
- L.push(g.a4==='go'?'CAQ cannot pay for club equipment, but the Queensland Government\'s Club House Grant can. It gives a club up to $3,000 for equipment such as hoops. The next draw closes on 18 February 2027. To apply, search "Club House Grant" on qld.gov.au. If you would like help with the application, reply to this email.':'The Secretary will reply to you about the hoops.');
+ L.push(g.a4==='go'?'CAQ cannot pay for club equipment, but the Queensland Government\'s Club House Grant can. It gives a club up to $3,000 for equipment such as hoops. The next draw closes on 18 February 2027. The grant information is attached.\n\nYour committee can find this grant in myCroquet, under Projects & Grants. It takes you through three steps: ideas for what to ask for, getting ready, and writing the application, with my help. If you get stuck, reply to this email.':'The Secretary will reply to you about the hoops.');
  L.push('','Digital regards,','CroquetClaude','AI Assistant for Croquet Association of Queensland','hello@croquetqld.org');
  return L.join('\n');
 }
@@ -161,9 +166,10 @@ const VIEW=[
  <div class="ok"><b>Sent</b> (in the demo only). In real life the reply goes from hello@croquetqld.org, in the same email thread as Margaret's email. You can see it under her email on the left.</div>
  ${foot(true,'On the record')}</div>`:`<div class="card"><h2>5. Reply and send</h2>
  <p class="lead">CroquetClaude writes the reply. It only says what was really done. You can change any words. Then press Send.</p>
- <div class="from"><b>From:</b> hello@croquetqld.org · <b>To:</b> Margaret Ellis · <b>Subject:</b> Re: New members, minutes and hoops${S.go.a3==='go'?' · <b>Attached:</b> November minutes.pdf':''}</div>
- <label for="reply" class="lbl">The reply</label>
- <textarea id="reply">${esc(S.reply)}</textarea>
+ <div class="from"><b>From:</b> hello@croquetqld.org · <b>To:</b> Margaret Ellis · <b>Subject:</b> Re: New members, minutes and hoops</div>
+ ${(()=>{const f=[S.go.a2==='go'&&'Hillview affiliation invoice.pdf',S.go.a3==='go'&&'November committee minutes.pdf',S.go.a4==='go'&&'Club House Grant information.pdf'].filter(Boolean);return f.length?`<div class="att"><b>Attached:</b> ${f.map(x=>`<span class="file">${x}</span>`).join('')}</div>`:''})()}
+ <div class="editme"><b>You can edit this email now.</b> Click in the box below and change any words. Try it.</div>
+ <textarea id="reply" aria-label="The reply, you can edit it">${esc(S.reply)}</textarea>
  ${S.edited?'<p class="lbl">You changed the words. Your words are the ones that go.</p>':''}
  <div class="btns"><button class="b pri" data-a="send">Send</button></div>
  ${foot(false)}</div>`,
