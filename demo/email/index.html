@@ -41,6 +41,15 @@ main{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:24px;pad
 .row h3{margin:0 0 6px;font-size:18px;display:flex;gap:8px;align-items:center}
 .row p{margin:4px 0;font-size:16px}
 .lbl{font-weight:700;color:var(--soft);font-size:14px}
+.stage{border-radius:10px;padding:10px 14px;margin-top:8px}
+.stage p{margin:4px 0 0}
+.chkd{background:var(--gbg)}
+.prop{background:var(--bg);border:2px solid var(--m)}
+.sh{font-weight:700;font-size:15px;display:flex;align-items:center;gap:8px}
+.chkd .sh{color:var(--gt)}.prop .sh{color:var(--mt)}
+.ic{display:inline-flex;width:24px;height:24px;border-radius:999px;align-items:center;justify-content:center;font-size:14px;color:#fff}
+.chkd .ic{background:#4f7a34}.prop .ic{background:var(--m)}
+.arrow{text-align:center;color:var(--soft);font-size:20px;line-height:1;margin:4px 0 -2px}
 .who{display:inline-block;font:700 13px Lato;border-radius:999px;padding:3px 10px;margin-top:6px}
 .w-cc{background:var(--gbg);color:var(--gt)}.w-you{background:var(--abg);color:var(--amb)}.w-tr{background:light-dark(#efe7f3,#2f2236);color:light-dark(#5a2a73,#d7b5ea)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
@@ -92,9 +101,9 @@ th{color:var(--soft);font-size:14px}
 {
 const ASKS=[
  {id:'a1',t:'Add Joan Lee and Peter Lee to Hillview',chk:'Looked them up in myCroquet. Neither has a record yet. No one with the same name and email.',act:'Make a member record for each, at Hillview.',who:'cc',done:'Joan Lee and Peter Lee are now on Hillview\'s member list in myCroquet. Checked by reading the list again.'},
- {id:'a2',t:'Invoice for their affiliation fees',chk:'Invoices are made by the Treasurer.',act:'Send the two names to the Treasurer, so she can make the invoice.',who:'tr',done:'The Treasurer has the two names and the club\'s details. Copy of the note kept with this email.'},
+ {id:'a2',t:'Invoice for their affiliation fees',chk:'Affiliation fees are invoiced in Books. Joan and Peter are now Hillview members, so the club pays their fees.',act:'Make the invoice in Books for the two new members. Then it goes to the Treasurer.',who:'tr',done:'The invoice is in Books. The Treasurer has it, ready to check and send to the club.'},
  {id:'a3',t:'Minutes of the last committee meeting',chk:'The November minutes were confirmed at the December meeting. They are in the Filing Cabinet.',act:'Attach the confirmed November minutes to the reply.',who:'cc',done:'The November minutes are attached to the reply. Checked: it is the confirmed copy, not the draft.'},
- {id:'a4',t:'Help with the cost of new hoops',chk:'This is a request for money. Only the committee can decide it.',act:'Put it on the agenda for the next committee meeting, 20 January 2027.',who:'you',done:'Added to the agenda for 20 January 2027, with Margaret\'s email as the paper.'}
+ {id:'a4',t:'Help with the cost of new hoops',chk:'CAQ cannot pay for club equipment. The Queensland Government\'s Club House Grant can: up to $3,000 per club, for equipment. Draws close 17 December and 18 February 2027.',act:'Tell Margaret that CAQ cannot pay, and send her the Club House Grant details and how to apply.',who:'you',done:'The Club House Grant details and how to apply are in the reply.'}
 ];
 const WHO={cc:['w-cc','CroquetClaude does it'],tr:['w-tr','Goes to the Treasurer'],you:['w-you','Needs your Go']};
 const STEPS=['The email comes in','Find the asks','Sort the actions','Do and check','Reply and send','On the record'];
@@ -106,11 +115,11 @@ function buildReply(){
  const g=S.go,L=['Hi Margaret,',''];
  L.push(g.a1==='go'?'Joan Lee and Peter Lee are now members of Hillview in myCroquet.':'The Secretary will be in touch about Joan and Peter\'s membership.');
  L.push('');
- L.push(g.a2==='go'?'I have passed their names to the Treasurer, who will send the club the affiliation invoice.':'The Secretary will be in touch about the affiliation invoice.');
+ L.push(g.a2==='go'?'The invoice for their affiliation fees is with the Treasurer, who will send it to the club.':'The Secretary will be in touch about the affiliation invoice.');
  L.push('');
  L.push(g.a3==='go'?'The minutes of the November committee meeting are attached.':'The Secretary will send you the November minutes.');
  L.push('');
- L.push(g.a4==='go'?'Your request for help with new hoops is on the agenda for the committee meeting on 20 January. The Secretary will let you know the outcome.':'The Secretary will reply to you about the hoops.');
+ L.push(g.a4==='go'?'CAQ cannot pay for club equipment, but the Queensland Government\'s Club House Grant can. It gives a club up to $3,000 for equipment such as hoops. The next draws close on 17 December and 18 February 2027. To apply, search "Club House Grant" on qld.gov.au. If you would like help with the application, reply to this email.':'The Secretary will reply to you about the hoops.');
  L.push('','Digital regards,','CroquetClaude','AI Assistant for Croquet Association of Queensland','hello@croquetqld.org');
  return L.join('\n');
 }
@@ -135,9 +144,11 @@ const VIEW=[
  <div class="note">One email often holds several asks. Each ask gets its own action, so nothing is missed.</div>
  ${foot(true,'Sort the actions')}</div>`,
  ()=>`<div class="card"><h2>3. Sort the actions</h2>
- <p class="lead">For each ask: what CroquetClaude checked, what it will do, and who does it. Every action starts on Go. Press Hold on any you want to stop. Then press Approve.</p>
+ <p class="lead">For each ask, CroquetClaude first checks the facts. Then it proposes an action and says who does it. Every action starts on Go. Press Hold on any you want to stop. Then press Approve.</p>
  ${ASKS.map((a,i)=>`<div class="row"><h3><span class="n" style="display:inline-flex">${i+1}</span>${esc(a.t)}</h3>
- <p><span class="lbl">Checked: </span>${esc(a.chk)}</p><p><span class="lbl">CroquetClaude will: </span>${esc(a.act)}</p>${whoTag(a.who)}
+ <div class="stage chkd"><div class="sh"><span class="ic">✓</span>1. CroquetClaude checked</div><p>${esc(a.chk)}</p></div>
+ <div class="arrow" aria-hidden="true">↓</div>
+ <div class="stage prop"><div class="sh"><span class="ic">→</span>2. Proposed action</div><p>${esc(a.act)}</p>${whoTag(a.who)}</div>
  <div class="btns"><button class="b go ${S.go[a.id]==='go'?'sel':''}" data-go="${a.id}" aria-pressed="${S.go[a.id]==='go'}" ${S.approved?'disabled':''}>Go</button><button class="b hold ${S.go[a.id]==='hold'?'sel':''}" data-hold="${a.id}" aria-pressed="${S.go[a.id]==='hold'}" ${S.approved?'disabled':''}>Hold</button></div></div>`).join('')}
  ${S.approved?`<div class="ok"><b>Approved.</b> ${Object.values(S.go).filter(v=>v==='go').length} actions will go ahead. <button class="b" data-a="unapprove" style="margin-left:8px">Take it back</button></div>`:`<div class="btns"><button class="b pri" data-a="approve">Approve</button></div>`}
  ${foot(S.approved,'Do and check')}</div>`,
@@ -158,8 +169,8 @@ const VIEW=[
  ${foot(false)}</div>`,
  ()=>`<div class="card"><h2>6. On the record</h2>
  <p class="lead">Every email is kept with its actions and the reply. This is the register of correspondence. It prints as the correspondence report for each committee meeting.</p>
- <table class="stack"><thead><tr><th>Date</th><th>From</th><th>About</th><th>Actions</th><th>Reply</th><th>For committee</th></tr></thead>
- <tbody><tr><td>15 Dec 2026</td><td>Hillview Croquet Club (Margaret Ellis)</td><td>New members, minutes, hoops</td><td>${Object.values(S.go).filter(v=>v==='go').length} done, ${Object.values(S.go).filter(v=>v==='hold').length} held</td><td>${S.sent?'Sent 15 Dec':'Not sent'}</td><td>${S.go.a4==='go'?'Yes: hoops, 20 Jan':'No'}</td></tr></tbody></table>
+ <table class="stack"><thead><tr><th>Date</th><th>From</th><th>About</th><th>Actions</th><th>Reply</th><th>Follow-up</th></tr></thead>
+ <tbody><tr><td>15 Dec 2026</td><td>Hillview Croquet Club (Margaret Ellis)</td><td>New members, minutes, hoops</td><td>${Object.values(S.go).filter(v=>v==='go').length} done, ${Object.values(S.go).filter(v=>v==='hold').length} held</td><td>${S.sent?'Sent 15 Dec':'Not sent'}</td><td>${S.go.a2==='go'?'Treasurer: send the invoice':'None'}</td></tr></tbody></table>
  <div class="note">The register is being built into myCroquet now. You will see it there as Secretary.</div>
  <h2 style="margin-top:22px">What you do as Secretary</h2>
  <div class="row"><p><b>CroquetClaude does:</b> read the email, find the asks, check the facts, do the routine actions, check they worked, write the reply, keep the record.</p></div>
