@@ -1,608 +1,8 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-17T04:53:23.446Z",
-  "durationMs": 14708787,
+  "generatedAt": "2026-12-17T05:00:07.521Z",
+  "durationMs": 14905087,
   "events": [
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: sed",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920303091
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920303326
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: sleep",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796920303428
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing apps",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920306882
-    },
-    {
-      "t": "toolDone",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796920307218
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920307299
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing apps",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920308484
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920308665
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: playwriter",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796920309310
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing apps",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920309872
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920310516
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: sed",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920310649
-    },
-    {
-      "t": "toolDone",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796920311349
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920313382
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: playwriter",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796920313522
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: cd",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920315194
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing .claude",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920317358
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920317934
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: python",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920318366
-    },
-    {
-      "t": "toolDone",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796920320420
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: latest",
-      "agentId": "6a242cbe-fcd5-4e17-bd6d-9e36430de28b",
-      "ts": 1796920321249
-    },
-    {
-      "t": "toolDone",
-      "agentId": "6a242cbe-fcd5-4e17-bd6d-9e36430de28b",
-      "ts": 1796920321509
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: python",
-      "agentId": "6a242cbe-fcd5-4e17-bd6d-9e36430de28b",
-      "ts": 1796920323811
-    },
-    {
-      "t": "toolDone",
-      "agentId": "6a242cbe-fcd5-4e17-bd6d-9e36430de28b",
-      "ts": 1796920326462
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: python",
-      "agentId": "6a242cbe-fcd5-4e17-bd6d-9e36430de28b",
-      "ts": 1796920328309
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: playwriter",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796920333157
-    },
-    {
-      "t": "toolDone",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796920334180
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: playwriter",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796920336057
-    },
-    {
-      "t": "toolDone",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796920344066
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: playwriter",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796920346669
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920359312
-    },
-    {
-      "t": "toolDone",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796920367524
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: 2026-12-17-proofB330",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920370264
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920372306
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: tail",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796920376225
-    },
-    {
-      "t": "toolDone",
-      "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796920377860
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: 2026-12-17-proofB330",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920378987
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920379415
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: 2026-12-17-proofB330",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920383524
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920383864
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing system",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920387653
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920387851
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: 2026-12-17-proofB330",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920389712
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920390016
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: grep",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920395006
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920395663
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: ls",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920397343
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920397636
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing system",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920408986
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920409259
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: python",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920417650
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920418857
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: for",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920432350
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920435115
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: git",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920438104
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920438373
-    },
-    {
-      "t": "toolDone",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920450627
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: python",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920453998
-    },
-    {
-      "t": "toolDone",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920455561
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: git",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920458390
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920458760
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: grep",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920460933
-    },
-    {
-      "t": "toolDone",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920461151
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: sed",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920462962
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920463277
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: tail",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920467283
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920467508
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing apps",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920468745
-    },
-    {
-      "t": "toolDone",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920468944
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: grep",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920469596
-    },
-    {
-      "t": "toolDone",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920469883
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing .claude",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920472232
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920472519
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing apps",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920473485
-    },
-    {
-      "t": "toolDone",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920473669
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: python",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920474432
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing .claude",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920478188
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920478472
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing .claude",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920483240
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920483485
-    },
-    {
-      "t": "toolDone",
-      "agentId": "6a242cbe-fcd5-4e17-bd6d-9e36430de28b",
-      "ts": 1796920489253
-    },
-    {
-      "t": "toolStart",
-      "kind": "running",
-      "label": "Running: for",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920490456
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920491854
-    },
-    {
-      "t": "toolDone",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920500874
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing apps",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920504059
-    },
-    {
-      "t": "toolDone",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920504226
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing .claude",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920504525
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920504847
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing apps",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920505210
-    },
-    {
-      "t": "toolDone",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920505374
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing .claude",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920506216
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing apps",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920506460
-    },
-    {
-      "t": "toolDone",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796920506482
-    },
-    {
-      "t": "toolDone",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920506629
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing apps",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920507662
-    },
-    {
-      "t": "toolDone",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920507848
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing apps",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920508762
-    },
-    {
-      "t": "toolDone",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920508915
-    },
-    {
-      "t": "toolStart",
-      "kind": "typing",
-      "label": "Editing apps",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920509864
-    },
-    {
-      "t": "toolDone",
-      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796920510025
-    },
     {
       "t": "toolStart",
       "kind": "typing",
@@ -17405,11 +16805,6 @@
     },
     {
       "t": "agentDespawn",
-      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
-      "ts": 1796931701712
-    },
-    {
-      "t": "agentDespawn",
       "agentId": "b286ca2d-cec7-4acc-9d88-92132ec34efc",
       "ts": 1796931758449
     },
@@ -19670,16 +19065,6 @@
       "ts": 1796934863785
     },
     {
-      "t": "agentDespawn",
-      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
-      "ts": 1796934917827
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
-      "ts": 1796934949652
-    },
-    {
       "t": "userInterrupt",
       "ts": 1796934998421
     },
@@ -19696,105 +19081,6 @@
       "ts": 1796935001641
     },
     {
-      "t": "agentSpawn",
-      "agentId": "0820c621-ed69-4288-9581-f418293a9c23",
-      "role": "primary",
-      "ts": 1796935004453
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "0820c621-ed69-4288-9581-f418293a9c23",
-      "ts": 1796935004479
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "0973e0c0-58ea-4895-92e7-38a8b313d86b",
-      "role": "primary",
-      "ts": 1796935004494
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "0973e0c0-58ea-4895-92e7-38a8b313d86b",
-      "ts": 1796935004506
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "0ab6e31d-0bb5-48cb-ad0e-aeeaaf52cce6",
-      "role": "primary",
-      "ts": 1796935004513
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "0ab6e31d-0bb5-48cb-ad0e-aeeaaf52cce6",
-      "ts": 1796935004519
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "0cfbb59f-168c-4e72-92e2-133b547126bb",
-      "role": "primary",
-      "ts": 1796935004644
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "0cfbb59f-168c-4e72-92e2-133b547126bb",
-      "ts": 1796935004845
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "123a67e9-e66e-4dd3-b365-525fca47b8bc",
-      "role": "primary",
-      "ts": 1796935004850
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "123a67e9-e66e-4dd3-b365-525fca47b8bc",
-      "ts": 1796935004853
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "1425c7ea-7eec-473d-90b6-a7d025f3d570",
-      "role": "primary",
-      "ts": 1796935004895
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "1425c7ea-7eec-473d-90b6-a7d025f3d570",
-      "ts": 1796935004960
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "15a46010-d21a-4a4d-a1aa-dd65e9b611de",
-      "role": "primary",
-      "ts": 1796935004965
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "15a46010-d21a-4a4d-a1aa-dd65e9b611de",
-      "ts": 1796935004968
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "17b62c4c-1f98-448e-a948-aac287a23d06",
-      "role": "primary",
-      "ts": 1796935004974
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "17b62c4c-1f98-448e-a948-aac287a23d06",
-      "ts": 1796935004979
-    },
-    {
-      "t": "agentSpawn",
-      "agentId": "189e2c01-bee1-4d99-a532-3cf71a960b58",
-      "role": "primary",
-      "ts": 1796935004986
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "189e2c01-bee1-4d99-a532-3cf71a960b58",
-      "ts": 1796935004991
-    },
-    {
       "t": "toolStart",
       "kind": "running",
       "label": "Running: git",
@@ -19802,1069 +19088,1791 @@
       "ts": 1796935005362
     },
     {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: cut",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935015913
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935016169
+    },
+    {
+      "t": "toolDone",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935022812
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: ls",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935024809
+    },
+    {
+      "t": "toolDone",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935025674
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: python",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935026278
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935027923
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: ls",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935028624
+    },
+    {
+      "t": "userInterrupt",
+      "ts": 1796935032119
+    },
+    {
+      "t": "toolStart",
+      "kind": "typing",
+      "label": "Editing apps",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935032411
+    },
+    {
+      "t": "toolDone",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935032608
+    },
+    {
+      "t": "toolStart",
+      "kind": "typing",
+      "label": "Editing apps",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935033371
+    },
+    {
+      "t": "toolDone",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935033578
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: tail",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935034470
+    },
+    {
+      "t": "toolDone",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935034678
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: git",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935035222
+    },
+    {
+      "t": "toolDone",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935035825
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935036728
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: cat",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935036989
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: grep",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935037432
+    },
+    {
+      "t": "toolDone",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935037711
+    },
+    {
+      "t": "toolDone",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935038233
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: sed",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935039166
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: grep",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935039515
+    },
+    {
+      "t": "toolDone",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935039841
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: grep",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935040405
+    },
+    {
+      "t": "toolDone",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935040921
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: git",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935042478
+    },
+    {
+      "t": "toolDone",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935042989
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: wc",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935043115
+    },
+    {
+      "t": "toolDone",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935043472
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: tail",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935044616
+    },
+    {
+      "t": "toolDone",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935044969
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: grep",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935046755
+    },
+    {
+      "t": "toolDone",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935046989
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: tail",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935048890
+    },
+    {
+      "t": "toolDone",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935049408
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: sed",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935051041
+    },
+    {
+      "t": "toolDone",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935051309
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: grep",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935052981
+    },
+    {
+      "t": "toolDone",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935053262
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: sed",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935054611
+    },
+    {
+      "t": "toolDone",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935054856
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: sed",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935055145
+    },
+    {
+      "t": "toolDone",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935055407
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935057740
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: ls",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935059309
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: grep",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935059371
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: git",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935059760
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935059898
+    },
+    {
+      "t": "toolDone",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935060219
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: cd",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935061404
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935061856
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: sed",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935063578
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935063913
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: date",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935066750
+    },
+    {
+      "t": "toolDone",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935068264
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: python",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935071658
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935072006
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: sleep",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935073438
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: sleep",
+      "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
+      "ts": 1796935077893
+    },
+    {
+      "t": "userInterrupt",
+      "ts": 1796935083801
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: references",
+      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
+      "ts": 1796935089970
+    },
+    {
+      "t": "toolDone",
+      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
+      "ts": 1796935090816
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: git",
+      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
+      "ts": 1796935093773
+    },
+    {
+      "t": "toolDone",
+      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
+      "ts": 1796935094189
+    },
+    {
+      "t": "toolStart",
+      "kind": "typing",
+      "label": "Editing archives",
+      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
+      "ts": 1796935098755
+    },
+    {
+      "t": "toolDone",
+      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
+      "ts": 1796935099168
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935133883
+    },
+    {
+      "t": "toolStart",
+      "kind": "typing",
+      "label": "Editing external",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935140195
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935140422
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: sleep",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935141627
+    },
+    {
+      "t": "toolDone",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935159666
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935233362
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: cd",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935248562
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935251507
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: python",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935252926
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935256861
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: python",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935260507
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935262441
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: git",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935270105
+    },
+    {
+      "t": "toolDone",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935271358
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
+      "ts": 1796935276221
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
+      "ts": 1796935297235
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: cat",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935359303
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935359780
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: python",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935362417
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935365090
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: grep",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935370940
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935371326
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: sed",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935372486
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935372798
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: python",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935377313
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935378883
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: cat",
+      "agentId": "6a242cbe-fcd5-4e17-bd6d-9e36430de28b",
+      "ts": 1796935379635
+    },
+    {
+      "t": "toolDone",
+      "agentId": "6a242cbe-fcd5-4e17-bd6d-9e36430de28b",
+      "ts": 1796935379874
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: python",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935382502
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935384182
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "6a242cbe-fcd5-4e17-bd6d-9e36430de28b",
+      "ts": 1796935384486
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: python",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935388255
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935390646
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: python",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935398788
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935400811
+    },
+    {
+      "t": "toolStart",
+      "kind": "running",
+      "label": "Running: grep",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935403350
+    },
+    {
+      "t": "toolDone",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935403777
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "0820c621-ed69-4288-9581-f418293a9c23",
+      "role": "primary",
+      "ts": 1796935405529
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "0820c621-ed69-4288-9581-f418293a9c23",
+      "ts": 1796935405542
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "0973e0c0-58ea-4895-92e7-38a8b313d86b",
+      "role": "primary",
+      "ts": 1796935405555
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "0973e0c0-58ea-4895-92e7-38a8b313d86b",
+      "ts": 1796935405562
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "0ab6e31d-0bb5-48cb-ad0e-aeeaaf52cce6",
+      "role": "primary",
+      "ts": 1796935405574
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "0ab6e31d-0bb5-48cb-ad0e-aeeaaf52cce6",
+      "ts": 1796935405577
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "0cfbb59f-168c-4e72-92e2-133b547126bb",
+      "role": "primary",
+      "ts": 1796935405737
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "0cfbb59f-168c-4e72-92e2-133b547126bb",
+      "ts": 1796935405865
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "123a67e9-e66e-4dd3-b365-525fca47b8bc",
+      "role": "primary",
+      "ts": 1796935405870
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "123a67e9-e66e-4dd3-b365-525fca47b8bc",
+      "ts": 1796935405872
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "1425c7ea-7eec-473d-90b6-a7d025f3d570",
+      "role": "primary",
+      "ts": 1796935405956
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "1425c7ea-7eec-473d-90b6-a7d025f3d570",
+      "ts": 1796935406017
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "15a46010-d21a-4a4d-a1aa-dd65e9b611de",
+      "role": "primary",
+      "ts": 1796935406030
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "15a46010-d21a-4a4d-a1aa-dd65e9b611de",
+      "ts": 1796935406032
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "17b62c4c-1f98-448e-a948-aac287a23d06",
+      "role": "primary",
+      "ts": 1796935406039
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "17b62c4c-1f98-448e-a948-aac287a23d06",
+      "ts": 1796935406043
+    },
+    {
+      "t": "agentSpawn",
+      "agentId": "189e2c01-bee1-4d99-a532-3cf71a960b58",
+      "role": "primary",
+      "ts": 1796935406062
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "189e2c01-bee1-4d99-a532-3cf71a960b58",
+      "ts": 1796935406066
+    },
+    {
+      "t": "agentDespawn",
+      "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
+      "ts": 1796935406660
+    },
+    {
       "t": "agentSpawn",
       "agentId": "1d0a164f-bfd0-483c-81f1-fa669431a071",
       "role": "primary",
-      "ts": 1796935005365
+      "ts": 1796935406711
     },
     {
       "t": "agentDespawn",
       "agentId": "1d0a164f-bfd0-483c-81f1-fa669431a071",
-      "ts": 1796935006193
+      "ts": 1796935407317
     },
     {
       "t": "agentSpawn",
       "agentId": "1d36e698-b5b0-46c8-93f1-d3478a1a32d2",
       "role": "primary",
-      "ts": 1796935006393
+      "ts": 1796935407420
     },
     {
       "t": "agentSpawn",
       "agentId": "1e42e453-6fd2-4b63-a428-38b5cc8b8a75",
       "role": "primary",
-      "ts": 1796935006645
+      "ts": 1796935407554
     },
     {
       "t": "agentDespawn",
       "agentId": "1e42e453-6fd2-4b63-a428-38b5cc8b8a75",
-      "ts": 1796935006689
+      "ts": 1796935407571
     },
     {
       "t": "agentSpawn",
       "agentId": "20b17ff3-6ebc-45dd-bf82-814222ad5709",
       "role": "primary",
-      "ts": 1796935006722
+      "ts": 1796935407607
     },
     {
       "t": "agentDespawn",
       "agentId": "20b17ff3-6ebc-45dd-bf82-814222ad5709",
-      "ts": 1796935006766
+      "ts": 1796935407634
     },
     {
       "t": "agentSpawn",
       "agentId": "21c2a7ed-eea5-4a1f-b961-7e2faa57aac6",
       "role": "primary",
-      "ts": 1796935006771
+      "ts": 1796935407638
     },
     {
       "t": "agentDespawn",
       "agentId": "21c2a7ed-eea5-4a1f-b961-7e2faa57aac6",
-      "ts": 1796935006773
+      "ts": 1796935407640
     },
     {
       "t": "agentSpawn",
       "agentId": "23231049-8371-4953-80fa-33ded0ca86b5",
       "role": "primary",
-      "ts": 1796935006779
+      "ts": 1796935407646
     },
     {
       "t": "agentDespawn",
       "agentId": "23231049-8371-4953-80fa-33ded0ca86b5",
-      "ts": 1796935006784
+      "ts": 1796935407647
     },
     {
       "t": "agentSpawn",
       "agentId": "235f24c6-ed87-4a3c-91f6-a16c9e24be6a",
       "role": "primary",
-      "ts": 1796935006798
+      "ts": 1796935407656
     },
     {
       "t": "agentDespawn",
       "agentId": "235f24c6-ed87-4a3c-91f6-a16c9e24be6a",
-      "ts": 1796935006804
+      "ts": 1796935407659
     },
     {
       "t": "agentSpawn",
       "agentId": "27586d76-be67-45b7-8398-6aea4eebd3c2",
       "role": "primary",
-      "ts": 1796935006817
+      "ts": 1796935407667
     },
     {
       "t": "agentDespawn",
       "agentId": "27586d76-be67-45b7-8398-6aea4eebd3c2",
-      "ts": 1796935006823
+      "ts": 1796935407670
     },
     {
       "t": "agentSpawn",
       "agentId": "290db8c7-37dc-42ee-823a-d67372e762db",
       "role": "primary",
-      "ts": 1796935006830
+      "ts": 1796935407677
     },
     {
       "t": "agentDespawn",
       "agentId": "290db8c7-37dc-42ee-823a-d67372e762db",
-      "ts": 1796935006833
+      "ts": 1796935407681
     },
     {
       "t": "agentSpawn",
       "agentId": "2eace808-ee46-4c1a-8664-d83d348386c7",
       "role": "primary",
-      "ts": 1796935006839
+      "ts": 1796935407687
     },
     {
       "t": "agentDespawn",
       "agentId": "2eace808-ee46-4c1a-8664-d83d348386c7",
-      "ts": 1796935006842
+      "ts": 1796935407690
     },
     {
       "t": "agentSpawn",
       "agentId": "2f2daee6-3b3a-42c3-b3ba-b7cc30c34dd7",
       "role": "primary",
-      "ts": 1796935006846
+      "ts": 1796935407695
     },
     {
       "t": "agentDespawn",
       "agentId": "2f2daee6-3b3a-42c3-b3ba-b7cc30c34dd7",
-      "ts": 1796935006851
+      "ts": 1796935407698
     },
     {
       "t": "agentSpawn",
       "agentId": "2f8a7cc3-acee-41cc-8bf8-78087f4c33b4",
       "role": "primary",
-      "ts": 1796935006859
+      "ts": 1796935407705
     },
     {
       "t": "agentDespawn",
       "agentId": "2f8a7cc3-acee-41cc-8bf8-78087f4c33b4",
-      "ts": 1796935006864
+      "ts": 1796935407708
     },
     {
       "t": "agentSpawn",
       "agentId": "32753f8e-4a83-4f86-a841-02766711aee6",
       "role": "primary",
-      "ts": 1796935006871
+      "ts": 1796935407724
     },
     {
       "t": "agentDespawn",
       "agentId": "32753f8e-4a83-4f86-a841-02766711aee6",
-      "ts": 1796935006874
+      "ts": 1796935407728
     },
     {
       "t": "agentSpawn",
       "agentId": "3644364b-3cf3-40b2-b687-12b58bf4f418",
       "role": "primary",
-      "ts": 1796935006880
+      "ts": 1796935407734
     },
     {
       "t": "agentDespawn",
       "agentId": "3644364b-3cf3-40b2-b687-12b58bf4f418",
-      "ts": 1796935006884
+      "ts": 1796935407736
     },
     {
       "t": "agentSpawn",
       "agentId": "3be1b8f0-bbed-48a3-9ae9-fe21e78566ef",
       "role": "primary",
-      "ts": 1796935006888
+      "ts": 1796935407741
     },
     {
       "t": "agentDespawn",
       "agentId": "3be1b8f0-bbed-48a3-9ae9-fe21e78566ef",
-      "ts": 1796935006891
+      "ts": 1796935407744
     },
     {
       "t": "agentSpawn",
       "agentId": "3c1d5404-800a-46b5-963c-d0e058ac0188",
       "role": "primary",
-      "ts": 1796935006895
+      "ts": 1796935407752
     },
     {
       "t": "agentDespawn",
       "agentId": "3c1d5404-800a-46b5-963c-d0e058ac0188",
-      "ts": 1796935006899
+      "ts": 1796935407755
     },
     {
       "t": "agentSpawn",
       "agentId": "40bc9ff2-dd12-4abd-bba1-719eceb525ab",
       "role": "primary",
-      "ts": 1796935006903
+      "ts": 1796935407762
     },
     {
       "t": "agentDespawn",
       "agentId": "40bc9ff2-dd12-4abd-bba1-719eceb525ab",
-      "ts": 1796935006904
+      "ts": 1796935407764
     },
     {
       "t": "agentSpawn",
       "agentId": "40bd0f8f-829a-4b9c-8a52-d226e0208f8f",
       "role": "primary",
-      "ts": 1796935006910
+      "ts": 1796935407771
     },
     {
       "t": "agentDespawn",
       "agentId": "40bd0f8f-829a-4b9c-8a52-d226e0208f8f",
-      "ts": 1796935006912
+      "ts": 1796935407774
     },
     {
       "t": "agentSpawn",
       "agentId": "4215d4ee-6e8f-433f-9da7-7a3b04b3d1cc",
       "role": "primary",
-      "ts": 1796935006919
+      "ts": 1796935407786
     },
     {
       "t": "agentSpawn",
       "agentId": "442535f2-783f-4ed6-a373-550b4bc0f42a",
       "role": "primary",
-      "ts": 1796935006932
+      "ts": 1796935407802
     },
     {
       "t": "agentDespawn",
       "agentId": "442535f2-783f-4ed6-a373-550b4bc0f42a",
-      "ts": 1796935006936
+      "ts": 1796935407806
     },
     {
       "t": "agentSpawn",
       "agentId": "4799c6a0-a416-474c-8860-f10a5bdfc760",
       "role": "primary",
-      "ts": 1796935006959
+      "ts": 1796935407855
     },
     {
       "t": "agentDespawn",
       "agentId": "4799c6a0-a416-474c-8860-f10a5bdfc760",
-      "ts": 1796935006988
+      "ts": 1796935407880
     },
     {
       "t": "agentSpawn",
       "agentId": "485c9a45-131f-4b53-9eb6-b5961818c316",
       "role": "primary",
-      "ts": 1796935006994
+      "ts": 1796935407888
     },
     {
       "t": "agentDespawn",
       "agentId": "485c9a45-131f-4b53-9eb6-b5961818c316",
-      "ts": 1796935006999
+      "ts": 1796935407893
     },
     {
       "t": "agentSpawn",
       "agentId": "4b295b77-9b0e-454a-ac95-94a05829d25d",
       "role": "primary",
-      "ts": 1796935007005
+      "ts": 1796935407901
     },
     {
       "t": "agentDespawn",
       "agentId": "4b295b77-9b0e-454a-ac95-94a05829d25d",
-      "ts": 1796935007009
+      "ts": 1796935407904
     },
     {
       "t": "agentSpawn",
       "agentId": "4be99753-24be-4649-9866-e989967ff405",
       "role": "primary",
-      "ts": 1796935007013
+      "ts": 1796935407911
     },
     {
       "t": "agentDespawn",
       "agentId": "4be99753-24be-4649-9866-e989967ff405",
-      "ts": 1796935007016
+      "ts": 1796935407913
     },
     {
       "t": "agentSpawn",
       "agentId": "4c9f5724-ddb8-45b0-b0c4-fe71003a5cf6",
       "role": "primary",
-      "ts": 1796935007023
+      "ts": 1796935407922
     },
     {
       "t": "agentDespawn",
       "agentId": "4c9f5724-ddb8-45b0-b0c4-fe71003a5cf6",
-      "ts": 1796935007027
+      "ts": 1796935407926
     },
     {
       "t": "agentSpawn",
       "agentId": "5091df6a-4192-40a7-a93c-0ad1f6c50ec1",
       "role": "primary",
-      "ts": 1796935007030
+      "ts": 1796935407931
     },
     {
       "t": "agentDespawn",
       "agentId": "5091df6a-4192-40a7-a93c-0ad1f6c50ec1",
-      "ts": 1796935007033
+      "ts": 1796935407934
     },
     {
       "t": "agentSpawn",
       "agentId": "5241e181-3d50-485a-b2bd-addd38ae1946",
       "role": "primary",
-      "ts": 1796935007144
+      "ts": 1796935408040
     },
     {
       "t": "agentSpawn",
       "agentId": "55733a31-9e00-414d-bd77-b27a1b44d895",
       "role": "primary",
-      "ts": 1796935007303
+      "ts": 1796935408321
     },
     {
       "t": "agentDespawn",
       "agentId": "55733a31-9e00-414d-bd77-b27a1b44d895",
-      "ts": 1796935007306
+      "ts": 1796935408326
     },
     {
       "t": "agentSpawn",
       "agentId": "586b4b8e-5913-4186-809d-4694a9983339",
       "role": "primary",
-      "ts": 1796935007712
+      "ts": 1796935409634
     },
     {
       "t": "agentDespawn",
       "agentId": "586b4b8e-5913-4186-809d-4694a9983339",
-      "ts": 1796935008099
+      "ts": 1796935410167
     },
     {
       "t": "agentSpawn",
       "agentId": "5a75f2ca-3ffe-48a8-9cd6-8a626d5ed5b0",
       "role": "primary",
-      "ts": 1796935008105
+      "ts": 1796935410177
     },
     {
       "t": "agentDespawn",
       "agentId": "5a75f2ca-3ffe-48a8-9cd6-8a626d5ed5b0",
-      "ts": 1796935008110
+      "ts": 1796935410183
     },
     {
       "t": "agentSpawn",
       "agentId": "5d329363-5c1c-4619-848e-dc17ce821328",
       "role": "primary",
-      "ts": 1796935008115
+      "ts": 1796935410190
     },
     {
       "t": "agentDespawn",
       "agentId": "5d329363-5c1c-4619-848e-dc17ce821328",
-      "ts": 1796935008118
+      "ts": 1796935410193
     },
     {
       "t": "agentSpawn",
       "agentId": "5daa0ff5-4ebb-49e5-9faa-d741c7f82f06",
       "role": "primary",
-      "ts": 1796935008123
+      "ts": 1796935410202
     },
     {
       "t": "agentDespawn",
       "agentId": "5daa0ff5-4ebb-49e5-9faa-d741c7f82f06",
-      "ts": 1796935008126
+      "ts": 1796935410206
     },
     {
       "t": "agentSpawn",
       "agentId": "60d0990f-4094-4e96-b26e-c878e51bb8b0",
       "role": "primary",
-      "ts": 1796935008130
+      "ts": 1796935410214
     },
     {
       "t": "agentDespawn",
       "agentId": "60d0990f-4094-4e96-b26e-c878e51bb8b0",
-      "ts": 1796935008133
+      "ts": 1796935410217
     },
     {
       "t": "agentSpawn",
       "agentId": "61b386cc-ec54-4c06-b997-4cacf42a71c1",
       "role": "primary",
-      "ts": 1796935008167
+      "ts": 1796935410292
     },
     {
       "t": "agentDespawn",
       "agentId": "61b386cc-ec54-4c06-b997-4cacf42a71c1",
-      "ts": 1796935008216
+      "ts": 1796935410354
     },
     {
       "t": "agentSpawn",
       "agentId": "62a2fc4f-f639-4abe-8919-b38d25022ca9",
       "role": "primary",
-      "ts": 1796935008233
+      "ts": 1796935410385
     },
     {
       "t": "agentDespawn",
       "agentId": "62a2fc4f-f639-4abe-8919-b38d25022ca9",
-      "ts": 1796935008254
+      "ts": 1796935410414
     },
     {
       "t": "agentSpawn",
       "agentId": "65ceee58-659b-47b2-b070-9f175c7667ef",
       "role": "primary",
-      "ts": 1796935008271
+      "ts": 1796935410454
     },
     {
       "t": "agentDespawn",
       "agentId": "65ceee58-659b-47b2-b070-9f175c7667ef",
-      "ts": 1796935008291
+      "ts": 1796935410476
     },
     {
       "t": "agentSpawn",
       "agentId": "68578b89-5a69-4d36-80dd-722119079e1c",
       "role": "primary",
-      "ts": 1796935008296
+      "ts": 1796935410487
     },
     {
       "t": "agentDespawn",
       "agentId": "68578b89-5a69-4d36-80dd-722119079e1c",
-      "ts": 1796935008299
+      "ts": 1796935410490
     },
     {
       "t": "agentSpawn",
       "agentId": "6a242cbe-fcd5-4e17-bd6d-9e36430de28b",
       "role": "primary",
-      "ts": 1796935008336
-    },
-    {
-      "t": "agentDespawn",
-      "agentId": "6a242cbe-fcd5-4e17-bd6d-9e36430de28b",
-      "ts": 1796935008393
+      "ts": 1796935410542
     },
     {
       "t": "agentSpawn",
       "agentId": "6c5f295f-355e-4d41-8406-dc9ec5bec453",
       "role": "primary",
-      "ts": 1796935008398
+      "ts": 1796935410637
     },
     {
       "t": "agentDespawn",
       "agentId": "6c5f295f-355e-4d41-8406-dc9ec5bec453",
-      "ts": 1796935008401
+      "ts": 1796935410640
     },
     {
       "t": "agentSpawn",
       "agentId": "750e2dd1-2502-4139-a799-ad2270268952",
       "role": "primary",
-      "ts": 1796935008406
+      "ts": 1796935410654
     },
     {
       "t": "agentDespawn",
       "agentId": "750e2dd1-2502-4139-a799-ad2270268952",
-      "ts": 1796935008409
+      "ts": 1796935410658
     },
     {
       "t": "agentSpawn",
       "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
       "role": "primary",
-      "ts": 1796935008439
+      "ts": 1796935410746
     },
     {
       "t": "agentDespawn",
       "agentId": "76c4d905-e407-4ca9-a7f6-dab1a75d77da",
-      "ts": 1796935008482
+      "ts": 1796935410838
     },
     {
       "t": "agentSpawn",
       "agentId": "771db1c6-1f07-4bf3-8234-94f901aaecf5",
       "role": "primary",
-      "ts": 1796935008491
+      "ts": 1796935410866
     },
     {
       "t": "agentDespawn",
       "agentId": "771db1c6-1f07-4bf3-8234-94f901aaecf5",
-      "ts": 1796935008501
+      "ts": 1796935410880
     },
     {
       "t": "agentSpawn",
       "agentId": "7843d8fc-fff5-488a-8766-fd9e1d3a8854",
       "role": "primary",
-      "ts": 1796935008569
+      "ts": 1796935411105
     },
     {
       "t": "agentDespawn",
       "agentId": "7843d8fc-fff5-488a-8766-fd9e1d3a8854",
-      "ts": 1796935008659
+      "ts": 1796935411264
     },
     {
       "t": "agentSpawn",
       "agentId": "79b4eb07-faba-4229-8ef5-22d8f9599cfa",
       "role": "primary",
-      "ts": 1796935008675
+      "ts": 1796935411321
     },
     {
       "t": "agentDespawn",
       "agentId": "79b4eb07-faba-4229-8ef5-22d8f9599cfa",
-      "ts": 1796935008694
+      "ts": 1796935411348
     },
     {
       "t": "agentSpawn",
       "agentId": "7a9dbd62-62a8-4938-abe3-477ecc47f1ba",
       "role": "primary",
-      "ts": 1796935008698
+      "ts": 1796935411354
     },
     {
       "t": "agentDespawn",
       "agentId": "7a9dbd62-62a8-4938-abe3-477ecc47f1ba",
-      "ts": 1796935008700
+      "ts": 1796935411355
     },
     {
       "t": "agentSpawn",
       "agentId": "7b8e746f-48d2-4a2b-97e6-2f3fea9950b8",
       "role": "primary",
-      "ts": 1796935008705
+      "ts": 1796935411366
     },
     {
       "t": "agentDespawn",
       "agentId": "7b8e746f-48d2-4a2b-97e6-2f3fea9950b8",
-      "ts": 1796935008709
+      "ts": 1796935411370
     },
     {
       "t": "agentSpawn",
       "agentId": "8494cb74-2428-494f-adbc-d018f2ae33d8",
       "role": "primary",
-      "ts": 1796935008715
+      "ts": 1796935411381
     },
     {
       "t": "agentDespawn",
       "agentId": "8494cb74-2428-494f-adbc-d018f2ae33d8",
-      "ts": 1796935008718
+      "ts": 1796935411385
     },
     {
       "t": "agentSpawn",
       "agentId": "84b8132c-0b8f-45e3-9560-dc7d450200aa",
       "role": "primary",
-      "ts": 1796935008724
+      "ts": 1796935411396
     },
     {
       "t": "agentDespawn",
       "agentId": "84b8132c-0b8f-45e3-9560-dc7d450200aa",
-      "ts": 1796935008732
+      "ts": 1796935411412
     },
     {
       "t": "agentSpawn",
       "agentId": "89d67933-90b4-4798-ad81-caead4df1019",
       "role": "primary",
-      "ts": 1796935008737
+      "ts": 1796935411421
     },
     {
       "t": "agentDespawn",
       "agentId": "89d67933-90b4-4798-ad81-caead4df1019",
-      "ts": 1796935008739
+      "ts": 1796935411424
     },
     {
       "t": "agentSpawn",
       "agentId": "8a4c1fbc-c06c-415c-b171-ccd80e50c1f7",
       "role": "primary",
-      "ts": 1796935008749
+      "ts": 1796935411441
     },
     {
       "t": "agentDespawn",
       "agentId": "8a4c1fbc-c06c-415c-b171-ccd80e50c1f7",
-      "ts": 1796935008760
+      "ts": 1796935411454
     },
     {
       "t": "agentSpawn",
       "agentId": "8b554cbe-faed-44df-9498-f06657259963",
       "role": "primary",
-      "ts": 1796935008763
+      "ts": 1796935411460
     },
     {
       "t": "agentSpawn",
       "agentId": "8dbaa578-1339-45b9-979d-8f7f7588e6b2",
       "role": "primary",
-      "ts": 1796935008818
+      "ts": 1796935411562
     },
     {
       "t": "agentDespawn",
       "agentId": "8dbaa578-1339-45b9-979d-8f7f7588e6b2",
-      "ts": 1796935008891
+      "ts": 1796935411643
     },
     {
       "t": "agentSpawn",
       "agentId": "916a5ea8-2695-4ef7-9867-7ca79f1afe34",
       "role": "primary",
-      "ts": 1796935008897
+      "ts": 1796935411652
     },
     {
       "t": "agentDespawn",
       "agentId": "916a5ea8-2695-4ef7-9867-7ca79f1afe34",
-      "ts": 1796935008900
+      "ts": 1796935411655
     },
     {
       "t": "agentSpawn",
       "agentId": "931d483a-f3e9-484e-b709-3fc16361045b",
       "role": "primary",
-      "ts": 1796935008905
+      "ts": 1796935411661
     },
     {
       "t": "agentDespawn",
       "agentId": "931d483a-f3e9-484e-b709-3fc16361045b",
-      "ts": 1796935008908
+      "ts": 1796935411664
     },
     {
       "t": "agentSpawn",
       "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
       "role": "primary",
-      "ts": 1796935008977
+      "ts": 1796935411724
     },
     {
       "t": "agentDespawn",
       "agentId": "93f06427-dc45-4570-bea7-d9a20bb21166",
-      "ts": 1796935009075
+      "ts": 1796935411855
     },
     {
       "t": "agentSpawn",
       "agentId": "95778a3f-8817-4a9f-9229-0ad78a6615b7",
       "role": "primary",
-      "ts": 1796935009084
+      "ts": 1796935411871
     },
     {
       "t": "agentDespawn",
       "agentId": "95778a3f-8817-4a9f-9229-0ad78a6615b7",
-      "ts": 1796935009095
+      "ts": 1796935411884
     },
     {
       "t": "agentSpawn",
       "agentId": "98f2bfd0-399e-4c26-a43c-26281642f4d3",
       "role": "primary",
-      "ts": 1796935009102
+      "ts": 1796935411896
     },
     {
       "t": "agentDespawn",
       "agentId": "98f2bfd0-399e-4c26-a43c-26281642f4d3",
-      "ts": 1796935009107
+      "ts": 1796935411903
     },
     {
       "t": "agentSpawn",
       "agentId": "9d5670a3-c46a-46f6-9cd3-a2ce9b20f6fe",
       "role": "primary",
-      "ts": 1796935009114
+      "ts": 1796935411914
     },
     {
       "t": "agentDespawn",
       "agentId": "9d5670a3-c46a-46f6-9cd3-a2ce9b20f6fe",
-      "ts": 1796935009119
+      "ts": 1796935411922
     },
     {
       "t": "agentSpawn",
       "agentId": "9d653448-da97-4489-a6b2-c510ed274150",
       "role": "primary",
-      "ts": 1796935009150
+      "ts": 1796935411987
     },
     {
       "t": "agentDespawn",
       "agentId": "9d653448-da97-4489-a6b2-c510ed274150",
-      "ts": 1796935009193
+      "ts": 1796935412035
     },
     {
       "t": "agentSpawn",
       "agentId": "a542ba44-6859-4dc4-8783-5cb0d46bb57d",
       "role": "primary",
-      "ts": 1796935009204
+      "ts": 1796935412049
     },
     {
       "t": "agentDespawn",
       "agentId": "a542ba44-6859-4dc4-8783-5cb0d46bb57d",
-      "ts": 1796935009210
+      "ts": 1796935412055
     },
     {
       "t": "agentSpawn",
       "agentId": "a8f8d017-532b-4d45-85ea-99bbb3339fb7",
       "role": "primary",
-      "ts": 1796935009332
+      "ts": 1796935412302
     },
     {
       "t": "agentDespawn",
       "agentId": "a8f8d017-532b-4d45-85ea-99bbb3339fb7",
-      "ts": 1796935009440
+      "ts": 1796935412441
     },
     {
       "t": "agentSpawn",
       "agentId": "aaa85e6f-7258-439c-b6ee-a5300dc110a7",
       "role": "primary",
-      "ts": 1796935009446
+      "ts": 1796935412450
     },
     {
       "t": "agentDespawn",
       "agentId": "aaa85e6f-7258-439c-b6ee-a5300dc110a7",
-      "ts": 1796935009451
+      "ts": 1796935412455
     },
     {
       "t": "agentSpawn",
       "agentId": "ae573c9d-324b-434f-bd90-a9f9ff79c7dc",
       "role": "primary",
-      "ts": 1796935009458
+      "ts": 1796935412466
     },
     {
       "t": "agentDespawn",
       "agentId": "ae573c9d-324b-434f-bd90-a9f9ff79c7dc",
-      "ts": 1796935009461
+      "ts": 1796935412470
     },
     {
       "t": "agentSpawn",
       "agentId": "b0421380-fa66-4dbe-bd4b-c4c0ae5428c7",
       "role": "primary",
-      "ts": 1796935009465
+      "ts": 1796935412475
     },
     {
       "t": "agentDespawn",
       "agentId": "b0421380-fa66-4dbe-bd4b-c4c0ae5428c7",
-      "ts": 1796935009468
+      "ts": 1796935412477
     },
     {
       "t": "agentSpawn",
       "agentId": "b143a9b3-3f8e-4b8b-80ec-2b50d8bc42c0",
       "role": "primary",
-      "ts": 1796935009473
+      "ts": 1796935412484
     },
     {
       "t": "agentDespawn",
       "agentId": "b143a9b3-3f8e-4b8b-80ec-2b50d8bc42c0",
-      "ts": 1796935009482
+      "ts": 1796935412493
     },
     {
       "t": "agentSpawn",
       "agentId": "b1be8927-0cc5-4a47-bdd9-a469add58e31",
       "role": "primary",
-      "ts": 1796935009632
+      "ts": 1796935412764
     },
     {
       "t": "agentDespawn",
       "agentId": "b1be8927-0cc5-4a47-bdd9-a469add58e31",
-      "ts": 1796935009799
+      "ts": 1796935412929
     },
     {
       "t": "agentSpawn",
       "agentId": "b2273a3f-e2d6-4416-b1df-c254c3cf2f79",
       "role": "primary",
-      "ts": 1796935009804
+      "ts": 1796935412936
     },
     {
       "t": "agentDespawn",
       "agentId": "b2273a3f-e2d6-4416-b1df-c254c3cf2f79",
-      "ts": 1796935009808
+      "ts": 1796935412940
     },
     {
       "t": "agentSpawn",
       "agentId": "b286ca2d-cec7-4acc-9d88-92132ec34efc",
       "role": "primary",
-      "ts": 1796935009850
+      "ts": 1796935413022
     },
     {
       "t": "agentSpawn",
       "agentId": "b3cfc7c9-73e2-498e-a2e3-96205de38191",
       "role": "primary",
-      "ts": 1796935009924
+      "ts": 1796935413093
     },
     {
       "t": "agentDespawn",
       "agentId": "b3cfc7c9-73e2-498e-a2e3-96205de38191",
-      "ts": 1796935009925
+      "ts": 1796935413094
     },
     {
       "t": "agentSpawn",
       "agentId": "b63a8f93-cbe3-410b-819d-2dcbf94f803c",
       "role": "primary",
-      "ts": 1796935009932
+      "ts": 1796935413108
     },
     {
       "t": "agentDespawn",
       "agentId": "b63a8f93-cbe3-410b-819d-2dcbf94f803c",
-      "ts": 1796935009938
+      "ts": 1796935413113
     },
     {
       "t": "agentSpawn",
       "agentId": "b8dde78f-45d2-4e0f-8cef-8a7d73f5951f",
       "role": "primary",
-      "ts": 1796935009942
+      "ts": 1796935413120
     },
     {
       "t": "agentDespawn",
       "agentId": "b8dde78f-45d2-4e0f-8cef-8a7d73f5951f",
-      "ts": 1796935009945
+      "ts": 1796935413123
     },
     {
       "t": "agentSpawn",
       "agentId": "b976278e-2673-4c44-b4e3-951330f0b1aa",
       "role": "primary",
-      "ts": 1796935009950
+      "ts": 1796935413132
     },
     {
       "t": "agentDespawn",
       "agentId": "b976278e-2673-4c44-b4e3-951330f0b1aa",
-      "ts": 1796935009954
+      "ts": 1796935413135
     },
     {
       "t": "agentSpawn",
       "agentId": "ba2a5c28-a570-433b-8ed5-a7397b27788c",
       "role": "primary",
-      "ts": 1796935009960
+      "ts": 1796935413144
     },
     {
       "t": "agentDespawn",
       "agentId": "ba2a5c28-a570-433b-8ed5-a7397b27788c",
-      "ts": 1796935009963
+      "ts": 1796935413147
     },
     {
       "t": "agentSpawn",
       "agentId": "bf2cd780-1e80-4ca2-8b37-242e1e20316c",
       "role": "primary",
-      "ts": 1796935009973
+      "ts": 1796935413159
     },
     {
       "t": "agentDespawn",
       "agentId": "bf2cd780-1e80-4ca2-8b37-242e1e20316c",
-      "ts": 1796935009978
+      "ts": 1796935413164
     },
     {
       "t": "agentSpawn",
       "agentId": "bfc41370-9816-4c2f-a322-0de18d3e36d3",
       "role": "primary",
-      "ts": 1796935009985
+      "ts": 1796935413176
     },
     {
       "t": "agentDespawn",
       "agentId": "bfc41370-9816-4c2f-a322-0de18d3e36d3",
-      "ts": 1796935009989
+      "ts": 1796935413180
     },
     {
       "t": "agentSpawn",
       "agentId": "c0b7db56-c555-4e77-96a3-2588daecd711",
       "role": "primary",
-      "ts": 1796935010174
+      "ts": 1796935413596
     },
     {
       "t": "agentDespawn",
       "agentId": "c0b7db56-c555-4e77-96a3-2588daecd711",
-      "ts": 1796935010449
+      "ts": 1796935413888
     },
     {
       "t": "agentSpawn",
       "agentId": "c5c0216e-8300-4ed5-8f53-ed9f8f5871d2",
       "role": "primary",
-      "ts": 1796935010465
+      "ts": 1796935413921
     },
     {
       "t": "agentDespawn",
       "agentId": "c5c0216e-8300-4ed5-8f53-ed9f8f5871d2",
-      "ts": 1796935010484
+      "ts": 1796935413944
     },
     {
       "t": "agentSpawn",
       "agentId": "caf356b1-b0af-411b-9034-e42a5e82f404",
       "role": "primary",
-      "ts": 1796935010487
+      "ts": 1796935413950
     },
     {
       "t": "agentDespawn",
       "agentId": "caf356b1-b0af-411b-9034-e42a5e82f404",
-      "ts": 1796935010490
+      "ts": 1796935413954
     },
     {
       "t": "agentSpawn",
       "agentId": "cbf1d9c0-bdd3-4299-84ac-5848b6266445",
       "role": "primary",
-      "ts": 1796935010493
+      "ts": 1796935413968
     },
     {
       "t": "agentDespawn",
       "agentId": "cbf1d9c0-bdd3-4299-84ac-5848b6266445",
-      "ts": 1796935010496
+      "ts": 1796935413972
     },
     {
       "t": "agentSpawn",
       "agentId": "cca19f14-c9bb-4bd7-ae82-7b1124084c65",
       "role": "primary",
-      "ts": 1796935010503
+      "ts": 1796935413988
     },
     {
       "t": "agentDespawn",
       "agentId": "cca19f14-c9bb-4bd7-ae82-7b1124084c65",
-      "ts": 1796935010507
+      "ts": 1796935413995
     },
     {
       "t": "agentSpawn",
       "agentId": "ce1e5ea1-cf20-45b7-b013-35831a6a10e3",
       "role": "primary",
-      "ts": 1796935010514
+      "ts": 1796935414004
     },
     {
       "t": "agentDespawn",
       "agentId": "ce1e5ea1-cf20-45b7-b013-35831a6a10e3",
-      "ts": 1796935010518
+      "ts": 1796935414008
     },
     {
       "t": "agentSpawn",
       "agentId": "d4b60d28-ed85-4c0e-ac1a-2fb2ae4f78b1",
       "role": "primary",
-      "ts": 1796935010524
+      "ts": 1796935414019
     },
     {
       "t": "agentDespawn",
       "agentId": "d4b60d28-ed85-4c0e-ac1a-2fb2ae4f78b1",
-      "ts": 1796935010531
+      "ts": 1796935414024
     },
     {
       "t": "agentSpawn",
       "agentId": "d6906b7b-5cd7-4887-a545-dc718551bb70",
       "role": "primary",
-      "ts": 1796935010546
+      "ts": 1796935414042
     },
     {
       "t": "agentDespawn",
       "agentId": "d6906b7b-5cd7-4887-a545-dc718551bb70",
-      "ts": 1796935010554
+      "ts": 1796935414051
     },
     {
       "t": "agentSpawn",
       "agentId": "da150980-33d4-43d9-8bf9-6bc8cafe10e5",
       "role": "primary",
-      "ts": 1796935010561
+      "ts": 1796935414062
     },
     {
       "t": "agentDespawn",
       "agentId": "da150980-33d4-43d9-8bf9-6bc8cafe10e5",
-      "ts": 1796935010566
+      "ts": 1796935414066
     },
     {
       "t": "agentSpawn",
       "agentId": "dccfd37d-aeed-44b2-8544-0e3313d95c90",
       "role": "primary",
-      "ts": 1796935010575
+      "ts": 1796935414076
     },
     {
       "t": "agentSpawn",
       "agentId": "dd3dd97b-4abd-45cb-9591-ed08f49b8e1f",
       "role": "primary",
-      "ts": 1796935010589
+      "ts": 1796935414097
     },
     {
       "t": "agentDespawn",
       "agentId": "dd3dd97b-4abd-45cb-9591-ed08f49b8e1f",
-      "ts": 1796935010592
+      "ts": 1796935414101
     },
     {
       "t": "agentSpawn",
       "agentId": "e6af671a-3315-4151-b13b-28bfb4ae8ab6",
       "role": "primary",
-      "ts": 1796935010599
+      "ts": 1796935414111
     },
     {
       "t": "agentDespawn",
       "agentId": "e6af671a-3315-4151-b13b-28bfb4ae8ab6",
-      "ts": 1796935010609
+      "ts": 1796935414116
     },
     {
       "t": "agentSpawn",
       "agentId": "e6c6e61b-9252-4535-ba84-592dded49ae7",
       "role": "primary",
-      "ts": 1796935010613
+      "ts": 1796935414122
     },
     {
       "t": "agentDespawn",
       "agentId": "e6c6e61b-9252-4535-ba84-592dded49ae7",
-      "ts": 1796935010616
+      "ts": 1796935414128
     },
     {
       "t": "agentSpawn",
       "agentId": "e81f3e39-bd66-4c4c-a694-3819d2442c97",
       "role": "primary",
-      "ts": 1796935010817
+      "ts": 1796935414540
     },
     {
       "t": "agentDespawn",
       "agentId": "e81f3e39-bd66-4c4c-a694-3819d2442c97",
-      "ts": 1796935011045
+      "ts": 1796935414778
     },
     {
       "t": "agentSpawn",
       "agentId": "eacd6073-220e-4e6a-8b0f-08922978e2cc",
       "role": "primary",
-      "ts": 1796935011053
+      "ts": 1796935414807
     },
     {
       "t": "agentDespawn",
       "agentId": "eacd6073-220e-4e6a-8b0f-08922978e2cc",
-      "ts": 1796935011065
+      "ts": 1796935414820
     },
     {
       "t": "agentSpawn",
       "agentId": "ed3f7921-683e-46ea-8581-14cef6d736b9",
       "role": "primary",
-      "ts": 1796935011071
+      "ts": 1796935414839
     },
     {
       "t": "agentDespawn",
       "agentId": "ed3f7921-683e-46ea-8581-14cef6d736b9",
-      "ts": 1796935011074
+      "ts": 1796935414843
     },
     {
       "t": "agentSpawn",
       "agentId": "ef969403-8e10-4a4a-a6e1-ef5ad5592cea",
       "role": "primary",
-      "ts": 1796935011081
+      "ts": 1796935414866
     },
     {
       "t": "agentDespawn",
       "agentId": "ef969403-8e10-4a4a-a6e1-ef5ad5592cea",
-      "ts": 1796935011086
+      "ts": 1796935414870
     },
     {
       "t": "agentSpawn",
       "agentId": "f021c949-97e3-48e7-832b-e9f4e02c12a9",
       "role": "primary",
-      "ts": 1796935011385
+      "ts": 1796935415451
     },
     {
       "t": "agentDespawn",
       "agentId": "f021c949-97e3-48e7-832b-e9f4e02c12a9",
-      "ts": 1796935011825
+      "ts": 1796935415869
     },
     {
       "t": "agentSpawn",
       "agentId": "f1a57cad-cda1-4b71-b445-02d4dfa3787f",
       "role": "primary",
-      "ts": 1796935011829
+      "ts": 1796935415879
     },
     {
       "t": "agentDespawn",
       "agentId": "f1a57cad-cda1-4b71-b445-02d4dfa3787f",
-      "ts": 1796935011832
+      "ts": 1796935415882
     },
     {
       "t": "agentSpawn",
       "agentId": "f448e146-a451-49ef-bdfa-20dde9f2b7a9",
       "role": "primary",
-      "ts": 1796935011836
+      "ts": 1796935415892
     },
     {
       "t": "agentDespawn",
       "agentId": "f448e146-a451-49ef-bdfa-20dde9f2b7a9",
-      "ts": 1796935011839
+      "ts": 1796935415895
     },
     {
       "t": "agentSpawn",
       "agentId": "f49419b4-1043-4983-87aa-d3c067c3cafc",
       "role": "primary",
-      "ts": 1796935011845
+      "ts": 1796935415905
     },
     {
       "t": "agentDespawn",
       "agentId": "f49419b4-1043-4983-87aa-d3c067c3cafc",
-      "ts": 1796935011849
+      "ts": 1796935415910
     },
     {
       "t": "agentSpawn",
       "agentId": "f6efadd4-5bff-407e-b802-397f1528be47",
       "role": "primary",
-      "ts": 1796935011855
+      "ts": 1796935415922
     },
     {
       "t": "agentSpawn",
       "agentId": "f8ea194d-b32a-4d71-9d4b-908aada542a8",
       "role": "primary",
-      "ts": 1796935011865
+      "ts": 1796935415935
     },
     {
       "t": "agentDespawn",
       "agentId": "f8ea194d-b32a-4d71-9d4b-908aada542a8",
-      "ts": 1796935011868
+      "ts": 1796935415938
     },
     {
       "t": "agentSpawn",
       "agentId": "fa877a95-d6d3-44f4-bba0-3378d03baa13",
       "role": "primary",
-      "ts": 1796935011872
+      "ts": 1796935415946
     },
     {
       "t": "agentDespawn",
       "agentId": "fa877a95-d6d3-44f4-bba0-3378d03baa13",
-      "ts": 1796935011876
+      "ts": 1796935415949
     },
     {
       "t": "agentSpawn",
       "agentId": "e989e2fa-bcdd-4aa8-ba37-7bcd06b3dba3",
       "role": "primary",
-      "ts": 1796935011878
+      "ts": 1796935415953
     },
     {
       "t": "agentDespawn",
       "agentId": "e989e2fa-bcdd-4aa8-ba37-7bcd06b3dba3",
-      "ts": 1796935011878
+      "ts": 1796935415954
     }
   ]
 }

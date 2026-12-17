@@ -103,7 +103,7 @@ const ASKS=[
  {id:'a1',t:'Add Joan Lee and Peter Lee to Hillview',chk:'Looked them up in myCroquet. Neither has a record yet. No one with the same name and email.',act:'Make a member record for each, at Hillview.',who:'cc',done:'Joan Lee and Peter Lee are now on Hillview\'s member list in myCroquet. Checked by reading the list again.'},
  {id:'a2',t:'Invoice for their affiliation fees',chk:'Affiliation fees are invoiced in Books. Joan and Peter are now Hillview members, so the club pays their fees.',act:'Make the invoice in Books for the two new members. Then it goes to the Treasurer.',who:'tr',done:'The invoice is in Books. The Treasurer has it, ready to check and send to the club.'},
  {id:'a3',t:'Minutes of the last committee meeting',chk:'The November minutes were confirmed at the December meeting. They are in the Filing Cabinet.',act:'Attach the confirmed November minutes to the reply.',who:'cc',done:'The November minutes are attached to the reply. Checked: it is the confirmed copy, not the draft.'},
- {id:'a4',t:'Help with the cost of new hoops',chk:'CAQ cannot pay for club equipment. The Queensland Government\'s Club House Grant can: up to $3,000 per club, for equipment. Draws close 17 December and 18 February 2027.',act:'Tell Margaret that CAQ cannot pay, and send her the Club House Grant details and how to apply.',who:'you',done:'The Club House Grant details and how to apply are in the reply.'}
+ {id:'a4',t:'Help with the cost of new hoops',chk:'CAQ cannot pay for club equipment. The Queensland Government\'s Club House Grant can: up to $3,000 per club, for equipment. The next draw closes 18 February 2027.',act:'Tell Margaret that CAQ cannot pay, and send her the Club House Grant details and how to apply.',who:'you',done:'The Club House Grant details and how to apply are in the reply.'}
 ];
 const WHO={cc:['w-cc','CroquetClaude does it'],tr:['w-tr','Goes to the Treasurer'],you:['w-you','Needs your Go']};
 const STEPS=['The email comes in','Find the asks','Sort the actions','Do and check','Reply and send','On the record'];
@@ -119,7 +119,7 @@ function buildReply(){
  L.push('');
  L.push(g.a3==='go'?'The minutes of the November committee meeting are attached.':'The Secretary will send you the November minutes.');
  L.push('');
- L.push(g.a4==='go'?'CAQ cannot pay for club equipment, but the Queensland Government\'s Club House Grant can. It gives a club up to $3,000 for equipment such as hoops. The next draws close on 17 December and 18 February 2027. To apply, search "Club House Grant" on qld.gov.au. If you would like help with the application, reply to this email.':'The Secretary will reply to you about the hoops.');
+ L.push(g.a4==='go'?'CAQ cannot pay for club equipment, but the Queensland Government\'s Club House Grant can. It gives a club up to $3,000 for equipment such as hoops. The next draw closes on 18 February 2027. To apply, search "Club House Grant" on qld.gov.au. If you would like help with the application, reply to this email.':'The Secretary will reply to you about the hoops.');
  L.push('','Digital regards,','CroquetClaude','AI Assistant for Croquet Association of Queensland','hello@croquetqld.org');
  return L.join('\n');
 }
