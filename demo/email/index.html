@@ -163,7 +163,7 @@ const attOf=i=>ROUNDS[i].att.filter(a=>S.R[i].go[a.ask]==='go');
 function tiles(list,desc){return list.length?`<div class="atts"><div class="k">${list.length} attachment${list.length>1?'s':''}</div><div class="tiles">${list.map(a=>`<div class="tile"><span class="pdf" aria-hidden="true">PDF</span><span><b>${a.n}</b>${desc?`<small>${a.d}</small>`:''}<small>${a.s}</small></span></div>`).join('')}</div></div>`:''}
 function inMail(i,show){const r=ROUNDS[i];return `<div class="email ${show?'show':''}"><div class="ehead">
  <div class="r"><span class="k">From</span><span><b>Margaret Ellis</b>, Secretary, Hillview Croquet Club${i===S.round?'<span class="new">New</span>':''}</span></div>
- <div class="r"><span class="k">To</span><span><b>CAQ Secretary</b> &lt;secretary@croquetqld.org&gt;</span></div>
+ <div class="r"><span class="k">To</span><span>${i===0?'<b>CAQ Secretary</b> &lt;secretary@croquetqld.org&gt;':'<b>CroquetClaude</b> &lt;hello@croquetqld.org&gt;'}</span></div>
  <div class="r"><span class="k">Date</span><span>${r.date}</span></div>
  <div class="r"><span class="k">Subject</span><span><b>${r.subject}</b></span></div></div>
  <div class="mailbody">${r.body}</div></div>`}
